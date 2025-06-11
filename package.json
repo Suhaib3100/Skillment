@@ -40,6 +40,7 @@
     "knex": "latest",
     "kysely": "latest",
     "lucide-react": "^0.454.0",
+    "monaco-editor": "latest",
     "mysql2": "latest",
     "next": "14.2.16",
     "pg": "latest",
