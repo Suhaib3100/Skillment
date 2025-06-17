@@ -16,11 +16,29 @@ export const login = async (email: string, password: string) => {
     throw new Error(error.message || 'Login failed');
   }
 
-  return response.json();
+  const data = await response.json();
+  
+  // Store the token in localStorage
+  if (data.token) {
+    localStorage.setItem('token', data.token);
+  }
+
+  return data;
 };
 
 export const logout = () => {
   localStorage.removeItem('token');
   localStorage.removeItem('user');
   window.location.href = `${FRONTEND_URL}/login`;
+};
+
+// Helper function to get auth headers
+export const getAuthHeaders = () => {
+  const token = localStorage.getItem('token');
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
+// Helper function to check if user is authenticated
+export const isAuthenticated = () => {
+  return !!localStorage.getItem('token');
 }; 

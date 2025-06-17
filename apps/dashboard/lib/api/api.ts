@@ -13,7 +13,7 @@ export const api = axios.create({
 // Add request interceptor for authentication
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   // Get token from localStorage if available
-  const token = localStorage.getItem("auth_token")
+  const token = localStorage.getItem("token")
   if (token && config.headers) {
     config.headers.Authorization = `Bearer ${token}`
   }
@@ -29,7 +29,7 @@ api.interceptors.response.use(
       // Only redirect to login if we're not already on the login page
       if (typeof window !== "undefined" && !window.location.pathname.includes("/login")) {
         // Clear token
-        localStorage.removeItem("auth_token")
+        localStorage.removeItem("token")
         // Redirect to login
         window.location.href = "/login"
       }

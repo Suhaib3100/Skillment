@@ -4,7 +4,8 @@ import { OrganizationSettings } from "./organization-settings"
 import { NotificationSettings } from "./notification-settings"
 import { IntegrationSettings } from "./integration-settings"
 import { BillingSettings } from "./billing-settings"
-import { Building2, Bell, Plug, CreditCard } from "lucide-react"
+import { UserSettings } from "./user-settings"
+import { Building2, Bell, Plug, CreditCard, User } from "lucide-react"
 
 export function SettingsPage() {
   return (
@@ -15,10 +16,14 @@ export function SettingsPage() {
       </div>
 
       <Tabs defaultValue="organization" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-4 lg:w-[600px]">
+        <TabsList className="grid w-full grid-cols-5 lg:w-[750px]">
           <TabsTrigger value="organization" className="flex items-center gap-2">
             <Building2 className="h-4 w-4" />
             Organization
+          </TabsTrigger>
+          <TabsTrigger value="user" className="flex items-center gap-2">
+            <User className="h-4 w-4" />
+            User
           </TabsTrigger>
           <TabsTrigger value="notifications" className="flex items-center gap-2">
             <Bell className="h-4 w-4" />
@@ -36,6 +41,10 @@ export function SettingsPage() {
 
         <TabsContent value="organization">
           <OrganizationSettings />
+        </TabsContent>
+
+        <TabsContent value="user">
+          <UserSettings />
         </TabsContent>
 
         <TabsContent value="notifications">

@@ -2,7 +2,7 @@ import NextAuth from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 import { JWT } from "next-auth/jwt"
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.skillment.in/api"
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.skillment.in"
 
 // Extend the built-in session types
 declare module "next-auth" {
@@ -44,22 +44,26 @@ const handler = NextAuth({
       },
       async authorize(credentials) {
         try {
-          const response = await fetch(`${API_URL}/auth/login`, {
+          if (!credentials?.email || !credentials?.password) {
+            throw new Error("Email and password are required")
+          }
+
+          const response = await fetch(`${API_URL}/api/auth/login`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              email: credentials?.email,
-              password: credentials?.password,
+              email: credentials.email,
+              password: credentials.password,
             }),
           })
 
-          if (!response.ok) {
-            return null
-          }
-
           const data = await response.json()
+
+          if (!response.ok) {
+            throw new Error(data.error || "Invalid credentials")
+          }
           
           if (data.success) {
             return {
@@ -71,10 +75,10 @@ const handler = NextAuth({
             }
           }
 
-          return null
+          throw new Error("Authentication failed")
         } catch (error) {
           console.error("Auth error:", error)
-          return null
+          throw error
         }
       }
     })
@@ -99,10 +103,13 @@ const handler = NextAuth({
   },
   pages: {
     signIn: "/auth/login",
+    error: "/auth/error",
   },
   session: {
     strategy: "jwt",
+    maxAge: 7 * 24 * 60 * 60, // 7 days
   },
+  debug: process.env.NODE_ENV === "development",
 })
 
 export { handler as GET, handler as POST } 

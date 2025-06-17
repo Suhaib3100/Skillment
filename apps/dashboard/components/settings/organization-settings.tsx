@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -8,101 +8,161 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Upload, Building2 } from "lucide-react"
+import { useOrganizationSettings } from "@/hooks/use-organization-settings"
+import { Loader2 } from "lucide-react"
+import { useOrganizationLogo } from '@/hooks/use-organization-logo'
+import Image from 'next/image'
 
 export function OrganizationSettings() {
-  const [orgData, setOrgData] = useState({
-    name: "Skillment Technologies",
-    subdomain: "skillment",
-    theme: "modern",
-    emailSignature: "Best regards,\nSkillment Team\nhttps://skillment.com",
+  const { settings, isLoading, error, updateSettings } = useOrganizationSettings()
+  const { uploadLogo, isUploading } = useOrganizationLogo()
+  const [formData, setFormData] = useState({
+    name: '',
+    subdomain: '',
+    emailSignature: '',
   })
 
+  // Update form data when settings are loaded
+  useEffect(() => {
+    if (settings) {
+      setFormData({
+        name: settings.name || '',
+        subdomain: settings.subdomain || '',
+        emailSignature: settings.emailSignature || '',
+      })
+    }
+  }, [settings])
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData(prev => ({ ...prev, [name]: value }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    await updateSettings(formData)
+  }
+
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    try {
+      const logoUrl = await uploadLogo(file)
+      if (logoUrl) {
+        await updateSettings({ ...formData, logo: logoUrl })
+      }
+    } catch (error) {
+      console.error('Failed to upload logo:', error)
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="text-red-500">
+        Error loading settings: {error.message}
+      </div>
+    )
+  }
+
   return (
-    <div className="space-y-6">
-      <Card className="rounded-3xl border-border/40 bg-card/50 backdrop-blur-xl">
-        <CardHeader className="pb-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl primary-gradient">
-              <Building2 className="h-5 w-5 text-primary-foreground" />
-            </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>Organization Settings</CardTitle>
+        <CardDescription>
+          Manage your organization's settings and preferences
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <CardTitle>Organization Details</CardTitle>
-              <CardDescription>Manage your organization information and branding</CardDescription>
+              <Label htmlFor="logo">Organization Logo</Label>
+              <div className="mt-2 flex items-center gap-4">
+                {settings?.logo && (
+                  <div className="relative h-20 w-20">
+                    <Image
+                      src={settings.logo}
+                      alt="Organization logo"
+                      fill
+                      className="rounded-md object-cover"
+                    />
+                  </div>
+                )}
+                <div className="flex-1">
+                  <Input
+                    id="logo"
+                    type="file"
+                    accept="image/*"
+                    onChange={handleLogoUpload}
+                    disabled={isUploading}
+                    className="hidden"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => document.getElementById('logo')?.click()}
+                    disabled={isUploading}
+                  >
+                    {isUploading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Upload className="h-4 w-4 mr-2" />
+                    )}
+                    {isUploading ? 'Uploading...' : 'Upload Logo'}
+                  </Button>
+                </div>
+              </div>
             </div>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="org-name">Organization Name</Label>
+
+            <div>
+              <Label htmlFor="name">Organization Name</Label>
               <Input
-                id="org-name"
-                value={orgData.name}
-                onChange={(e) => setOrgData({ ...orgData, name: e.target.value })}
-                className="rounded-2xl"
+                id="name"
+                name="name"
+                value={formData.name}
+                onChange={handleInputChange}
+                placeholder="Enter organization name"
               />
             </div>
-            <div className="space-y-2">
+
+            <div>
               <Label htmlFor="subdomain">Subdomain</Label>
-              <div className="flex items-center gap-2">
-                <Input
-                  id="subdomain"
-                  value={orgData.subdomain}
-                  onChange={(e) => setOrgData({ ...orgData, subdomain: e.target.value })}
-                  className="rounded-2xl"
-                />
-                <span className="text-sm text-muted-foreground">.skillment.com</span>
-              </div>
+              <Input
+                id="subdomain"
+                name="subdomain"
+                value={formData.subdomain}
+                onChange={handleInputChange}
+                placeholder="Enter subdomain"
+              />
+            </div>
+
+            <div>
+              <Label htmlFor="emailSignature">Email Signature</Label>
+              <Textarea
+                id="emailSignature"
+                name="emailSignature"
+                value={formData.emailSignature}
+                onChange={handleInputChange}
+                placeholder="Enter email signature"
+                rows={4}
+              />
             </div>
           </div>
 
-          <div className="space-y-4">
-            <Label>Organization Logo</Label>
-            <div className="flex items-center gap-4">
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-accent border-2 border-dashed border-border">
-                <Upload className="h-8 w-8 text-muted-foreground" />
-              </div>
-              <div className="space-y-2">
-                <Button variant="outline" className="rounded-2xl">
-                  <Upload className="h-4 w-4 mr-2" />
-                  Upload Logo
-                </Button>
-                <p className="text-xs text-muted-foreground">PNG, JPG up to 2MB. Recommended: 200x200px</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="theme">Default Assessment Theme</Label>
-            <Select value={orgData.theme} onValueChange={(value) => setOrgData({ ...orgData, theme: value })}>
-              <SelectTrigger className="rounded-2xl">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="modern">Modern (Default)</SelectItem>
-                <SelectItem value="minimal">Minimal</SelectItem>
-                <SelectItem value="corporate">Corporate</SelectItem>
-                <SelectItem value="creative">Creative</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="email-signature">Email Signature</Label>
-            <Textarea
-              id="email-signature"
-              value={orgData.emailSignature}
-              onChange={(e) => setOrgData({ ...orgData, emailSignature: e.target.value })}
-              className="rounded-2xl min-h-[100px]"
-              placeholder="Enter your default email signature..."
-            />
-          </div>
-
-          <div className="flex justify-end">
-            <Button className="rounded-2xl primary-gradient">Save Changes</Button>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+          <Button type="submit" className="w-full">
+            Save Changes
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   )
 }

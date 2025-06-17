@@ -2,9 +2,11 @@ import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
 import { config } from 'dotenv';
+import path from 'path';
 import authRouter from './routes/auth';
 import participantsRouter from './routes/participants';
 import organizationsRouter from './routes/organizations';
+import usersRouter from './routes/users';
 import { errorHandler } from './middleware/errorHandler';
 import { PrismaClient } from '@prisma/client';
 import cookieParser from 'cookie-parser';
@@ -27,15 +29,19 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(morgan('dev'));
 
+// Serve static files from uploads directory
+app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
+
 // Health check endpoint
 app.get('/', (_req, res) => {
-  res.json({ status: 'okna', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
 // Routes
 app.use('/api/auth', authRouter);
 app.use('/api/participants', participantsRouter);
 app.use('/api/organizations', organizationsRouter);
+app.use('/api/users', usersRouter);
 
 // Error handling
 app.use(errorHandler);

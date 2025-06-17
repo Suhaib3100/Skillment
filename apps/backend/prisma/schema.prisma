@@ -29,6 +29,7 @@ model Organization {
   name      String   @unique
   type      String
   size      String
+  logo      String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   users     User[]
