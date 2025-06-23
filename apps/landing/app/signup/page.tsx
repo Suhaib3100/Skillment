@@ -30,6 +30,7 @@ import {
   Star,
   Infinity,
   RefreshCw,
+  Loader2,
 } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { toast } from "sonner"
@@ -42,7 +43,8 @@ const steps = [
   { id: 2, title: "Organization", icon: Building2, description: "Your company details" },
   { id: 3, title: "Security", icon: Lock, description: "Create your account password" },
   { id: 4, title: "Plan Selection", icon: Crown, description: "Choose your subscription plan" },
-  { id: 5, title: "Terms", icon: FileText, description: "Review and accept terms" },
+  { id: 5, title: "Email Verification", icon: Shield, description: "Verify your email address" },
+  { id: 6, title: "Terms", icon: FileText, description: "Review and accept terms" },
 ]
 
 // Floating particles component
@@ -132,6 +134,30 @@ export default function SignUpPage() {
   const [razorpaySignature, setRazorpaySignature] = useState<string | null>(null)
   const [phoneNumber, setPhoneNumber] = useState<string>("")
 
+  const [otp, setOtp] = useState("")
+  const [otpSent, setOtpSent] = useState(false)
+  const [otpVerified, setOtpVerified] = useState(false)
+  const [otpError, setOtpError] = useState<string | null>(null)
+  const [otpLoading, setOtpLoading] = useState(false)
+  const [otpResendTimer, setOtpResendTimer] = useState(0)
+
+  // OTP resend timer effect
+  useEffect(() => {
+    let timer: NodeJS.Timeout
+    if (otpResendTimer > 0) {
+      timer = setTimeout(() => setOtpResendTimer(otpResendTimer - 1), 1000)
+    }
+    return () => clearTimeout(timer)
+  }, [otpResendTimer])
+
+  // Automatically send OTP when entering Email Verification step
+  useEffect(() => {
+    if (currentStep === 5 && !otpSent && formData.email) {
+      handleSendOtp()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentStep, otpSent, formData.email])
+
   const loadRazorpayScript = () => {
     return new Promise((resolve) => {
       const script = document.createElement("script")
@@ -202,7 +228,9 @@ export default function SignUpPage() {
         )
       case 4: // Plan Selection
         return !!formData.plan
-      case 5: // Terms
+      case 5: // Email Verification
+        return otpVerified
+      case 6: // Terms
         return formData.termsAccepted
       default:
         return false
@@ -235,7 +263,9 @@ export default function SignUpPage() {
         }
       } else if (currentStep === 4) {
         setError("Please select a plan")
-      } else if (currentStep === 5) {
+      } else if (currentStep === 5 && !otpVerified) {
+        setOtpError("Please verify your email with the OTP sent.")
+      } else if (currentStep === 6) {
         setError("Please accept the terms and conditions")
       } else {
         setError("Please fill in all required fields")
@@ -329,7 +359,7 @@ export default function SignUpPage() {
   }
 
   async function handleSubmit() {
-    if (!validateStep(5)) {
+    if (!validateStep(6)) {
       setError("Please accept the terms and conditions")
       return
     }
@@ -445,6 +475,57 @@ export default function SignUpPage() {
     setShowLoginPopup(false)
     setLoginOrgName("")
     setLoginOrgStatus({ exists: null, message: "", isChecking: false })
+  }
+
+  const handleSendOtp = async () => {
+    setOtpLoading(true)
+    setOtpError(null)
+    try {
+      const res = await fetch(`${API_URL}/auth/send-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: formData.email }),
+      })
+      const data = await res.json()
+      if (res.ok) {
+        setOtpSent(true)
+        setOtpResendTimer(60)
+        setOtpError(null)
+        toast.success("OTP sent to your email")
+      } else {
+        setOtpError(data.error || "Failed to send OTP")
+      }
+    } catch (err) {
+      setOtpError("Failed to send OTP")
+    } finally {
+      setOtpLoading(false)
+    }
+  }
+
+  const handleVerifyOtp = async () => {
+    setOtpLoading(true)
+    setOtpError(null)
+    try {
+      const res = await fetch(`${API_URL}/auth/verify-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: formData.email, otp }),
+      })
+      const data = await res.json()
+      if (res.ok) {
+        setOtpVerified(true)
+        setOtpError(null)
+        toast.success("Email verified!")
+      } else {
+        setOtpVerified(false)
+        setOtpError(data.error || "Invalid or expired OTP")
+      }
+    } catch (err) {
+      setOtpVerified(false)
+      setOtpError("Failed to verify OTP")
+    } finally {
+      setOtpLoading(false)
+    }
   }
 
   const renderStepContent = () => {
@@ -988,6 +1069,61 @@ export default function SignUpPage() {
         return (
           <div className="space-y-6">
             <div className="text-center space-y-3">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-orange-500/20 to-blue-500/20 backdrop-blur-sm border border-white/10 mb-4">
+                <Shield className="w-8 h-8 text-white" />
+              </div>
+              <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-orange-200 to-blue-200 bg-clip-text text-transparent">
+                Email Verification
+              </h2>
+              <p className="text-gray-400">Enter the OTP sent to <span className="font-semibold text-white">{formData.email}</span></p>
+            </div>
+            <div className="space-y-4 max-w-xs mx-auto">
+              {otpLoading && (
+                <div className="flex items-center justify-center gap-2 text-orange-400 text-sm font-medium">
+                  <Loader2 className="animate-spin w-4 h-4" /> Generating OTP, please wait…
+                </div>
+              )}
+              <div className="flex gap-2">
+                <Input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  placeholder="Enter 6-digit OTP"
+                  value={otp}
+                  onChange={e => setOtp(e.target.value.replace(/\D/g, ""))}
+                  className="text-center tracking-widest text-lg bg-black/30 border-white/10 text-white focus:border-orange-400/50 focus:ring-orange-400/20 h-12"
+                  disabled={otpLoading || !otpSent || otpVerified}
+                />
+                <Button
+                  type="button"
+                  onClick={handleVerifyOtp}
+                  disabled={otpLoading || !otpSent || otpVerified || otp.length !== 6}
+                  className="bg-gradient-to-r from-orange-500 to-blue-500 text-white h-12"
+                >
+                  Verify
+                </Button>
+              </div>
+              {otpError && <div className="text-red-400 text-sm text-center">{otpError}</div>}
+              {otpVerified && <div className="text-green-400 text-sm text-center">Email verified!</div>}
+              <div className="flex justify-between items-center mt-2">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleSendOtp}
+                  disabled={otpResendTimer > 0 || otpLoading}
+                  className="text-orange-400 hover:text-orange-500"
+                >
+                  {otpResendTimer > 0 ? `Resend OTP (${otpResendTimer}s)` : "Resend OTP"}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )
+
+      case 6:
+        return (
+          <div className="space-y-6">
+            <div className="text-center space-y-3">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-orange-500/20 to-pink-500/20 backdrop-blur-sm border border-white/10 mb-4">
                 <FileText className="w-8 h-8 text-white" />
               </div>
@@ -1284,7 +1420,7 @@ export default function SignUpPage() {
                     Previous
                   </Button>
 
-                  {currentStep < 5 ? (
+                  {currentStep < 6 ? (
                     <Button
                       type="button"
                       onClick={nextStep}
@@ -1297,7 +1433,7 @@ export default function SignUpPage() {
                     <Button
                       type="button"
                       onClick={handleSubmit}
-                      disabled={isLoading || !validateStep(5)}
+                      disabled={isLoading || !validateStep(6)}
                       className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white border-0 h-12 px-8 font-semibold shadow-lg hover:shadow-green-500/25 transition-all duration-300 transform hover:scale-105 disabled:opacity-50"
                     >
                       {isLoading ? (
