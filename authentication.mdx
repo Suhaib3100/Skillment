@@ -1,0 +1,791 @@
+---
+title: 'Authentication'
+description: 'Learn how to authenticate with the Skillment API using JWT tokens'
+---
+
+## Overview
+
+The Skillment API uses **JWT (JSON Web Tokens)** for authentication. All API requests to protected endpoints must include a valid Bearer token in the Authorization header.
+
+<Note>
+Tokens expire after **7 days**. You'll need to re-authenticate when your token expires.
+</Note>
+
+## Authentication Flow
+
+<Steps>
+  <Step title="Login">
+    Send your credentials to the login endpoint to receive a JWT token
+  </Step>
+  <Step title="Store Token">
+    Securely store the token for subsequent API requests
+  </Step>
+  <Step title="Include in Requests">
+    Add the token to the Authorization header for all API calls
+  </Step>
+  <Step title="Token Refresh">
+    Re-authenticate when the token expires (7 days)
+  </Step>
+</Steps>
+
+## Getting Your Token
+
+### Organization Login
+
+Most API access is through organization accounts. Use the `/auth/login` endpoint:
+
+<CodeGroup>
+
+```javascript JavaScript
+const response = await fetch('https://api.skillment.in/api/auth/login', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    email: 'admin@yourcompany.com',
+    password: 'your-secure-password',
+    organization: 'your-org-name'
+  })
+});
+
+const data = await response.json();
+
+if (data.success) {
+  // Store the token securely
+  localStorage.setItem('skillment_token', data.token);
+  
+  console.log('User:', data.user);
+  console.log('Organization:', data.organization);
+  console.log('Redirect URL:', data.redirectUrl);
+} else {
+  console.error('Login failed:', data.error);
+}
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    'https://api.skillment.in/api/auth/login',
+    json={
+        'email': 'admin@yourcompany.com',
+        'password': 'your-secure-password',
+        'organization': 'your-org-name'
+    }
+)
+
+data = response.json()
+
+if data.get('success'):
+    token = data['token']
+    # Store the token securely
+    # Example: Save to environment variable or secure storage
+    print(f"Login successful. Token: {token[:20]}...")
+else:
+    print(f"Login failed: {data.get('error')}")
+```
+
+```curl cURL
+curl -X POST https://api.skillment.in/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "admin@yourcompany.com",
+    "password": "your-secure-password",
+    "organization": "your-org-name"
+  }'
+```
+
+</CodeGroup>
+
+### Candidate Login
+
+For candidates taking assessments, use the candidate login endpoint:
+
+<CodeGroup>
+
+```javascript JavaScript
+const response = await fetch('https://api.skillment.in/api/auth/candidate/login', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    email: 'candidate@example.com',
+    password: 'candidate-password',
+    assessmentId: 'assessment-uuid' // Optional
+  })
+});
+
+const data = await response.json();
+// Handle response similar to organization login
+```
+
+```python Python
+response = requests.post(
+    'https://api.skillment.in/api/auth/candidate/login',
+    json={
+        'email': 'candidate@example.com',
+        'password': 'candidate-password',
+        'assessmentId': 'assessment-uuid'  # Optional
+    }
+)
+```
+
+</CodeGroup>
+
+## Using Your Token
+
+Once you have a token, include it in the Authorization header for all API requests:
+
+<CodeGroup>
+
+```javascript JavaScript
+const token = localStorage.getItem('skillment_token');
+
+const response = await fetch('https://api.skillment.in/api/assessments', {
+  method: 'GET',
+  headers: {
+    'Authorization': `Bearer ${token}`,
+    'Content-Type': 'application/json'
+  }
+});
+
+const assessments = await response.json();
+```
+
+```python Python
+headers = {
+    'Authorization': f'Bearer {token}',
+    'Content-Type': 'application/json'
+}
+
+response = requests.get(
+    'https://api.skillment.in/api/assessments',
+    headers=headers
+)
+
+assessments = response.json()
+```
+
+```curl cURL
+curl -X GET https://api.skillment.in/api/assessments \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -H "Content-Type: application/json"
+```
+
+</CodeGroup>
+
+## Token Verification
+
+You can verify if your token is still valid using the `/auth/verify` endpoint:
+
+<CodeGroup>
+
+```javascript JavaScript
+const verifyToken = async (token) => {
+  try {
+    const response = await fetch('https://api.skillment.in/api/auth/verify', {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${token}`
+      }
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      console.log('Token is valid:', data.user);
+      return true;
+    } else {
+      console.log('Token is invalid or expired');
+      return false;
+    }
+  } catch (error) {
+    console.error('Error verifying token:', error);
+    return false;
+  }
+};
+
+// Usage
+const isValid = await verifyToken(localStorage.getItem('skillment_token'));
+if (!isValid) {
+  // Redirect to login or refresh token
+}
+```
+
+```python Python
+def verify_token(token):
+    try:
+        response = requests.get(
+            'https://api.skillment.in/api/auth/verify',
+            headers={'Authorization': f'Bearer {token}'}
+        )
+        
+        if response.status_code == 200:
+            data = response.json()
+            print(f"Token is valid for user: {data['user']['email']}")
+            return True
+        else:
+            print("Token is invalid or expired")
+            return False
+    except Exception as error:
+        print(f"Error verifying token: {error}")
+        return False
+```
+
+</CodeGroup>
+
+## OTP Authentication
+
+For additional security, Skillment supports OTP (One-Time Password) authentication:
+
+### Send OTP
+
+<CodeGroup>
+
+```javascript JavaScript
+const sendOTP = async (email) => {
+  const response = await fetch('https://api.skillment.in/api/auth/send-otp', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ email })
+  });
+
+  const data = await response.json();
+  if (data.success) {
+    console.log('OTP sent successfully');
+  } else {
+    console.error('Failed to send OTP:', data.error);
+  }
+};
+```
+
+```python Python
+def send_otp(email):
+    response = requests.post(
+        'https://api.skillment.in/api/auth/send-otp',
+        json={'email': email}
+    )
+    
+    data = response.json()
+    if data.get('success'):
+        print("OTP sent successfully")
+    else:
+        print(f"Failed to send OTP: {data.get('error')}")
+```
+
+</CodeGroup>
+
+### Verify OTP
+
+<CodeGroup>
+
+```javascript JavaScript
+const verifyOTP = async (email, otp) => {
+  const response = await fetch('https://api.skillment.in/api/auth/verify-otp', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ email, otp })
+  });
+
+  const data = await response.json();
+  if (data.success) {
+    console.log('OTP verified successfully');
+    // Proceed with login or next step
+  } else {
+    console.error('OTP verification failed:', data.error);
+  }
+};
+```
+
+```python Python
+def verify_otp(email, otp):
+    response = requests.post(
+        'https://api.skillment.in/api/auth/verify-otp',
+        json={'email': email, 'otp': otp}
+    )
+    
+    data = response.json()
+    if data.get('success'):
+        print("OTP verified successfully")
+        return True
+    else:
+        print(f"OTP verification failed: {data.get('error')}")
+        return False
+```
+
+</CodeGroup>
+
+## Logout
+
+To properly logout and invalidate your token:
+
+<CodeGroup>
+
+```javascript JavaScript
+const logout = async () => {
+  const token = localStorage.getItem('skillment_token');
+  
+  try {
+    const response = await fetch('https://api.skillment.in/api/auth/logout', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`
+      }
+    });
+
+    if (response.ok) {
+      // Clear stored token
+      localStorage.removeItem('skillment_token');
+      console.log('Logged out successfully');
+      
+      // Redirect to login page
+      window.location.href = '/login';
+    }
+  } catch (error) {
+    console.error('Logout error:', error);
+    // Clear token anyway
+    localStorage.removeItem('skillment_token');
+  }
+};
+```
+
+```python Python
+def logout(token):
+    try:
+        response = requests.post(
+            'https://api.skillment.in/api/auth/logout',
+            headers={'Authorization': f'Bearer {token}'}
+        )
+        
+        if response.status_code == 200:
+            print("Logged out successfully")
+            # Clear stored token from your storage
+            return True
+        else:
+            print("Logout failed")
+            return False
+    except Exception as error:
+        print(f"Logout error: {error}")
+        # Clear token anyway for security
+        return False
+```
+
+</CodeGroup>
+
+## Error Handling
+
+Common authentication errors and how to handle them:
+
+<AccordionGroup>
+  <Accordion title="401 Unauthorized">
+    **Cause**: Invalid or expired token
+    
+    **Solution**: Re-authenticate by calling the login endpoint
+    
+    ```javascript
+    if (response.status === 401) {
+      // Token expired or invalid
+      localStorage.removeItem('skillment_token');
+      window.location.href = '/login';
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="403 Forbidden">
+    **Cause**: Valid token but insufficient permissions
+    
+    **Solution**: Check user role and permissions, or contact admin
+    
+    ```javascript
+    if (response.status === 403) {
+      console.error('Insufficient permissions for this action');
+      // Show appropriate error message to user
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Invalid Credentials">
+    **Cause**: Wrong email, password, or organization name
+    
+    **Solution**: Verify credentials and organization name (case-sensitive)
+    
+    ```javascript
+    const data = await response.json();
+    if (data.code === 'INVALID_CREDENTIALS') {
+      console.error('Please check your email and password');
+    } else if (data.code === 'ORGANIZATION_ACCESS_DENIED') {
+      console.error('Invalid organization name or access denied');
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Rate Limiting">
+    **Cause**: Too many authentication attempts
+    
+    **Solution**: Wait before retrying, implement exponential backoff
+    
+    ```javascript
+    if (response.status === 429) {
+      const retryAfter = response.headers.get('Retry-After');
+      console.log(`Rate limited. Retry after ${retryAfter} seconds`);
+    }
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Security Best Practices
+
+<Warning>
+Follow these security practices when handling authentication tokens:
+</Warning>
+
+### Token Storage
+
+<CardGroup cols={2}>
+  <Card title="✅ Secure Storage" icon="shield">
+    - Use secure storage mechanisms
+    - Avoid localStorage for sensitive data
+    - Consider using httpOnly cookies
+    - Implement proper token encryption
+  </Card>
+  <Card title="❌ Avoid" icon="warning">
+    - Don't store tokens in plain text
+    - Don't log tokens in console
+    - Don't expose tokens in URLs
+    - Don't store in localStorage for production
+  </Card>
+</CardGroup>
+
+### Implementation Examples
+
+<Tabs>
+  <Tab title="React (Secure)">
+    ```javascript
+    // Using a secure token manager
+    class TokenManager {
+      constructor() {
+        this.token = null;
+        this.refreshTimer = null;
+      }
+
+      async login(credentials) {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(credentials)
+        });
+
+        const data = await response.json();
+        if (data.success) {
+          this.setToken(data.token);
+          this.scheduleRefresh(data.expiresIn);
+        }
+        return data;
+      }
+
+      setToken(token) {
+        this.token = token;
+        // Store in secure httpOnly cookie via backend
+        document.cookie = `auth_token=${token}; httpOnly; secure; sameSite=strict`;
+      }
+
+      getToken() {
+        return this.token;
+      }
+
+      async logout() {
+        await fetch('/api/auth/logout', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${this.token}` }
+        });
+        
+        this.token = null;
+        document.cookie = 'auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        clearTimeout(this.refreshTimer);
+      }
+
+      scheduleRefresh(expiresIn) {
+        // Refresh token 1 minute before expiration
+        const refreshTime = (expiresIn - 60) * 1000;
+        this.refreshTimer = setTimeout(() => {
+          this.refreshToken();
+        }, refreshTime);
+      }
+
+      async refreshToken() {
+        try {
+          const response = await fetch('/api/auth/verify', {
+            headers: { 'Authorization': `Bearer ${this.token}` }
+          });
+          
+          if (!response.ok) {
+            this.logout();
+          }
+        } catch (error) {
+          console.error('Token refresh failed:', error);
+          this.logout();
+        }
+      }
+    }
+
+    // Usage
+    const tokenManager = new TokenManager();
+    export default tokenManager;
+    ```
+  </Tab>
+  <Tab title="Node.js (Server)">
+    ```javascript
+    const jwt = require('jsonwebtoken');
+    const crypto = require('crypto');
+
+    class AuthService {
+      constructor() {
+        this.secretKey = process.env.JWT_SECRET;
+        this.tokenBlacklist = new Set(); // In production, use Redis
+      }
+
+      async authenticate(req, res, next) {
+        try {
+          const authHeader = req.headers.authorization;
+          if (!authHeader || !authHeader.startsWith('Bearer ')) {
+            return res.status(401).json({ error: 'No token provided' });
+          }
+
+          const token = authHeader.substring(7);
+          
+          // Check if token is blacklisted
+          if (this.tokenBlacklist.has(token)) {
+            return res.status(401).json({ error: 'Token revoked' });
+          }
+
+          const decoded = jwt.verify(token, this.secretKey);
+          
+          // Verify token in database
+          const session = await this.verifySession(decoded.userId, token);
+          if (!session) {
+            return res.status(401).json({ error: 'Invalid session' });
+          }
+
+          req.user = decoded;
+          req.token = token;
+          next();
+        } catch (error) {
+          if (error.name === 'TokenExpiredError') {
+            return res.status(401).json({ error: 'Token expired' });
+          }
+          return res.status(401).json({ error: 'Invalid token' });
+        }
+      }
+
+      async logout(token) {
+        // Add token to blacklist
+        this.tokenBlacklist.add(token);
+        
+        // Remove from database
+        await this.invalidateSession(token);
+      }
+
+      generateSecureToken(payload) {
+        return jwt.sign(payload, this.secretKey, {
+          expiresIn: '7d',
+          issuer: 'skillment',
+          audience: 'skillment-api'
+        });
+      }
+    }
+
+    module.exports = new AuthService();
+    ```
+  </Tab>
+</Tabs>
+
+## Organization Registration
+
+To create a new organization account programmatically:
+
+<CodeGroup>
+
+```javascript JavaScript
+const registerOrganization = async (orgData) => {
+  const response = await fetch('https://api.skillment.in/api/auth/register', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      email: 'admin@newcompany.com',
+      password: 'secure-password-123',
+      firstName: 'John',
+      lastName: 'Doe',
+      phone: '+1234567890',
+      gender: 'male',
+      orgName: 'new-company', // Must be unique and URL-friendly
+      orgType: 'technology',
+      orgSize: '10-50',
+      plan: 'free', // or 'elite'
+      termsAccepted: true,
+      newsletterOptIn: false
+    })
+  });
+
+  const data = await response.json();
+  if (data.success) {
+    console.log('Organization created:', data.organization);
+    console.log('Admin user created:', data.user);
+    console.log('Access token:', data.token);
+    console.log('Dashboard URL:', data.redirectUrl);
+  } else {
+    console.error('Registration failed:', data.error);
+  }
+};
+```
+
+```python Python
+def register_organization(org_data):
+    response = requests.post(
+        'https://api.skillment.in/api/auth/register',
+        json={
+            'email': 'admin@newcompany.com',
+            'password': 'secure-password-123',
+            'firstName': 'John',
+            'lastName': 'Doe',
+            'phone': '+1234567890',
+            'gender': 'male',
+            'orgName': 'new-company',
+            'orgType': 'technology',
+            'orgSize': '10-50',
+            'plan': 'free',
+            'termsAccepted': True,
+            'newsletterOptIn': False
+        }
+    )
+    
+    data = response.json()
+    if data.get('success'):
+        print(f"Organization created: {data['organization']}")
+        return data['token']
+    else:
+        print(f"Registration failed: {data.get('error')}")
+        return None
+```
+
+</CodeGroup>
+
+<Note>
+Organization names must be unique, URL-friendly (alphanumeric + hyphens), and will be used as subdomains (e.g., `company-name.skillment.in`).
+</Note>
+
+## Testing Authentication
+
+Here's a simple test to verify your authentication setup:
+
+<CodeGroup>
+
+```javascript Test Authentication
+const testAuthentication = async () => {
+  try {
+    console.log('🔐 Testing authentication...');
+    
+    // 1. Login
+    const loginResponse = await fetch('https://api.skillment.in/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'your-email@company.com',
+        password: 'your-password',
+        organization: 'your-org'
+      })
+    });
+
+    const loginData = await loginResponse.json();
+    if (!loginData.success) {
+      throw new Error(`Login failed: ${loginData.error}`);
+    }
+    
+    console.log('✅ Login successful');
+    const token = loginData.token;
+
+    // 2. Verify token
+    const verifyResponse = await fetch('https://api.skillment.in/api/auth/verify', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+
+    if (!verifyResponse.ok) {
+      throw new Error('Token verification failed');
+    }
+    
+    console.log('✅ Token verification successful');
+
+    // 3. Test API call
+    const apiResponse = await fetch('https://api.skillment.in/api/assessments/stats', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+
+    if (!apiResponse.ok) {
+      throw new Error('API call failed');
+    }
+    
+    console.log('✅ API call successful');
+
+    // 4. Logout
+    const logoutResponse = await fetch('https://api.skillment.in/api/auth/logout', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+
+    if (logoutResponse.ok) {
+      console.log('✅ Logout successful');
+    }
+
+    console.log('🎉 All authentication tests passed!');
+    
+  } catch (error) {
+    console.error('❌ Authentication test failed:', error.message);
+  }
+};
+
+// Run the test
+testAuthentication();
+```
+
+</CodeGroup>
+
+## Next Steps
+
+Now that you understand authentication, you can:
+
+<CardGroup cols={2}>
+  <Card
+    title="Explore API Reference"
+    icon="book"
+    href="/api-reference/overview"
+  >
+    Browse all available API endpoints
+  </Card>
+  <Card
+    title="Create Assessments"
+    icon="plus"
+    href="/api-reference/assessments/create"
+  >
+    Start creating your first assessment
+  </Card>
+  <Card
+    title="Manage Participants"
+    icon="users"
+    href="/api-reference/participants/create"
+  >
+    Add and manage participants
+  </Card>
+  <Card
+    title="Error Handling Guide"
+    icon="exclamation-triangle"
+    href="/guides/error-handling"
+  >
+    Learn best practices for error handling
+  </Card>
+</CardGroup>

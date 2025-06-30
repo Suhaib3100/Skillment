@@ -1,0 +1,589 @@
+---
+title: 'API Overview'
+description: 'Complete reference for the Skillment REST API'
+---
+
+## Base URL
+
+All API requests should be made to:
+
+```
+https://api.skillment.in/api
+```
+
+## Authentication
+
+The Skillment API uses **Bearer token authentication**. Include your JWT token in the Authorization header:
+
+```
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+<Note>
+Get your token by authenticating through the [login endpoint](/api-reference/authentication/login). Tokens expire after 7 days.
+</Note>
+
+## Request Format
+
+### Headers
+
+All requests should include these headers:
+
+```http
+Content-Type: application/json
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+### HTTP Methods
+
+The API uses standard HTTP methods:
+
+- **GET** - Retrieve data
+- **POST** - Create new resources
+- **PUT** - Update existing resources
+- **DELETE** - Remove resources
+
+## Response Format
+
+All API responses follow a consistent structure:
+
+<CodeGroup>
+
+```json Success Response
+{
+  "success": true,
+  "data": {
+    // Response data here
+  },
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 100,
+    "totalPages": 10
+  }
+}
+```
+
+```json Error Response
+{
+  "error": "Error message",
+  "code": "ERROR_CODE",
+  "details": {
+    // Additional error details
+  }
+}
+```
+
+</CodeGroup>
+
+## Pagination
+
+List endpoints support pagination with these query parameters:
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `page` | integer | 1 | Page number |
+| `limit` | integer | 10 | Items per page |
+| `search` | string | - | Search term |
+
+Example:
+```
+GET /assessments?page=2&limit=20&search=javascript
+```
+
+## Rate Limiting
+
+API endpoints have the following rate limits:
+
+<CardGroup cols={3}>
+  <Card title="Authentication" icon="key">
+    **5 requests/minute**
+    
+    Login, logout, register endpoints
+  </Card>
+  <Card title="General API" icon="server">
+    **100 requests/minute**
+    
+    Most CRUD operations
+  </Card>
+  <Card title="Code Execution" icon="code">
+    **10 executions/minute**
+    
+    Code runner API calls
+  </Card>
+</CardGroup>
+
+Rate limit headers are included in responses:
+
+```http
+X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 95
+X-RateLimit-Reset: 1640995200
+```
+
+## Status Codes
+
+The API uses standard HTTP status codes:
+
+<AccordionGroup>
+  <Accordion title="2xx Success">
+    - **200 OK** - Request successful
+    - **201 Created** - Resource created successfully
+    - **204 No Content** - Request successful, no content returned
+  </Accordion>
+  
+  <Accordion title="4xx Client Errors">
+    - **400 Bad Request** - Invalid request data
+    - **401 Unauthorized** - Authentication required
+    - **403 Forbidden** - Insufficient permissions
+    - **404 Not Found** - Resource not found
+    - **409 Conflict** - Resource conflict (e.g., duplicate email)
+    - **422 Unprocessable Entity** - Validation errors
+    - **429 Too Many Requests** - Rate limit exceeded
+  </Accordion>
+  
+  <Accordion title="5xx Server Errors">
+    - **500 Internal Server Error** - Server error
+    - **502 Bad Gateway** - Gateway error
+    - **503 Service Unavailable** - Service temporarily unavailable
+  </Accordion>
+</AccordionGroup>
+
+## Error Codes
+
+Common error codes returned by the API:
+
+| Code | Description |
+|------|-------------|
+| `VALIDATION_ERROR` | Request validation failed |
+| `UNAUTHORIZED` | Authentication required |
+| `FORBIDDEN` | Insufficient permissions |
+| `NOT_FOUND` | Resource not found |
+| `CONFLICT` | Resource conflict |
+| `RATE_LIMITED` | Too many requests |
+| `INTERNAL_ERROR` | Server error |
+| `INVALID_CREDENTIALS` | Wrong email/password |
+| `ORGANIZATION_ACCESS_DENIED` | Invalid organization |
+
+## API Endpoints Overview
+
+### Authentication
+<CardGroup cols={2}>
+  <Card title="Register" icon="user-plus" href="/api-reference/authentication/register">
+    Create new organization account
+  </Card>
+  <Card title="Login" icon="sign-in-alt" href="/api-reference/authentication/login">
+    Authenticate and get token
+  </Card>
+  <Card title="Verify Token" icon="shield-alt" href="/api-reference/authentication/verify">
+    Verify token validity
+  </Card>
+  <Card title="Logout" icon="sign-out-alt" href="/api-reference/authentication/logout">
+    Invalidate current session
+  </Card>
+</CardGroup>
+
+### Assessments
+<CardGroup cols={2}>
+  <Card title="List Assessments" icon="list" href="/api-reference/assessments/list">
+    Get all assessments with filtering
+  </Card>
+  <Card title="Create Assessment" icon="plus" href="/api-reference/assessments/create">
+    Create new assessment
+  </Card>
+  <Card title="Get Assessment" icon="eye" href="/api-reference/assessments/get">
+    Get assessment details
+  </Card>
+  <Card title="Update Assessment" icon="edit" href="/api-reference/assessments/update">
+    Update existing assessment
+  </Card>
+</CardGroup>
+
+### Participants
+<CardGroup cols={2}>
+  <Card title="List Participants" icon="users" href="/api-reference/participants/list">
+    Get all participants
+  </Card>
+  <Card title="Create Participant" icon="user-plus" href="/api-reference/participants/create">
+    Add new participant
+  </Card>
+  <Card title="Bulk Operations" icon="layer-group" href="/api-reference/participants/bulk">
+    Bulk participant operations
+  </Card>
+  <Card title="Export Data" icon="download" href="/api-reference/participants/export">
+    Export participant data
+  </Card>
+</CardGroup>
+
+### Questions
+<CardGroup cols={2}>
+  <Card title="List Questions" icon="question" href="/api-reference/questions/list">
+    Get questions for assessment
+  </Card>
+  <Card title="Create Question" icon="plus-circle" href="/api-reference/questions/create">
+    Add question to assessment
+  </Card>
+  <Card title="Update Question" icon="edit" href="/api-reference/questions/update">
+    Update existing question
+  </Card>
+  <Card title="Delete Question" icon="trash" href="/api-reference/questions/delete">
+    Remove question
+  </Card>
+</CardGroup>
+
+### Email & Communications
+<CardGroup cols={2}>
+  <Card title="Send Email" icon="envelope" href="/api-reference/email/send">
+    Send custom emails
+  </Card>
+  <Card title="Email Templates" icon="file-alt" href="/api-reference/email/templates">
+    Manage email templates
+  </Card>
+  <Card title="Send Credentials" icon="key" href="/api-reference/email/credentials">
+    Send candidate credentials
+  </Card>
+  <Card title="Email Metrics" icon="chart-bar" href="/api-reference/email/metrics">
+    Track email performance
+  </Card>
+</CardGroup>
+
+### Organizations & Teams
+<CardGroup cols={2}>
+  <Card title="Organization Info" icon="building" href="/api-reference/organizations/get">
+    Get organization details
+  </Card>
+  <Card title="Team Management" icon="users-cog" href="/api-reference/team/list">
+    Manage team members
+  </Card>
+  <Card title="Invite Members" icon="user-plus" href="/api-reference/team/invite">
+    Invite team members
+  </Card>
+  <Card title="Billing Info" icon="credit-card" href="/api-reference/billing/data">
+    Manage billing & subscriptions
+  </Card>
+</CardGroup>
+
+## Code Examples
+
+### Basic API Call
+
+<CodeGroup>
+
+```javascript JavaScript
+const token = 'your-jwt-token';
+
+const response = await fetch('https://api.skillment.in/api/assessments', {
+  method: 'GET',
+  headers: {
+    'Authorization': `Bearer ${token}`,
+    'Content-Type': 'application/json'
+  }
+});
+
+if (!response.ok) {
+  const error = await response.json();
+  console.error('API Error:', error);
+  throw new Error(error.message);
+}
+
+const data = await response.json();
+console.log('Assessments:', data);
+```
+
+```python Python
+import requests
+
+token = 'your-jwt-token'
+headers = {
+    'Authorization': f'Bearer {token}',
+    'Content-Type': 'application/json'
+}
+
+response = requests.get(
+    'https://api.skillment.in/api/assessments',
+    headers=headers
+)
+
+if response.status_code == 200:
+    data = response.json()
+    print('Assessments:', data)
+else:
+    error = response.json()
+    print('API Error:', error)
+```
+
+```curl cURL
+curl -X GET https://api.skillment.in/api/assessments \
+  -H "Authorization: Bearer your-jwt-token" \
+  -H "Content-Type: application/json"
+```
+
+</CodeGroup>
+
+### Error Handling
+
+<CodeGroup>
+
+```javascript JavaScript
+const handleApiCall = async (url, options = {}) => {
+  try {
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        ...options.headers
+      }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      // Handle specific error codes
+      switch (data.code) {
+        case 'UNAUTHORIZED':
+          // Redirect to login
+          window.location.href = '/login';
+          break;
+        case 'VALIDATION_ERROR':
+          console.error('Validation errors:', data.details);
+          break;
+        case 'RATE_LIMITED':
+          console.error('Rate limited. Please wait before retrying.');
+          break;
+        default:
+          console.error('API Error:', data.error);
+      }
+      throw new Error(data.error);
+    }
+
+    return data;
+  } catch (error) {
+    console.error('Request failed:', error);
+    throw error;
+  }
+};
+
+// Usage
+try {
+  const assessments = await handleApiCall('https://api.skillment.in/api/assessments');
+  console.log(assessments);
+} catch (error) {
+  // Handle error appropriately
+}
+```
+
+```python Python
+import requests
+import time
+
+def handle_api_call(url, method='GET', data=None, headers=None):
+    """
+    Handle API calls with proper error handling and retry logic
+    """
+    if headers is None:
+        headers = {}
+    
+    headers.update({
+        'Authorization': f'Bearer {token}',
+        'Content-Type': 'application/json'
+    })
+    
+    max_retries = 3
+    retry_delay = 1
+    
+    for attempt in range(max_retries):
+        try:
+            response = requests.request(method, url, json=data, headers=headers)
+            
+            if response.status_code == 200:
+                return response.json()
+            elif response.status_code == 429:
+                # Rate limited, wait and retry
+                retry_after = int(response.headers.get('Retry-After', retry_delay))
+                print(f"Rate limited. Waiting {retry_after} seconds...")
+                time.sleep(retry_after)
+                retry_delay *= 2  # Exponential backoff
+                continue
+            elif response.status_code == 401:
+                print("Unauthorized. Please check your token.")
+                break
+            else:
+                error_data = response.json()
+                print(f"API Error: {error_data.get('error')}")
+                break
+                
+        except requests.exceptions.RequestException as e:
+            print(f"Request failed: {e}")
+            if attempt < max_retries - 1:
+                time.sleep(retry_delay)
+                retry_delay *= 2
+            else:
+                raise
+    
+    return None
+
+# Usage
+assessments = handle_api_call('https://api.skillment.in/api/assessments')
+if assessments:
+    print('Success:', assessments)
+```
+
+</CodeGroup>
+
+### Pagination Example
+
+<CodeGroup>
+
+```javascript JavaScript
+const getAllAssessments = async () => {
+  let allAssessments = [];
+  let page = 1;
+  let hasMore = true;
+
+  while (hasMore) {
+    const response = await fetch(
+      `https://api.skillment.in/api/assessments?page=${page}&limit=50`,
+      {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      }
+    );
+
+    const data = await response.json();
+    
+    allAssessments.push(...data.data);
+    
+    hasMore = page < data.pagination.totalPages;
+    page++;
+  }
+
+  return allAssessments;
+};
+
+// Usage
+const allAssessments = await getAllAssessments();
+console.log(`Total assessments: ${allAssessments.length}`);
+```
+
+```python Python
+def get_all_assessments():
+    all_assessments = []
+    page = 1
+    has_more = True
+    
+    while has_more:
+        response = requests.get(
+            f'https://api.skillment.in/api/assessments?page={page}&limit=50',
+            headers=headers
+        )
+        
+        if response.status_code == 200:
+            data = response.json()
+            all_assessments.extend(data['data'])
+            
+            has_more = page < data['pagination']['totalPages']
+            page += 1
+        else:
+            print(f"Error fetching page {page}")
+            break
+    
+    return all_assessments
+
+# Usage
+all_assessments = get_all_assessments()
+print(f"Total assessments: {len(all_assessments)}")
+```
+
+</CodeGroup>
+
+## SDK and Libraries
+
+While we don't currently provide official SDKs, the API is designed to work well with standard HTTP libraries:
+
+<CardGroup cols={3}>
+  <Card title="JavaScript/Node.js" icon="js">
+    - fetch API (browser)
+    - axios
+    - node-fetch
+  </Card>
+  <Card title="Python" icon="python">
+    - requests
+    - httpx
+    - aiohttp
+  </Card>
+  <Card title="Other Languages" icon="code">
+    - curl (command line)
+    - Any HTTP client library
+  </Card>
+</CardGroup>
+
+## Webhooks
+
+Skillment supports webhooks for real-time notifications. See our [webhooks guide](/guides/webhooks) for setup instructions.
+
+Common webhook events:
+- Assessment completed
+- Participant assigned
+- Code execution finished
+- Proctoring violation detected
+
+## Testing
+
+### API Testing Tools
+
+<CardGroup cols={2}>
+  <Card title="Postman Collection" icon="file-import">
+    Import our Postman collection for easy API testing
+    
+    [Download Collection](#)
+  </Card>
+  <Card title="OpenAPI Spec" icon="file-code">
+    Use our OpenAPI specification with your favorite tools
+    
+    [View Spec](#)
+  </Card>
+</CardGroup>
+
+### Testing Environment
+
+Use our sandbox environment for testing:
+
+```
+Base URL: https://api-sandbox.skillment.in/api
+```
+
+<Note>
+The sandbox environment is reset daily and should only be used for testing purposes.
+</Note>
+
+## Support
+
+Need help with the API? We're here to assist:
+
+<CardGroup cols={3}>
+  <Card title="Documentation" icon="book">
+    Browse our comprehensive docs
+  </Card>
+  <Card title="Community" icon="users">
+    Join our Slack community for peer support
+  </Card>
+  <Card title="Direct Support" icon="envelope">
+    Email us at api-support@skillment.in
+  </Card>
+</CardGroup>
+
+## Changelog
+
+Stay updated with API changes:
+
+- **v2.1.0** - Added bulk operations for participants
+- **v2.0.0** - Introduced new authentication flow
+- **v1.5.0** - Added proctoring API endpoints
+- **v1.4.0** - Enhanced email management
+
+<Note>
+We follow semantic versioning and provide migration guides for breaking changes.
+</Note>

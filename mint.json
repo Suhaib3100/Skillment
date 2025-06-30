@@ -1,0 +1,276 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "Skillment API Documentation",
+  "logo": {
+    "dark": "/logo/dark.svg",
+    "light": "/logo/light.svg"
+  },
+  "favicon": "/favicon.svg",
+  "colors": {
+    "primary": "#0f172a",
+    "light": "#64748b",
+    "dark": "#0f172a",
+    "anchors": {
+      "from": "#0f172a",
+      "to": "#64748b"
+    }
+  },
+  "topbarLinks": [
+    {
+      "name": "Support",
+      "url": "mailto:support@skillment.in"
+    }
+  ],
+  "topbarCtaButton": {
+    "name": "Dashboard",
+    "url": "https://skillment.in"
+  },
+  "tabs": [
+    {
+      "name": "API Reference",
+      "url": "api-reference"
+    },
+    {
+      "name": "Components",
+      "url": "components"
+    },
+    {
+      "name": "Examples",
+      "url": "examples"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/skillment"
+    },
+    {
+      "name": "Community",
+      "icon": "slack",
+      "url": "https://skillment.slack.com"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Get Started",
+      "pages": [
+        "introduction",
+        "quickstart",
+        "authentication"
+      ]
+    },
+    {
+      "group": "API Documentation",
+      "pages": [
+        "api-reference/overview",
+        {
+          "group": "Authentication",
+          "pages": [
+            "api-reference/authentication/register",
+            "api-reference/authentication/login",
+            "api-reference/authentication/verify",
+            "api-reference/authentication/logout",
+            "api-reference/authentication/candidate-login",
+            "api-reference/authentication/otp"
+          ]
+        },
+        {
+          "group": "Assessments",
+          "pages": [
+            "api-reference/assessments/list",
+            "api-reference/assessments/create",
+            "api-reference/assessments/get",
+            "api-reference/assessments/update",
+            "api-reference/assessments/delete",
+            "api-reference/assessments/stats",
+            "api-reference/assessments/candidates"
+          ]
+        },
+        {
+          "group": "Participants",
+          "pages": [
+            "api-reference/participants/list",
+            "api-reference/participants/create",
+            "api-reference/participants/get",
+            "api-reference/participants/update",
+            "api-reference/participants/delete",
+            "api-reference/participants/bulk",
+            "api-reference/participants/export"
+          ]
+        },
+        {
+          "group": "Questions",
+          "pages": [
+            "api-reference/questions/list",
+            "api-reference/questions/create",
+            "api-reference/questions/update",
+            "api-reference/questions/delete"
+          ]
+        },
+        {
+          "group": "Organizations",
+          "pages": [
+            "api-reference/organizations/validate",
+            "api-reference/organizations/get",
+            "api-reference/organizations/update",
+            "api-reference/organizations/logo"
+          ]
+        },
+        {
+          "group": "Team",
+          "pages": [
+            "api-reference/team/list",
+            "api-reference/team/invite",
+            "api-reference/team/update",
+            "api-reference/team/remove",
+            "api-reference/team/invitation",
+            "api-reference/team/accept"
+          ]
+        },
+        {
+          "group": "Email",
+          "pages": [
+            "api-reference/email/templates",
+            "api-reference/email/send",
+            "api-reference/email/credentials",
+            "api-reference/email/logs",
+            "api-reference/email/metrics"
+          ]
+        },
+        {
+          "group": "Attempts",
+          "pages": [
+            "api-reference/attempts/assign",
+            "api-reference/attempts/start",
+            "api-reference/attempts/submit",
+            "api-reference/attempts/get"
+          ]
+        },
+        {
+          "group": "Proctoring",
+          "pages": [
+            "api-reference/proctoring/event",
+            "api-reference/proctoring/media"
+          ]
+        },
+        {
+          "group": "Billing",
+          "pages": [
+            "api-reference/billing/data",
+            "api-reference/billing/subscription",
+            "api-reference/billing/upgrade",
+            "api-reference/billing/status",
+            "api-reference/billing/cancel"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Components",
+      "pages": [
+        "components/overview",
+        {
+          "group": "Dashboard",
+          "pages": [
+            "components/dashboard/header",
+            "components/dashboard/sidebar",
+            "components/dashboard/content",
+            "components/dashboard/assessments-page",
+            "components/dashboard/participants-page"
+          ]
+        },
+        {
+          "group": "Assessment Builder",
+          "pages": [
+            "components/assessment/wizard",
+            "components/assessment/mcq-builder",
+            "components/assessment/coding-builder",
+            "components/assessment/type-selector"
+          ]
+        },
+        {
+          "group": "Candidate Panel",
+          "pages": [
+            "components/candidate/coding-exam",
+            "components/candidate/proctored-exam",
+            "components/candidate/system-checks",
+            "components/candidate/login"
+          ]
+        },
+        {
+          "group": "UI Components",
+          "pages": [
+            "components/ui/button",
+            "components/ui/badge",
+            "components/ui/modal",
+            "components/ui/form"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Code Runner",
+      "pages": [
+        "code-runner/overview",
+        "code-runner/websocket-events",
+        "code-runner/languages",
+        "code-runner/examples"
+      ]
+    },
+    {
+      "group": "Services",
+      "pages": [
+        "services/email",
+        "services/otp",
+        "services/proctoring"
+      ]
+    },
+    {
+      "group": "Client Libraries",
+      "pages": [
+        "libraries/api-client",
+        "libraries/authentication",
+        "libraries/utilities"
+      ]
+    },
+    {
+      "group": "Examples",
+      "pages": [
+        "examples/assessment-creation",
+        "examples/participant-management",
+        "examples/code-execution",
+        "examples/email-integration",
+        "examples/proctoring-setup"
+      ]
+    },
+    {
+      "group": "Types & Schemas",
+      "pages": [
+        "types/core-types",
+        "types/request-response",
+        "types/websocket-events"
+      ]
+    },
+    {
+      "group": "Guides",
+      "pages": [
+        "guides/error-handling",
+        "guides/rate-limiting",
+        "guides/security",
+        "guides/webhooks"
+      ]
+    }
+  ],
+  "footerSocials": {
+    "x": "https://x.com/skillment",
+    "github": "https://github.com/skillment",
+    "linkedin": "https://www.linkedin.com/company/skillment"
+  },
+  "api": {
+    "baseUrl": "https://api.skillment.in/api",
+    "auth": {
+      "method": "bearer"
+    }
+  }
+}

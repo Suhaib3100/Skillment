@@ -1,0 +1,173 @@
+---
+title: Introduction
+description: 'Welcome to the Skillment API Documentation'
+---
+
+<img
+  className="block dark:hidden"
+  src="/images/hero-light.svg"
+  alt="Hero Light"
+/>
+<img
+  className="hidden dark:block"
+  src="/images/hero-dark.svg"
+  alt="Hero Dark"
+/>
+
+## What is Skillment?
+
+Skillment is a comprehensive assessment platform designed for organizations to conduct technical assessments, coding challenges, and skill evaluations. Built with modern technologies and a monorepo architecture, Skillment provides a complete solution for talent assessment and recruitment.
+
+## Architecture Overview
+
+Skillment is built as a **monorepo using pnpm workspaces** with the following components:
+
+<CardGroup cols={2}>
+  <Card
+    title="Backend API"
+    icon="server"
+    href="/api-reference/overview"
+  >
+    Express.js API with Prisma ORM and PostgreSQL database
+  </Card>
+  <Card
+    title="Dashboard"
+    icon="chart-line"
+    href="/components/dashboard/header"
+  >
+    Next.js application for organizations to manage assessments
+  </Card>
+  <Card
+    title="Candidate Panel"
+    icon="user"
+    href="/components/candidate/coding-exam"
+  >
+    Next.js application for candidates to take assessments
+  </Card>
+  <Card
+    title="Code Runner"
+    icon="code"
+    href="/code-runner/overview"
+  >
+    Real-time code execution service with WebSocket support
+  </Card>
+</CardGroup>
+
+## Key Features
+
+<AccordionGroup>
+  <Accordion title="Assessment Management">
+    - Create coding challenges and MCQ tests
+    - Configure time limits and difficulty levels
+    - Add test cases and starter code
+    - Randomize questions and answers
+  </Accordion>
+
+  <Accordion title="Real-time Code Execution">
+    - Support for Python, Java, JavaScript, and C++
+    - Interactive code editor with Monaco
+    - Real-time output streaming
+    - Test case validation
+  </Accordion>
+
+  <Accordion title="Advanced Proctoring">
+    - Camera and microphone monitoring
+    - Fullscreen enforcement
+    - Tab switching detection
+    - Face detection and audio analysis
+    - Violation tracking and auto-submission
+  </Accordion>
+
+  <Accordion title="Team Collaboration">
+    - Multi-user organization support
+    - Role-based access control
+    - Team member invitations
+    - Collaborative assessment creation
+  </Accordion>
+
+  <Accordion title="Participant Management">
+    - Bulk participant import/export
+    - Tagging and categorization
+    - Assessment assignment
+    - Progress tracking
+  </Accordion>
+
+  <Accordion title="Email & Notifications">
+    - Automated credential delivery
+    - Welcome and invitation emails
+    - Assessment reminders
+    - Result notifications
+  </Accordion>
+</AccordionGroup>
+
+## Base URLs
+
+<CodeGroup>
+
+```bash Production
+Backend API: https://api.skillment.in/api
+Dashboard: https://{orgName}.skillment.in/dashboard
+Candidate Panel: https://candidate.skillment.in
+```
+
+```bash Development
+Backend API: http://localhost:3001/api
+Dashboard: http://localhost:3000
+Candidate Panel: http://localhost:3002
+Code Runner: ws://localhost:5000
+```
+
+</CodeGroup>
+
+## Getting Started
+
+<Steps>
+  <Step title="Authentication Setup">
+    Learn how to authenticate with the Skillment API using JWT tokens.
+    <Card title="Authentication Guide" icon="key" href="/authentication">
+      Set up authentication for your application
+    </Card>
+  </Step>
+  
+  <Step title="Create Your First Assessment">
+    Follow our quickstart guide to create your first assessment.
+    <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+      Get up and running in 5 minutes
+    </Card>
+  </Step>
+  
+  <Step title="Explore the API">
+    Browse our comprehensive API reference documentation.
+    <Card title="API Reference" icon="book" href="/api-reference/overview">
+      Complete API documentation with examples
+    </Card>
+  </Step>
+</Steps>
+
+## Support
+
+Need help getting started? We're here to help:
+
+<CardGroup cols={3}>
+  <Card
+    title="Email Support"
+    icon="envelope"
+    href="mailto:support@skillment.in"
+  >
+    Get direct support from our team
+  </Card>
+  <Card
+    title="Community"
+    icon="users"
+    href="https://skillment.slack.com"
+  >
+    Join our Slack community
+  </Card>
+  <Card
+    title="GitHub"
+    icon="github"
+    href="https://github.com/skillment"
+  >
+    Contribute to the project
+  </Card>
+</CardGroup>
