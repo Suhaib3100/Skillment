@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { CommandSearch } from "./command-search"
+import { ThemeToggle } from "./theme-toggle"
 import { logout } from "@/lib/auth-client"
 import Cookies from "js-cookie"
 
@@ -164,7 +165,7 @@ export function DashboardHeader() {
   }
 
   return (
-    <header className="border-b border-border/40 bg-card/30 backdrop-blur-xl">
+    <header className="border-b border-border/40 bg-card/95 backdrop-blur-xl">
       <div className="flex h-16 items-center justify-between px-6">
         <div className="flex items-center gap-4">
           <h2 className="text-xl font-semibold text-foreground">{currentPageName}</h2>
@@ -176,6 +177,9 @@ export function DashboardHeader() {
         <div className="flex items-center gap-4">
           {/* Command Search */}
           <CommandSearch />
+
+          {/* Theme Toggle */}
+          <ThemeToggle />
 
           {/* Notifications */}
           <Button variant="ghost" size="icon" className="rounded-2xl hover:bg-accent/80">

@@ -163,7 +163,7 @@ export function DashboardSidebar({ onCollapse }: { onCollapse?: (collapsed: bool
   // }, [])
 
   return (
-    <Sidebar className={`border-r border-border/40 bg-card/30 backdrop-blur-xl h-screen ${collapsed ? 'w-20' : 'w-64'} transition-all duration-200`}>
+    <Sidebar className={`border-r border-border/40 bg-sidebar backdrop-blur-xl h-screen ${collapsed ? 'w-20' : 'w-64'} transition-all duration-200`}>
       <SidebarHeader className="p-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Link href="/dashboard" className="flex items-center gap-2">

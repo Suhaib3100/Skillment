@@ -168,7 +168,7 @@ export function DashboardContent({ user }: DashboardContentProps) {
 
       {/* Enhanced Metrics Cards */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <Card className="rounded-3xl border-border/40 shadow-xl backdrop-blur-sm bg-gradient-to-br from-card to-card/50">
+        <Card className="rounded-3xl border-border/40 shadow-xl backdrop-blur-sm bg-card/95 dark:bg-gradient-to-br dark:from-card dark:to-card/50">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">Total Participants</CardTitle>
             <div className="rounded-2xl bg-blue-500/10 p-2">
@@ -186,7 +186,7 @@ export function DashboardContent({ user }: DashboardContentProps) {
           </CardContent>
         </Card>
 
-        <Card className="rounded-3xl border-border/40 shadow-xl backdrop-blur-sm bg-gradient-to-br from-card to-card/50">
+        <Card className="rounded-3xl border-border/40 shadow-xl backdrop-blur-sm bg-card/95 dark:bg-gradient-to-br dark:from-card dark:to-card/50">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">Assessments Created</CardTitle>
             <div className="rounded-2xl bg-purple-500/10 p-2">
@@ -278,7 +278,7 @@ export function DashboardContent({ user }: DashboardContentProps) {
       </div>
 
       {/* Quick Actions */}
-      <Card className="rounded-3xl border-border/40 shadow-xl backdrop-blur-sm bg-gradient-to-br from-card to-card/50">
+      <Card className="rounded-3xl border-border/40 shadow-xl backdrop-blur-sm bg-card/95 dark:bg-gradient-to-br dark:from-card dark:to-card/50">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
             <Zap className="h-5 w-5 text-primary" />

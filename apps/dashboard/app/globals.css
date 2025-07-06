@@ -4,24 +4,25 @@
 
 @layer base {
   :root {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 220 13% 8%;
-    --card-foreground: 210 40% 98%;
-    --popover: 220 13% 8%;
-    --popover-foreground: 210 40% 98%;
+    /* Light Theme Colors */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
     --primary: 14 100% 57%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 13% 12%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 220 13% 12%;
-    --muted-foreground: 215 20.2% 75%;
-    --accent: 220 13% 15%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 50%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 220 13% 18%;
-    --input: 220 13% 15%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
     --ring: 14 100% 57%;
     --chart-1: 14 100% 57%;
     --chart-2: 173 58% 50%;
@@ -32,9 +33,20 @@
     --warning: 38 92% 50%;
     --info: 199 89% 48%;
     --radius: 1rem;
+    
+    /* Light Theme Sidebar Colors */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 14 100% 57%;
   }
 
   .dark {
+    /* Enhanced Dark Theme Colors */
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
     --card: 220 13% 8%;
@@ -62,6 +74,16 @@
     --success: 142 76% 36%;
     --warning: 38 92% 50%;
     --info: 199 89% 48%;
+    
+    /* Dark Theme Sidebar Colors */
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 14 100% 57%;
   }
 }
 
@@ -69,44 +91,96 @@
   * {
     @apply border-border;
   }
+  
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.05) 0%, transparent 50%),
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Light Theme Background */
+  body:not(.dark) {
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+  }
+  
+  /* Dark Theme Background */
+  body.dark {
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.05) 0%, transparent 50%),
       radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
       radial-gradient(circle at 40% 40%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
   }
 }
 
-/* Enhanced gradient backgrounds */
-.gradient-bg {
-  background: linear-gradient(135deg, hsl(222.2 84% 4.9%) 0%, hsl(220 13% 6%) 50%, hsl(222.2 84% 4.9%) 100%);
+/* Enhanced Light Theme Gradients */
+:root {
+  .light-card-gradient {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.85) 50%,
+      rgba(255, 255, 255, 0.95) 100%
+    );
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 
+      0 1px 3px rgba(0, 0, 0, 0.1),
+      0 8px 32px rgba(0, 0, 0, 0.04),
+      0 1px 0 rgba(255, 255, 255, 0.8) inset;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .light-card-gradient:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.92) 50%,
+      rgba(255, 255, 255, 0.98) 100%
+    );
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 
+      0 4px 6px rgba(0, 0, 0, 0.1),
+      0 12px 40px rgba(0, 0, 0, 0.08),
+      0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    transform: translateY(-1px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 }
 
-.card-gradient {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.04) 50%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 -1px 0 rgba(0, 0, 0, 0.2) inset;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+/* Enhanced Dark Theme Gradients */
+.dark {
+  .card-gradient {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.04) 50%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.4), 
+      0 1px 0 rgba(255, 255, 255, 0.1) inset, 
+      0 -1px 0 rgba(0, 0, 0, 0.2) inset;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .card-gradient:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 }
 
-.card-gradient:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.06) 50%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transform: translateY(-2px);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
+/* Universal Primary Gradient */
 .primary-gradient {
   background: linear-gradient(135deg, hsl(14 100% 57%) 0%, hsl(14 100% 52%) 50%, hsl(14 100% 47%) 100%);
   box-shadow: 0 8px 32px rgba(255, 107, 53, 0.4), 0 1px 0 rgba(255, 255, 255, 0.2) inset;
@@ -118,6 +192,7 @@
   transform: translateY(-1px);
 }
 
+/* Status Gradients */
 .success-gradient {
   background: linear-gradient(135deg, hsl(142 76% 36%) 0%, hsl(142 76% 32%) 100%);
   box-shadow: 0 8px 32px rgba(34, 197, 94, 0.3);
@@ -133,7 +208,7 @@
   box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
 }
 
-/* Enhanced curved edges */
+/* Enhanced Rounded Corners */
 .rounded-2xl {
   border-radius: 1rem;
 }
@@ -146,7 +221,7 @@
   border-radius: 2rem;
 }
 
-/* Professional glow effects */
+/* Professional Glow Effects */
 .glow-primary {
   box-shadow: 0 0 20px rgba(255, 107, 53, 0.3), 0 0 40px rgba(255, 107, 53, 0.1), 0 0 80px rgba(255, 107, 53, 0.05);
 }
@@ -163,7 +238,7 @@
   box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 40px rgba(59, 130, 246, 0.1);
 }
 
-/* Professional animations */
+/* Professional Animations */
 @keyframes slideInUp {
   from {
     opacity: 0;
@@ -207,7 +282,7 @@
   animation: scaleIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Professional table styling */
+/* Professional Table Styling */
 .professional-table {
   border-collapse: separate;
   border-spacing: 0;
@@ -232,7 +307,21 @@
   background: rgba(255, 255, 255, 0.02);
 }
 
-/* Enhanced button styles */
+/* Light Theme Table Styling */
+:root .professional-table th {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.02) 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+:root .professional-table td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+:root .professional-table tr:hover td {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Enhanced Button Styles */
 .btn-professional {
   position: relative;
   overflow: hidden;
@@ -254,59 +343,114 @@
   left: 100%;
 }
 
-/* Professional input styling */
+/* Professional Input Styling */
 .input-professional {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(8px);
   transition: all 0.3s ease;
 }
 
-.input-professional:focus {
+.dark .input-professional {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.dark .input-professional:focus {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 107, 53, 0.5);
   box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
 }
 
-/* Professional badge styling */
-.badge-professional {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+:root .input-professional {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(8px);
-  font-weight: 500;
-  letter-spacing: 0.025em;
 }
 
-/* Professional scrollbar */
-::-webkit-scrollbar {
+:root .input-professional:focus {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 107, 53, 0.5);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+/* Professional Badge Styling */
+.badge-professional {
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  backdrop-filter: blur(8px);
+}
+
+.dark .badge-professional {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+:root .badge-professional {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.04) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Professional Scrollbar - Light Theme */
+:root::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
-::-webkit-scrollbar-track {
+:root::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+:root::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.8) 0%, rgba(255, 107, 53, 0.6) 100%);
+  border-radius: 4px;
+}
+
+:root::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.9) 0%, rgba(255, 107, 53, 0.7) 100%);
+}
+
+/* Professional Scrollbar - Dark Theme */
+.dark::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.05);
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb {
+.dark::-webkit-scrollbar-thumb {
   background: linear-gradient(135deg, rgba(255, 107, 53, 0.6) 0%, rgba(255, 107, 53, 0.4) 100%);
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
+.dark::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, rgba(255, 107, 53, 0.8) 0%, rgba(255, 107, 53, 0.6) 100%);
 }
 
-/* Professional loading states */
+/* Professional Loading States */
 .loading-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.dark .loading-shimmer {
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.05) 25%,
     rgba(255, 255, 255, 0.1) 50%,
     rgba(255, 255, 255, 0.05) 75%
   );
-  background-size: 200% 100%;
-  animation: shimmer 2s infinite;
+}
+
+:root .loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.05) 25%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.05) 75%
+  );
 }
 
 @keyframes shimmer {
@@ -318,7 +462,7 @@
   }
 }
 
-/* Professional status indicators */
+/* Professional Status Indicators */
 .status-indicator {
   position: relative;
   display: inline-flex;
@@ -347,9 +491,9 @@
   }
 }
 
-/* Professional typography */
+/* Professional Typography */
 .text-gradient {
-  background: linear-gradient(135deg, hsl(210 40% 98%) 0%, hsl(215 20.2% 75%) 100%);
+  background: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--muted-foreground)) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -362,7 +506,7 @@
   background-clip: text;
 }
 
-/* Professional spacing utilities */
+/* Professional Spacing Utilities */
 .space-professional > * + * {
   margin-top: 1.5rem;
 }
@@ -375,7 +519,7 @@
   margin-top: 2rem;
 }
 
-/* Professional grid layouts */
+/* Professional Grid Layouts */
 .grid-professional {
   display: grid;
   gap: 1.5rem;
@@ -392,4 +536,9 @@
   display: grid;
   gap: 2rem;
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+/* Theme Transition */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
