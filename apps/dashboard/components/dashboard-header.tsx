@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { CommandSearch } from "./command-search"
+import { ThemeToggle } from "./theme-toggle"
 import { logout } from "@/lib/auth-client"
 import Cookies from "js-cookie"
 
@@ -176,6 +177,9 @@ export function DashboardHeader() {
         <div className="flex items-center gap-4">
           {/* Command Search */}
           <CommandSearch />
+
+          {/* Theme Toggle */}
+          <ThemeToggle />
 
           {/* Notifications */}
           <Button variant="ghost" size="icon" className="rounded-2xl hover:bg-accent/80">

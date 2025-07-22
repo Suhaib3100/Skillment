@@ -2757,8 +2757,8 @@ packages:
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
-  unlayer-types@1.279.0:
-    resolution: {integrity: sha512-J8cYUsH2tdBtVoF+n9wIELToNle738hE+mJtGQiTo9G2LOSOt7P6OO4IKVZwx3x7Ir9sbBLOwy2ik9rMiKuvPw==}
+  unlayer-types@1.281.0:
+    resolution: {integrity: sha512-YbsljFNAwwzvU+l7ulXZJ83+FpBNi9gd3fT9+nqSLMGPs9BF4Di1AEdNcnMyDH9CJsJfSpcuIOYHuymqnp2+Gw==}
 
   update-browserslist-db@1.1.3:
     resolution: {integrity: sha512-UxhIZQ+QInVdunkDAaiazvvT/+fXL5Osr0JZlJulepYu6Jd7qJtDZjlur0emRlT71EN3ScPoE7gvsuIKKNavKw==}
@@ -5048,7 +5048,7 @@ snapshots:
   react-email-editor@1.7.11(react@19.1.0):
     dependencies:
       react: 19.1.0
-      unlayer-types: 1.279.0
+      unlayer-types: 1.281.0
 
   react-hook-form@7.58.1(react@19.1.0):
     dependencies:
@@ -5357,7 +5357,7 @@ snapshots:
 
   undici-types@6.21.0: {}
 
-  unlayer-types@1.279.0: {}
+  unlayer-types@1.281.0: {}
 
   update-browserslist-db@1.1.3(browserslist@4.25.1):
     dependencies:
