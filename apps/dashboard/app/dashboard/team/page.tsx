@@ -229,16 +229,19 @@ export default function TeamPage() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Team Management</h1>
-          <p className="text-muted-foreground">
+        <div className="space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent transition-all duration-300 hover:scale-105">
+            Team Management
+          </h1>
+          <p className="text-muted-foreground flex items-center gap-2">
+            <Users className="h-4 w-4 transition-transform duration-300 hover:rotate-12" />
             Manage your team members and their permissions
           </p>
         </div>
         <Dialog open={isInviteDialogOpen} onOpenChange={setIsInviteDialogOpen}>
           <DialogTrigger asChild>
-            <Button>
-              <UserPlus className="mr-2 h-4 w-4" />
+            <Button className="rounded-2xl primary-gradient transition-all duration-300 hover:scale-105 hover:shadow-lg">
+              <UserPlus className="mr-2 h-4 w-4 transition-transform duration-300 hover:rotate-90" />
               Invite Team Member
             </Button>
           </DialogTrigger>
@@ -369,24 +372,24 @@ export default function TeamPage() {
       </div>
 
       {/* Filters */}
-      <Card>
+      <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
         <CardContent className="pt-6">
           <div className="flex items-center space-x-4">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
               <Input
                 placeholder="Search team members..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
+                className="pl-10 rounded-2xl transition-all duration-300 hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[180px]">
-                <Filter className="mr-2 h-4 w-4" />
+              <SelectTrigger className="w-[180px] rounded-2xl transition-all duration-300 hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <Filter className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                 <SelectValue placeholder="Filter by status" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="rounded-2xl border-border/40 bg-card/80 backdrop-blur-xl">
                 <SelectItem value="all">All Status</SelectItem>
                 <SelectItem value="active">Active</SelectItem>
                 <SelectItem value="pending">Pending</SelectItem>
@@ -398,78 +401,102 @@ export default function TeamPage() {
       </Card>
 
       {/* Team Members List */}
-      <Card>
+      <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
         <CardHeader>
-          <CardTitle>Team Members ({filteredMembers.length})</CardTitle>
-          <CardDescription>
+          <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+            <Users className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+            Team Members ({filteredMembers.length})
+          </CardTitle>
+          <CardDescription className="transition-colors duration-300 group-hover:text-foreground">
             Manage your team members and their access permissions
           </CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="flex items-center justify-center py-8">
-              <div className="text-muted-foreground">Loading team members...</div>
+            <div className="flex items-center justify-center py-12">
+              <div className="text-center space-y-4">
+                <div className="relative">
+                  <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary/20 border-t-primary mx-auto"></div>
+                  <div className="absolute inset-0 animate-ping rounded-full h-12 w-12 border-2 border-primary/30"></div>
+                </div>
+                <div className="space-y-2">
+                  <p className="text-muted-foreground font-medium">Loading team members...</p>
+                  <div className="flex justify-center space-x-1">
+                    <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce"></div>
+                    <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                    <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                  </div>
+                </div>
+              </div>
             </div>
           ) : filteredMembers.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-8 text-center">
-              <Users className="h-12 w-12 text-muted-foreground mb-4" />
-              <h3 className="text-lg font-semibold mb-2">No team members found</h3>
-              <p className="text-muted-foreground mb-4">
+            <div className="flex flex-col items-center justify-center py-12 text-center">
+              <div className="relative mb-6">
+                <Users className="h-16 w-16 text-muted-foreground/50" />
+                <div className="absolute inset-0 animate-ping rounded-full h-16 w-16 bg-primary/20"></div>
+              </div>
+              <h3 className="text-lg font-semibold mb-2 transition-colors duration-300 group-hover:text-primary">No team members found</h3>
+              <p className="text-muted-foreground mb-6 text-lg">
                 {searchTerm || (statusFilter && statusFilter !== 'all')
                   ? 'Try adjusting your search or filter criteria'
                   : 'Get started by inviting your first team member'
                 }
               </p>
               {!searchTerm && (!statusFilter || statusFilter === 'all') && (
-                <Button onClick={() => setIsInviteDialogOpen(true)}>
-                  <UserPlus className="mr-2 h-4 w-4" />
+                <Button onClick={() => setIsInviteDialogOpen(true)} className="rounded-2xl primary-gradient transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                  <UserPlus className="mr-2 h-4 w-4 transition-transform duration-300 hover:rotate-90" />
                   Invite Team Member
                 </Button>
               )}
             </div>
           ) : (
             <div className="space-y-4">
-              {filteredMembers.map((member) => (
+              {filteredMembers.map((member, index) => (
                 <div
                   key={member.id}
-                  className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
+                  className="flex items-center justify-between p-4 border rounded-2xl hover:bg-accent/30 transition-all duration-300 hover:scale-[1.01] group"
+                  style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <div className="flex items-center space-x-4">
-                    <Avatar>
+                    <Avatar className="transition-transform duration-300 group-hover:scale-110">
                       <AvatarImage src="" />
-                      <AvatarFallback>
+                      <AvatarFallback className="bg-gradient-to-br from-primary to-orange-600 text-primary-foreground">
                         {member.firstName?.[0]}{member.lastName?.[0] || member.email[0].toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
                     <div>
                       <div className="flex items-center space-x-2">
-                        <h4 className="font-medium">{member.fullName}</h4>
-                        {getRoleBadge(member.role)}
-                        {getStatusBadge(member.status)}
+                        <h4 className="font-medium transition-colors duration-300 group-hover:text-primary">{member.fullName}</h4>
+                        <div className="transition-transform duration-300 group-hover:scale-105">
+                          {getRoleBadge(member.role)}
+                        </div>
+                        <div className="transition-transform duration-300 group-hover:scale-105">
+                          {getStatusBadge(member.status)}
+                        </div>
                       </div>
                       <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-                        <span className="flex items-center">
-                          <Mail className="mr-1 h-3 w-3" />
+                        <span className="flex items-center transition-colors duration-300 group-hover:text-foreground">
+                          <Mail className="mr-1 h-3 w-3 transition-transform duration-300 group-hover:scale-110" />
                           {member.email}
                         </span>
-                        <span className="flex items-center">
-                          <Calendar className="mr-1 h-3 w-3" />
+                        <span className="flex items-center transition-colors duration-300 group-hover:text-foreground">
+                          <Calendar className="mr-1 h-3 w-3 transition-transform duration-300 group-hover:scale-110" />
                           Invited {new Date(member.invitedAt).toLocaleDateString()}
                         </span>
-                        <span>by {member.invitedByName}</span>
+                        <span className="transition-colors duration-300 group-hover:text-foreground">by {member.invitedByName}</span>
                       </div>
                     </div>
                   </div>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm">
-                        <MoreVertical className="h-4 w-4" />
+                      <Button variant="ghost" size="sm" className="transition-all duration-300 hover:scale-110 hover:bg-accent/80">
+                        <MoreVertical className="h-4 w-4 transition-transform duration-300 hover:rotate-90" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                    <DropdownMenuContent align="end" className="rounded-2xl border-border/40 bg-card/80 backdrop-blur-xl">
+                      <DropdownMenuLabel className="transition-colors duration-300 hover:text-primary">Actions</DropdownMenuLabel>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem onClick={() => handleRemoveMember(member.id)}>
+                      <DropdownMenuItem onClick={() => handleRemoveMember(member.id)} className="rounded-xl transition-all duration-300 hover:scale-105">
                         Remove Member
                       </DropdownMenuItem>
                     </DropdownMenuContent>

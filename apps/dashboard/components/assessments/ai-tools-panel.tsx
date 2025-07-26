@@ -193,8 +193,8 @@ export function AIToolsPanel({ selectedType }: AIToolsPanelProps) {
     <div className="space-y-8">
       {/* Header */}
       <div className="text-center space-y-4">
-        <div className="w-16 h-16 rounded-3xl primary-gradient mx-auto flex items-center justify-center glow-primary">
-          <Brain className="h-8 w-8 text-primary-foreground" />
+        <div className="w-16 h-16 rounded-3xl primary-gradient mx-auto flex items-center justify-center glow-primary hover:scale-110 transition-transform duration-300 group">
+          <Brain className="h-8 w-8 text-primary-foreground group-hover:rotate-12 transition-transform duration-300" />
         </div>
         <div>
           <h2 className="text-3xl font-bold text-foreground">AI-Powered Assessment Tools</h2>
@@ -208,36 +208,37 @@ export function AIToolsPanel({ selectedType }: AIToolsPanelProps) {
       {/* Core AI Features */}
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-2xl bg-emerald-500/20 flex items-center justify-center">
-            <Zap className="h-4 w-4 text-emerald-500" />
+          <div className="w-8 h-8 rounded-2xl bg-emerald-500/20 flex items-center justify-center hover:scale-110 transition-transform duration-300 group">
+            <Zap className="h-4 w-4 text-emerald-500 group-hover:rotate-12 transition-transform duration-300" />
           </div>
           <h3 className="text-xl font-semibold text-foreground">Core AI Features</h3>
-          <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30">Active</Badge>
+          <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30 hover:scale-110 transition-transform duration-300">Active</Badge>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {coreFeatures.map((feature) => (
-            <Card key={feature.id} className="card-gradient rounded-3xl border-border/40 shadow-xl hover:shadow-2xl transition-all duration-300 group">
-              <CardHeader className="pb-4">
+            <Card key={feature.id} className="card-gradient rounded-3xl border-border/40 transition-all duration-300 group relative overflow-hidden hover:scale-[1.02]">
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <CardHeader className="pb-4 relative z-10">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
-                      <feature.icon className="h-6 w-6 text-primary" />
+                    <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 group-hover:scale-110 transition-all duration-300">
+                      <feature.icon className="h-6 w-6 text-primary group-hover:rotate-12 transition-transform duration-300" />
                     </div>
                     <div>
-                      <CardTitle className="text-base">{feature.title}</CardTitle>
-                      <Badge variant="outline" className="mt-1 rounded-xl">Ready to Use</Badge>
+                      <CardTitle className="text-base group-hover:text-primary transition-colors duration-300">{feature.title}</CardTitle>
+                      <Badge variant="outline" className="mt-1 rounded-xl group-hover:bg-primary/10 group-hover:border-primary/30 transition-colors duration-300">Ready to Use</Badge>
                     </div>
                   </div>
                 </div>
               </CardHeader>
-              <CardContent className="pt-0 space-y-4">
-                <p className="text-sm text-muted-foreground">{feature.description}</p>
+              <CardContent className="pt-0 space-y-4 relative z-10">
+                <p className="text-sm text-muted-foreground group-hover:text-muted-foreground/80 transition-colors duration-300">{feature.description}</p>
                 <Button
                   onClick={feature.action}
-                  className="w-full rounded-2xl primary-gradient glow-primary"
+                  className="w-full rounded-2xl primary-gradient glow-primary hover:scale-105 transition-all duration-300 group/btn"
                 >
-                  <Plus className="mr-2 h-4 w-4" />
+                  <Plus className="mr-2 h-4 w-4 group-hover/btn:rotate-90 transition-transform duration-300" />
                   Use This Feature
                 </Button>
               </CardContent>
@@ -401,46 +402,46 @@ export function AIToolsPanel({ selectedType }: AIToolsPanelProps) {
       {/* Premium Features */}
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 flex items-center justify-center">
-            <Star className="h-4 w-4 text-amber-500" />
+          <div className="w-8 h-8 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 flex items-center justify-center hover:scale-110 transition-transform duration-300 group">
+            <Star className="h-4 w-4 text-amber-500 group-hover:rotate-12 transition-transform duration-300" />
           </div>
           <h3 className="text-xl font-semibold text-foreground">Premium AI Features</h3>
-          <Badge className="bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30">
+          <Badge className="bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30 hover:scale-110 transition-transform duration-300">
             Pro
           </Badge>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {premiumFeatures.map((feature) => (
-            <Card key={feature.id} className="card-gradient rounded-3xl border-border/40 shadow-xl relative overflow-hidden">
+            <Card key={feature.id} className="card-gradient rounded-3xl border-border/40 relative overflow-hidden transition-all duration-300 group hover:scale-[1.02]">
               {/* Premium overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-orange-500/5 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-orange-500/5 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               
-              <CardHeader className="pb-4">
+              <CardHeader className="pb-4 relative z-10">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-amber-500/20 flex items-center justify-center">
-                      <feature.icon className="h-6 w-6 text-amber-500" />
+                    <div className="w-12 h-12 rounded-2xl bg-amber-500/20 flex items-center justify-center group-hover:bg-amber-500/30 group-hover:scale-110 transition-all duration-300">
+                      <feature.icon className="h-6 w-6 text-amber-500 group-hover:rotate-12 transition-transform duration-300" />
                     </div>
                     <div>
-                      <CardTitle className="text-base">{feature.title}</CardTitle>
-                      <Badge className="mt-1 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30">
+                      <CardTitle className="text-base group-hover:text-amber-400 transition-colors duration-300">{feature.title}</CardTitle>
+                      <Badge className="mt-1 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30 group-hover:from-amber-500/30 group-hover:to-orange-500/30 transition-all duration-300">
                         {feature.category}
                       </Badge>
                     </div>
                   </div>
-                  <Badge variant="outline" className="rounded-xl border-amber-500/30 text-amber-400">
+                  <Badge variant="outline" className="rounded-xl border-amber-500/30 text-amber-400 group-hover:bg-amber-500/10 group-hover:border-amber-500/50 transition-all duration-300">
                     Premium
                   </Badge>
                 </div>
               </CardHeader>
-              <CardContent className="pt-0 space-y-4">
-                <p className="text-sm text-muted-foreground">{feature.description}</p>
+              <CardContent className="pt-0 space-y-4 relative z-10">
+                <p className="text-sm text-muted-foreground group-hover:text-muted-foreground/80 transition-colors duration-300">{feature.description}</p>
                 <Button
                   variant="outline"
-                  className="w-full rounded-2xl border-amber-500/30 text-amber-400 hover:bg-amber-500/10"
+                  className="w-full rounded-2xl border-amber-500/30 text-amber-400 hover:bg-amber-500/10 hover:scale-105 transition-all duration-300 group/btn"
                 >
-                  <Star className="mr-2 h-4 w-4" />
+                  <Star className="mr-2 h-4 w-4 group-hover/btn:rotate-12 transition-transform duration-300" />
                   Upgrade to Access
                 </Button>
               </CardContent>
@@ -452,88 +453,95 @@ export function AIToolsPanel({ selectedType }: AIToolsPanelProps) {
       {/* AI Configuration */}
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-2xl bg-blue-500/20 flex items-center justify-center">
-            <Settings className="h-4 w-4 text-blue-500" />
+          <div className="w-8 h-8 rounded-2xl bg-blue-500/20 flex items-center justify-center hover:scale-110 transition-transform duration-300 group">
+            <Settings className="h-4 w-4 text-blue-500 group-hover:rotate-12 transition-transform duration-300" />
           </div>
           <h3 className="text-xl font-semibold text-foreground">AI Configuration</h3>
         </div>
 
-        <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-primary" />
+        <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <CardHeader className="relative z-10">
+            <CardTitle className="flex items-center gap-2 group-hover:text-blue-400 transition-colors duration-300">
+              <Sparkles className="h-5 w-5 text-primary group-hover:rotate-12 transition-transform duration-300" />
               Automatic AI Features
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-6 relative z-10">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
-                <h4 className="font-semibold text-foreground">Content Generation</h4>
+                <h4 className="font-semibold text-foreground group-hover:text-blue-400 transition-colors duration-300">Content Generation</h4>
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/setting">
                     <div className="space-y-1">
-                      <span className="text-sm font-medium">Auto-generate explanations</span>
-                      <p className="text-xs text-muted-foreground">Automatically add AI explanations to questions</p>
+                      <span className="text-sm font-medium group-hover/setting:text-blue-400 transition-colors duration-300">Auto-generate explanations</span>
+                      <p className="text-xs text-muted-foreground group-hover/setting:text-muted-foreground/80 transition-colors duration-300">Automatically add AI explanations to questions</p>
                     </div>
                     <Switch
                       checked={aiSettings.autoGenerateExplanations}
                       onCheckedChange={(checked) => setAiSettings({ ...aiSettings, autoGenerateExplanations: checked })}
+                      className="group-hover/setting:scale-110 transition-transform duration-300"
                     />
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/setting">
                     <div className="space-y-1">
-                      <span className="text-sm font-medium">Smart difficulty balancing</span>
-                      <p className="text-xs text-muted-foreground">Maintain balanced difficulty distribution</p>
+                      <span className="text-sm font-medium group-hover/setting:text-blue-400 transition-colors duration-300">Smart difficulty balancing</span>
+                      <p className="text-xs text-muted-foreground group-hover/setting:text-muted-foreground/80 transition-colors duration-300">Maintain balanced difficulty distribution</p>
                     </div>
                     <Switch
                       checked={aiSettings.smartDifficultyBalancing}
                       onCheckedChange={(checked) => setAiSettings({ ...aiSettings, smartDifficultyBalancing: checked })}
+                      className="group-hover/setting:scale-110 transition-transform duration-300"
                     />
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/setting">
                     <div className="space-y-1">
-                      <span className="text-sm font-medium">Topic-based clustering</span>
-                      <p className="text-xs text-muted-foreground">Group similar questions automatically</p>
+                      <span className="text-sm font-medium group-hover/setting:text-blue-400 transition-colors duration-300">Topic-based clustering</span>
+                      <p className="text-xs text-muted-foreground group-hover/setting:text-muted-foreground/80 transition-colors duration-300">Group similar questions automatically</p>
                     </div>
                     <Switch
                       checked={aiSettings.topicBasedClustering}
                       onCheckedChange={(checked) => setAiSettings({ ...aiSettings, topicBasedClustering: checked })}
+                      className="group-hover/setting:scale-110 transition-transform duration-300"
                     />
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <h4 className="font-semibold text-foreground">Analytics & Insights</h4>
+                <h4 className="font-semibold text-foreground group-hover:text-blue-400 transition-colors duration-300">Analytics & Insights</h4>
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/setting">
                     <div className="space-y-1">
-                      <span className="text-sm font-medium">Real-time analytics</span>
-                      <p className="text-xs text-muted-foreground">Live AI insights during assessment</p>
+                      <span className="text-sm font-medium group-hover/setting:text-blue-400 transition-colors duration-300">Real-time analytics</span>
+                      <p className="text-xs text-muted-foreground group-hover/setting:text-muted-foreground/80 transition-colors duration-300">Live AI insights during assessment</p>
                     </div>
                     <Switch
                       checked={aiSettings.realTimeAnalytics}
                       onCheckedChange={(checked) => setAiSettings({ ...aiSettings, realTimeAnalytics: checked })}
+                      className="group-hover/setting:scale-110 transition-transform duration-300"
                     />
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/setting">
                     <div className="space-y-1">
-                      <span className="text-sm font-medium">Predictive scoring</span>
-                      <p className="text-xs text-muted-foreground">Predict performance patterns</p>
+                      <span className="text-sm font-medium group-hover/setting:text-blue-400 transition-colors duration-300">Predictive scoring</span>
+                      <p className="text-xs text-muted-foreground group-hover/setting:text-muted-foreground/80 transition-colors duration-300">Predict performance patterns</p>
                     </div>
                     <Switch
                       checked={aiSettings.predictiveScoring}
                       onCheckedChange={(checked) => setAiSettings({ ...aiSettings, predictiveScoring: checked })}
+                      className="group-hover/setting:scale-110 transition-transform duration-300"
                     />
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/setting">
                     <div className="space-y-1">
-                      <span className="text-sm font-medium">Behavior analysis</span>
-                      <p className="text-xs text-muted-foreground">Track candidate behavior patterns</p>
+                      <span className="text-sm font-medium group-hover/setting:text-blue-400 transition-colors duration-300">Behavior analysis</span>
+                      <p className="text-xs text-muted-foreground group-hover/setting:text-muted-foreground/80 transition-colors duration-300">Track candidate behavior patterns</p>
                     </div>
                     <Switch
                       checked={aiSettings.behaviorAnalysis}
                       onCheckedChange={(checked) => setAiSettings({ ...aiSettings, behaviorAnalysis: checked })}
+                      className="group-hover/setting:scale-110 transition-transform duration-300"
                     />
                   </div>
                 </div>
@@ -544,30 +552,31 @@ export function AIToolsPanel({ selectedType }: AIToolsPanelProps) {
       </div>
 
       {/* AI Stats Overview */}
-      <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <BarChart className="h-5 w-5 text-primary" />
+      <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+        <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        <CardHeader className="relative z-10">
+          <CardTitle className="flex items-center gap-2 group-hover:text-purple-400 transition-colors duration-300">
+            <BarChart className="h-5 w-5 text-primary group-hover:rotate-12 transition-transform duration-300" />
             AI Usage Overview
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="text-center p-4 rounded-2xl bg-accent/30">
-              <div className="text-2xl font-bold text-foreground">12</div>
-              <div className="text-sm text-muted-foreground">Questions Generated</div>
+            <div className="text-center p-4 rounded-2xl bg-accent/30 hover:bg-accent/50 transition-all duration-300 hover:scale-105 group/stat">
+              <div className="text-2xl font-bold text-foreground group-hover/stat:text-purple-400 transition-colors duration-300">12</div>
+              <div className="text-sm text-muted-foreground group-hover/stat:text-muted-foreground/80 transition-colors duration-300">Questions Generated</div>
             </div>
-            <div className="text-center p-4 rounded-2xl bg-accent/30">
-              <div className="text-2xl font-bold text-foreground">5</div>
-              <div className="text-sm text-muted-foreground">Topics Covered</div>
+            <div className="text-center p-4 rounded-2xl bg-accent/30 hover:bg-accent/50 transition-all duration-300 hover:scale-105 group/stat">
+              <div className="text-2xl font-bold text-foreground group-hover/stat:text-purple-400 transition-colors duration-300">5</div>
+              <div className="text-sm text-muted-foreground group-hover/stat:text-muted-foreground/80 transition-colors duration-300">Topics Covered</div>
             </div>
-            <div className="text-center p-4 rounded-2xl bg-accent/30">
-              <div className="text-2xl font-bold text-foreground">98%</div>
-              <div className="text-sm text-muted-foreground">Quality Score</div>
+            <div className="text-center p-4 rounded-2xl bg-accent/30 hover:bg-accent/50 transition-all duration-300 hover:scale-105 group/stat">
+              <div className="text-2xl font-bold text-foreground group-hover/stat:text-purple-400 transition-colors duration-300">98%</div>
+              <div className="text-sm text-muted-foreground group-hover/stat:text-muted-foreground/80 transition-colors duration-300">Quality Score</div>
             </div>
-            <div className="text-center p-4 rounded-2xl bg-accent/30">
-              <div className="text-2xl font-bold text-foreground">45s</div>
-              <div className="text-sm text-muted-foreground">Avg. Generation Time</div>
+            <div className="text-center p-4 rounded-2xl bg-accent/30 hover:bg-accent/50 transition-all duration-300 hover:scale-105 group/stat">
+              <div className="text-2xl font-bold text-foreground group-hover/stat:text-purple-400 transition-colors duration-300">45s</div>
+              <div className="text-sm text-muted-foreground group-hover/stat:text-muted-foreground/80 transition-colors duration-300">Avg. Generation Time</div>
             </div>
           </div>
         </CardContent>

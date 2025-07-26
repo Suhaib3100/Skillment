@@ -212,9 +212,19 @@ export default function ReportsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center space-y-4">
-          <RefreshCw className="h-8 w-8 animate-spin mx-auto" />
-          <p className="text-muted-foreground">Loading reports data...</p>
+        <div className="text-center space-y-6">
+          <div className="relative">
+            <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary/20 border-t-primary mx-auto"></div>
+            <div className="absolute inset-0 animate-ping rounded-full h-12 w-12 border-2 border-primary/30"></div>
+          </div>
+          <div className="space-y-2">
+            <p className="text-muted-foreground font-medium">Loading reports data...</p>
+            <div className="flex justify-center space-x-1">
+              <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce"></div>
+              <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+              <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+            </div>
+          </div>
         </div>
       </div>
     )
@@ -238,40 +248,41 @@ export default function ReportsPage() {
     <div className="space-y-8">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent">
+        <div className="space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent transition-all duration-300 hover:scale-105">
             Reports & Analytics
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground flex items-center gap-2">
+            <BarChart3 className="h-4 w-4 transition-transform duration-300 hover:rotate-12" />
             Comprehensive insights and detailed performance analytics
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <Button onClick={refreshReports} variant="outline" disabled={refreshing} className="rounded-xl">
-            <RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
+          <Button onClick={refreshReports} variant="outline" disabled={refreshing} className="rounded-xl transition-all duration-300 hover:scale-105 hover:bg-primary hover:text-primary-foreground hover:shadow-lg">
+            <RefreshCw className={`mr-2 h-4 w-4 transition-transform duration-300 ${refreshing ? 'animate-spin' : 'hover:rotate-180'}`} />
             Refresh
           </Button>
-          <Button onClick={() => exportReport("Complete")} className="rounded-xl primary-gradient">
-            <Download className="mr-2 h-4 w-4" />
+          <Button onClick={() => exportReport("Complete")} className="rounded-xl primary-gradient transition-all duration-300 hover:scale-105 hover:shadow-lg">
+            <Download className="mr-2 h-4 w-4 transition-transform duration-300 hover:scale-110" />
             Export All
           </Button>
         </div>
       </div>
 
       {/* Filters */}
-      <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+      <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Filter className="h-5 w-5" />
+          <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+            <Filter className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
             Report Filters
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="space-y-2">
-              <Label>Date Range</Label>
+              <Label className="transition-colors duration-300 hover:text-primary">Date Range</Label>
               <Select value={selectedDateRange} onValueChange={setSelectedDateRange}>
-                <SelectTrigger className="rounded-xl">
+                <SelectTrigger className="rounded-xl transition-all duration-300 hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -283,9 +294,9 @@ export default function ReportsPage() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Assessment Type</Label>
+              <Label className="transition-colors duration-300 hover:text-primary">Assessment Type</Label>
               <Select value={selectedAssessmentType} onValueChange={setSelectedAssessmentType}>
-                <SelectTrigger className="rounded-xl">
+                <SelectTrigger className="rounded-xl transition-all duration-300 hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -297,9 +308,9 @@ export default function ReportsPage() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Status</Label>
+              <Label className="transition-colors duration-300 hover:text-primary">Status</Label>
               <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-                <SelectTrigger className="rounded-xl">
+                <SelectTrigger className="rounded-xl transition-all duration-300 hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -311,8 +322,8 @@ export default function ReportsPage() {
               </Select>
             </div>
             <div className="flex items-end">
-              <Button onClick={applyFilters} variant="outline" className="w-full rounded-xl">
-                <Eye className="mr-2 h-4 w-4" />
+              <Button onClick={applyFilters} variant="outline" className="w-full rounded-xl transition-all duration-300 hover:scale-105 hover:bg-primary hover:text-primary-foreground hover:shadow-lg">
+                <Eye className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                 Apply Filters
               </Button>
             </div>
@@ -322,10 +333,10 @@ export default function ReportsPage() {
 
       {/* Key Metrics Overview */}
       <div className="grid gap-6 md:grid-cols-4">
-        <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+        <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <FileText className="h-4 w-4" />
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+              <FileText className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
               Total Assessments
             </CardTitle>
           </CardHeader>
@@ -342,10 +353,10 @@ export default function ReportsPage() {
           </CardContent>
         </Card>
 
-        <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+        <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <Users className="h-4 w-4" />
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+              <Users className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
               Total Candidates
             </CardTitle>
           </CardHeader>
@@ -360,10 +371,10 @@ export default function ReportsPage() {
           </CardContent>
         </Card>
 
-        <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+        <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <Target className="h-4 w-4" />
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+              <Target className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
               Average Score
             </CardTitle>
           </CardHeader>
@@ -381,10 +392,10 @@ export default function ReportsPage() {
           </CardContent>
         </Card>
 
-        <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+        <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <CheckCircle className="h-4 w-4" />
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+              <CheckCircle className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
               Pass Rate
             </CardTitle>
           </CardHeader>
@@ -412,10 +423,10 @@ export default function ReportsPage() {
         <TabsContent value="overview" className="space-y-6">
           <div className="grid gap-6 md:grid-cols-2">
             {/* Assessment Distribution */}
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <PieChart className="h-5 w-5" />
+                <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                  <PieChart className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
                   Assessment Distribution
                 </CardTitle>
               </CardHeader>
@@ -453,10 +464,10 @@ export default function ReportsPage() {
             </Card>
 
             {/* Device Usage */}
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Globe className="h-5 w-5" />
+                <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                  <Globe className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
                   Device Usage
                 </CardTitle>
               </CardHeader>
@@ -498,29 +509,29 @@ export default function ReportsPage() {
           </div>
 
           {/* Quick Actions */}
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+          <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Zap className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                <Zap className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
                 Quick Report Actions
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Button onClick={() => exportReport("Assessment Summary")} variant="outline" className="h-16 rounded-2xl flex-col gap-2">
-                  <FileText className="h-5 w-5" />
+                <Button onClick={() => exportReport("Assessment Summary")} variant="outline" className="h-16 rounded-2xl flex-col gap-2 transition-all duration-300 hover:scale-105 hover:bg-primary hover:text-primary-foreground hover:shadow-lg group">
+                  <FileText className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
                   <span className="text-sm">Assessment Summary</span>
                 </Button>
-                <Button onClick={() => exportReport("Candidate Performance")} variant="outline" className="h-16 rounded-2xl flex-col gap-2">
-                  <Users className="h-5 w-5" />
+                <Button onClick={() => exportReport("Candidate Performance")} variant="outline" className="h-16 rounded-2xl flex-col gap-2 transition-all duration-300 hover:scale-105 hover:bg-primary hover:text-primary-foreground hover:shadow-lg group">
+                  <Users className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
                   <span className="text-sm">Candidate Performance</span>
                 </Button>
-                <Button onClick={() => exportReport("Security Report")} variant="outline" className="h-16 rounded-2xl flex-col gap-2">
-                  <Shield className="h-5 w-5" />
+                <Button onClick={() => exportReport("Security Report")} variant="outline" className="h-16 rounded-2xl flex-col gap-2 transition-all duration-300 hover:scale-105 hover:bg-primary hover:text-primary-foreground hover:shadow-lg group">
+                  <Shield className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
                   <span className="text-sm">Security Report</span>
                 </Button>
-                <Button onClick={() => exportReport("Trend Analysis")} variant="outline" className="h-16 rounded-2xl flex-col gap-2">
-                  <LineChart className="h-5 w-5" />
+                <Button onClick={() => exportReport("Trend Analysis")} variant="outline" className="h-16 rounded-2xl flex-col gap-2 transition-all duration-300 hover:scale-105 hover:bg-primary hover:text-primary-foreground hover:shadow-lg group">
+                  <LineChart className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
                   <span className="text-sm">Trend Analysis</span>
                 </Button>
               </div>
@@ -531,10 +542,10 @@ export default function ReportsPage() {
         <TabsContent value="performance" className="space-y-6">
           {performanceData && (
             <div className="grid gap-6 md:grid-cols-3">
-              <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+              <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Trophy className="h-5 w-5 text-yellow-500" />
+                  <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                    <Trophy className="h-5 w-5 text-yellow-500 transition-transform duration-300 group-hover:scale-110" />
                     Top Performers
                   </CardTitle>
                 </CardHeader>
@@ -564,10 +575,10 @@ export default function ReportsPage() {
                 </CardContent>
               </Card>
 
-              <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+              <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <BarChart3 className="h-5 w-5 text-blue-500" />
+                  <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                    <BarChart3 className="h-5 w-5 text-blue-500 transition-transform duration-300 group-hover:scale-110" />
                     Score Ranges
                   </CardTitle>
                 </CardHeader>
@@ -586,10 +597,10 @@ export default function ReportsPage() {
                 </CardContent>
               </Card>
 
-              <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+              <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Clock className="h-5 w-5 text-purple-500" />
+                  <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                    <Clock className="h-5 w-5 text-purple-500 transition-transform duration-300 group-hover:scale-110" />
                     Time Analytics
                   </CardTitle>
                 </CardHeader>
@@ -627,10 +638,10 @@ export default function ReportsPage() {
         <TabsContent value="security" className="space-y-6">
           {securityData && (
             <div className="grid gap-6 md:grid-cols-2">
-              <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+              <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Shield className="h-5 w-5 text-blue-500" />
+                  <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                    <Shield className="h-5 w-5 text-blue-500 transition-transform duration-300 group-hover:scale-110" />
                     Security Risk Overview
                   </CardTitle>
                 </CardHeader>
@@ -671,10 +682,10 @@ export default function ReportsPage() {
                 </CardContent>
               </Card>
 
-              <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+              <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <AlertTriangle className="h-5 w-5 text-orange-500" />
+                  <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                    <AlertTriangle className="h-5 w-5 text-orange-500 transition-transform duration-300 group-hover:scale-110" />
                     Violation Breakdown
                   </CardTitle>
                 </CardHeader>
@@ -702,10 +713,10 @@ export default function ReportsPage() {
         </TabsContent>
 
         <TabsContent value="trends" className="space-y-6">
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+          <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <LineChart className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                <LineChart className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
                 Performance Trends (Last 6 Months)
               </CardTitle>
             </CardHeader>
@@ -740,10 +751,10 @@ export default function ReportsPage() {
         </TabsContent>
 
         <TabsContent value="custom" className="space-y-6">
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+          <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Settings className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                <Settings className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
                 Custom Report Builder
               </CardTitle>
             </CardHeader>

@@ -314,6 +314,45 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
     setCurrentQuestion({ ...currentQuestion, tags })
   }
 
+  const enhanceWithAI = async (field: "explanation" | "difficulty") => {
+    if (!currentQuestion.description.trim()) {
+      toast({
+        title: "Validation Error",
+        description: "Please enter a problem description first to enhance.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setAiPanel({ ...aiPanel, isGenerating: true })
+    try {
+      let enhancedText: string;
+      if (field === "explanation") {
+        enhancedText = await aiQuestionGenerator.enhanceQuestionWithAI(currentQuestion.description, "explanation");
+      } else {
+        enhancedText = await aiQuestionGenerator.enhanceQuestionWithAI(currentQuestion.description, "difficulty");
+      }
+
+      setCurrentQuestion({
+        ...currentQuestion,
+        description: enhancedText,
+      });
+      toast({
+        title: "Problem Enhanced",
+        description: `Problem description enhanced with AI.`,
+      });
+    } catch (error) {
+      console.error("Enhancement error:", error);
+      toast({
+        title: "Enhancement Failed",
+        description: "Failed to enhance problem description. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setAiPanel({ ...aiPanel, isGenerating: false });
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -325,59 +364,82 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
           <Button
             onClick={() => setAiPanel({ ...aiPanel, isOpen: !aiPanel.isOpen })}
             variant="outline"
-            className="rounded-2xl"
+            className="rounded-2xl hover:scale-105 transition-all duration-300 group"
           >
-            <Brain className="mr-2 h-4 w-4" />
+            <Brain className="mr-2 h-4 w-4 group-hover:rotate-12 transition-transform duration-300" />
             AI Assistant
           </Button>
-          <Button onClick={handleAddQuestion} className="rounded-2xl primary-gradient glow-primary">
-          <Plus className="mr-2 h-4 w-4" />
-          Add Question
-        </Button>
+          <Button onClick={handleAddQuestion} className="rounded-2xl primary-gradient glow-primary hover:scale-105 transition-all duration-300 group">
+            <Plus className="mr-2 h-4 w-4 group-hover:rotate-90 transition-transform duration-300" />
+            Add Question
+          </Button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Main Question Builder */}
         <div className="lg:col-span-2 space-y-6">
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-            <CardHeader>
-              <CardTitle>Problem Details</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-                <div className="space-y-2">
-                <Label htmlFor="title">Problem Title *</Label>
-                  <Input
-                    id="title"
-                    value={currentQuestion.title}
-                    onChange={(e) => setCurrentQuestion({ ...currentQuestion, title: e.target.value })}
-                  placeholder="e.g., Two Sum, Binary Search, etc."
-                    className="rounded-2xl"
-                  />
+          <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <CardHeader className="relative z-10">
+              <CardTitle className="flex items-center justify-between group-hover:text-blue-400 transition-colors duration-300">
+                <span>Question Details</span>
+                <div className="flex gap-2">
+                  <Button
+                    onClick={() => enhanceWithAI("explanation")}
+                    variant="outline"
+                    size="sm"
+                    className="rounded-xl hover:scale-105 transition-all duration-300 group/btn"
+                  >
+                    <Lightbulb className="mr-2 h-3 w-3 group-hover/btn:rotate-12 transition-transform duration-300" />
+                    AI Explain
+                  </Button>
+                  <Button
+                    onClick={() => enhanceWithAI("difficulty")}
+                    variant="outline"
+                    size="sm"
+                    className="rounded-xl hover:scale-105 transition-all duration-300 group/btn"
+                  >
+                    <Target className="mr-2 h-3 w-3 group-hover/btn:rotate-12 transition-transform duration-300" />
+                    AI Analyze
+                  </Button>
                 </div>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6 relative z-10">
+              <div className="space-y-2">
+                <Label htmlFor="title" className="group-hover:text-blue-400 transition-colors duration-300">Question Title *</Label>
+                <Input
+                  id="title"
+                  value={currentQuestion.title}
+                  onChange={(e) => setCurrentQuestion({ ...currentQuestion, title: e.target.value })}
+                  placeholder="e.g., Reverse a String"
+                  className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50"
+                />
+              </div>
 
               <div className="space-y-2">
-                <Label htmlFor="description">Problem Description *</Label>
+                <Label htmlFor="description" className="group-hover:text-blue-400 transition-colors duration-300">Problem Description *</Label>
                 <Textarea
                   id="description"
                   value={currentQuestion.description}
                   onChange={(e) => setCurrentQuestion({ ...currentQuestion, description: e.target.value })}
-                  placeholder="Write a detailed problem description with examples, constraints, and expected behavior..."
-                  className="rounded-2xl min-h-32"
+                  placeholder="Describe the problem, requirements, and constraints..."
+                  className="rounded-2xl min-h-24 transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50"
                 />
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="space-y-2">
-                  <Label>Difficulty</Label>
+                  <Label className="group-hover:text-blue-400 transition-colors duration-300">Difficulty</Label>
                   <Select
                     value={currentQuestion.difficulty}
                     onValueChange={(value: any) => setCurrentQuestion({ ...currentQuestion, difficulty: value })}
                   >
-                    <SelectTrigger className="rounded-2xl">
+                    <SelectTrigger className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="rounded-2xl">
                       <SelectItem value="easy">Easy</SelectItem>
                       <SelectItem value="medium">Medium</SelectItem>
                       <SelectItem value="hard">Hard</SelectItem>
@@ -385,62 +447,63 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Marks</Label>
+                  <Label className="group-hover:text-blue-400 transition-colors duration-300">Marks</Label>
                   <Input
                     type="number"
                     value={currentQuestion.marks}
-                    onChange={(e) => setCurrentQuestion({ ...currentQuestion, marks: parseInt(e.target.value) })}
-                    className="rounded-2xl"
+                    onChange={(e) => setCurrentQuestion({ ...currentQuestion, marks: Number.parseInt(e.target.value) })}
+                    className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50 hover:scale-105"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Time Limit (min)</Label>
+                  <Label className="group-hover:text-blue-400 transition-colors duration-300">Time Limit (s)</Label>
                   <Input
                     type="number"
                     value={currentQuestion.timeLimit}
-                    onChange={(e) => setCurrentQuestion({ ...currentQuestion, timeLimit: parseInt(e.target.value) })}
-                    className="rounded-2xl"
+                    onChange={(e) => setCurrentQuestion({ ...currentQuestion, timeLimit: Number.parseInt(e.target.value) })}
+                    className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50 hover:scale-105"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Memory (MB)</Label>
+                  <Label className="group-hover:text-blue-400 transition-colors duration-300">Memory (MB)</Label>
                   <Input
                     type="number"
                     value={currentQuestion.memoryLimit}
-                    onChange={(e) => setCurrentQuestion({ ...currentQuestion, memoryLimit: parseInt(e.target.value) })}
-                    className="rounded-2xl"
+                    onChange={(e) => setCurrentQuestion({ ...currentQuestion, memoryLimit: Number.parseInt(e.target.value) })}
+                    className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50 hover:scale-105"
                   />
                 </div>
               </div>
 
-                <div className="space-y-2">
-                <Label>Tags</Label>
+              <div className="space-y-2">
+                <Label className="group-hover:text-blue-400 transition-colors duration-300">Tags</Label>
                 <Input
                   value={currentQuestion.tags.join(", ")}
                   onChange={(e) => handleTagsChange(e.target.value)}
-                  placeholder="Arrays, Hash Table, Two Pointers (comma separated)"
-                  className="rounded-2xl"
+                  placeholder="Algorithms, Data Structures, JavaScript (comma separated)"
+                  className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50"
                 />
               </div>
             </CardContent>
           </Card>
 
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-            <CardHeader>
-              <CardTitle>Supported Languages</CardTitle>
+          <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+            <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <CardHeader className="relative z-10">
+              <CardTitle className="group-hover:text-green-400 transition-colors duration-300">Supported Languages</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="relative z-10">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {supportedLanguages.map((lang) => (
-                  <div key={lang.value} className="flex items-center space-x-2">
+                  <div key={lang.value} className="flex items-center space-x-2 group/item">
                     <input
                       type="checkbox"
                       id={lang.value}
                       checked={currentQuestion.languages.includes(lang.value)}
                       onChange={() => handleLanguageToggle(lang.value)}
-                      className="rounded"
+                      className="rounded transition-all duration-300 hover:scale-110"
                     />
-                    <Label htmlFor={lang.value} className="text-sm">
+                    <Label htmlFor={lang.value} className="text-sm group-hover/item:text-green-400 transition-colors duration-300">
                       {lang.label}
                     </Label>
                   </div>
@@ -449,15 +512,16 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
             </CardContent>
           </Card>
 
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-            <CardHeader>
-              <CardTitle>Starter Code</CardTitle>
+          <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <CardHeader className="relative z-10">
+              <CardTitle className="group-hover:text-purple-400 transition-colors duration-300">Starter Code</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="relative z-10">
               <Tabs defaultValue={currentQuestion.languages[0]} className="w-full">
                 <TabsList className="grid w-full grid-cols-4 rounded-2xl bg-muted/50">
                   {currentQuestion.languages.slice(0, 4).map((lang) => (
-                    <TabsTrigger key={lang} value={lang} className="rounded-xl capitalize">
+                    <TabsTrigger key={lang} value={lang} className="rounded-xl capitalize transition-all duration-300 hover:scale-105 hover:bg-purple-500/20">
                       {lang}
                     </TabsTrigger>
                   ))}
@@ -468,7 +532,7 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
                       value={currentQuestion.starterCode[lang] || ""}
                       onChange={(e) => updateStarterCode(lang, e.target.value)}
                       placeholder={`Enter starter code for ${lang}...`}
-                      className="rounded-2xl min-h-32 font-mono text-sm"
+                      className="rounded-2xl min-h-32 font-mono text-sm transition-all duration-300 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 group-hover:border-purple-500/50"
                 />
                   </TabsContent>
                 ))}
@@ -476,49 +540,51 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
             </CardContent>
           </Card>
 
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>Test Cases</CardTitle>
+          <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <CardHeader className="flex flex-row items-center justify-between relative z-10">
+              <CardTitle className="group-hover:text-orange-400 transition-colors duration-300">Test Cases</CardTitle>
               <div className="flex gap-2">
                 <Button
                   onClick={generateTestCases}
                   variant="outline"
                   size="sm"
-                  className="rounded-xl"
+                  className="rounded-xl hover:scale-105 transition-all duration-300 group/btn"
                 >
-                  <Wand2 className="mr-2 h-4 w-4" />
+                  <Wand2 className="mr-2 h-4 w-4 group-hover/btn:rotate-12 transition-transform duration-300" />
                   AI Generate
                 </Button>
-                <Button onClick={addTestCase} variant="outline" size="sm" className="rounded-xl">
-                  <Plus className="mr-2 h-4 w-4" />
+                <Button onClick={addTestCase} variant="outline" size="sm" className="rounded-xl hover:scale-105 transition-all duration-300 group/btn">
+                  <Plus className="mr-2 h-4 w-4 group-hover/btn:rotate-90 transition-transform duration-300" />
                   Add Test Case
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 relative z-10">
               {currentQuestion.testCases.length === 0 ? (
-                <div className="text-center py-8 text-muted-foreground">
-                  <Code className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                  <p>No test cases added yet. Click "Add Test Case" or "AI Generate" to get started.</p>
+                <div className="text-center py-8 text-muted-foreground group/empty">
+                  <Code className="h-12 w-12 mx-auto mb-4 opacity-50 group-hover/empty:scale-110 transition-transform duration-300" />
+                  <p className="group-hover/empty:text-orange-400 transition-colors duration-300">No test cases added yet. Click "Add Test Case" or "AI Generate" to get started.</p>
                 </div>
               ) : (
                 currentQuestion.testCases.map((testCase, index) => (
-                  <div key={testCase.id} className="p-4 rounded-2xl bg-accent/30 space-y-4">
+                  <div key={testCase.id} className="p-4 rounded-2xl bg-accent/30 space-y-4 group/testcase hover:bg-accent/50 transition-all duration-300 hover:scale-[1.01]">
                         <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Badge variant="outline" className="rounded-xl">
+                        <Badge variant="outline" className="rounded-xl group-hover/testcase:scale-110 transition-all duration-300">
                           Test Case {index + 1}
                           </Badge>
                         <div className="flex items-center gap-2">
                           <Switch
                             checked={testCase.isPublic}
                             onCheckedChange={(checked) => updateTestCase(testCase.id, "isPublic", checked)}
+                            className="group-hover/testcase:scale-110 transition-all duration-300"
                           />
-                          <span className="text-sm text-muted-foreground">
+                          <span className="text-sm text-muted-foreground group-hover/testcase:text-orange-400 transition-colors duration-300">
                             {testCase.isPublic ? (
-                              <><Eye className="h-4 w-4 inline mr-1" />Public</>
+                              <><Eye className="h-4 w-4 inline mr-1 group-hover/testcase:rotate-12 transition-transform duration-300" />Public</>
                             ) : (
-                              <><EyeOff className="h-4 w-4 inline mr-1" />Private</>
+                              <><EyeOff className="h-4 w-4 inline mr-1 group-hover/testcase:rotate-12 transition-transform duration-300" />Private</>
                             )}
                           </span>
                         </div>
@@ -527,40 +593,40 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
                             onClick={() => removeTestCase(testCase.id)}
                             variant="ghost"
                         size="icon"
-                        className="h-8 w-8 text-red-400 hover:text-red-300"
+                        className="h-8 w-8 text-red-400 hover:text-red-300 group-hover/testcase:scale-110 transition-all duration-300"
                           >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4 group-hover/testcase:rotate-12 transition-transform duration-300" />
                           </Button>
                         </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                        <Label>Input</Label>
+                        <Label className="group-hover/testcase:text-orange-400 transition-colors duration-300">Input</Label>
                             <Textarea
                               value={testCase.input}
                               onChange={(e) => updateTestCase(testCase.id, "input", e.target.value)}
                               placeholder="Input data..."
-                          className="rounded-2xl font-mono text-sm"
+                          className="rounded-2xl font-mono text-sm transition-all duration-300 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 group-hover/testcase:border-orange-500/50"
                           rows={3}
                             />
                           </div>
                       <div className="space-y-2">
-                        <Label>Expected Output</Label>
+                        <Label className="group-hover/testcase:text-orange-400 transition-colors duration-300">Expected Output</Label>
                             <Textarea
                               value={testCase.expectedOutput}
                               onChange={(e) => updateTestCase(testCase.id, "expectedOutput", e.target.value)}
                               placeholder="Expected output..."
-                          className="rounded-2xl font-mono text-sm"
+                          className="rounded-2xl font-mono text-sm transition-all duration-300 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 group-hover/testcase:border-orange-500/50"
                           rows={3}
                         />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label>Explanation (Optional)</Label>
+                      <Label className="group-hover/testcase:text-orange-400 transition-colors duration-300">Explanation (Optional)</Label>
                       <Input
                         value={testCase.explanation || ""}
                         onChange={(e) => updateTestCase(testCase.id, "explanation", e.target.value)}
                         placeholder="Brief explanation of this test case..."
-                        className="rounded-2xl"
+                        className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 group-hover/testcase:border-orange-500/50"
                             />
                           </div>
                         </div>
@@ -573,19 +639,20 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
         {/* AI Assistant Panel */}
         <div className="space-y-6">
           {aiPanel.isOpen && (
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Brain className="h-5 w-5 text-primary" />
+            <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <CardHeader className="relative z-10">
+                <CardTitle className="flex items-center gap-2 group-hover:text-primary transition-colors duration-300">
+                  <Brain className="h-5 w-5 text-primary group-hover:rotate-12 transition-transform duration-300" />
                   AI Assistant
                 </CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="relative z-10">
                 <Tabs value={aiPanel.mode} onValueChange={(value: any) => setAiPanel({ ...aiPanel, mode: value })}>
                   <TabsList className="grid w-full grid-cols-3 rounded-2xl bg-muted/50">
-                    <TabsTrigger value="generate" className="rounded-xl">Generate</TabsTrigger>
-                    <TabsTrigger value="testcases" className="rounded-xl">Test Cases</TabsTrigger>
-                    <TabsTrigger value="enhance" className="rounded-xl">Enhance</TabsTrigger>
+                    <TabsTrigger value="generate" className="rounded-xl transition-all duration-300 hover:scale-105 hover:bg-primary/20">Generate</TabsTrigger>
+                    <TabsTrigger value="testcases" className="rounded-xl transition-all duration-300 hover:scale-105 hover:bg-primary/20">Test Cases</TabsTrigger>
+                    <TabsTrigger value="enhance" className="rounded-xl transition-all duration-300 hover:scale-105 hover:bg-primary/20">Enhance</TabsTrigger>
                   </TabsList>
 
                   <TabsContent value="generate" className="space-y-4">
@@ -731,22 +798,23 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
 
           {/* AI Suggestions */}
           {aiPanel.suggestions.length > 0 && (
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-emerald-500" />
+            <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+              <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <CardHeader className="relative z-10">
+                <CardTitle className="flex items-center gap-2 group-hover:text-emerald-400 transition-colors duration-300">
+                  <CheckCircle className="h-5 w-5 text-emerald-500 group-hover:rotate-12 transition-transform duration-300" />
                   AI Suggestions
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 relative z-10">
                 {aiPanel.suggestions.slice(0, 2).map((suggestion, index) => (
-                  <div key={index} className="p-4 rounded-2xl bg-accent/30 space-y-3">
+                  <div key={index} className="p-4 rounded-2xl bg-accent/30 space-y-3 group/suggestion hover:bg-accent/50 transition-all duration-300 hover:scale-[1.01]">
                     <div className="space-y-2">
-                      <h4 className="font-medium">{suggestion.title}</h4>
-                      <p className="text-sm text-muted-foreground line-clamp-2">{suggestion.description}</p>
+                      <h4 className="font-medium group-hover/suggestion:text-emerald-400 transition-colors duration-300">{suggestion.title}</h4>
+                      <p className="text-sm text-muted-foreground line-clamp-2 group-hover/suggestion:text-emerald-400/80 transition-colors duration-300">{suggestion.description}</p>
                       <div className="flex flex-wrap gap-1">
                         {suggestion.tags?.map((tag: string) => (
-                          <Badge key={tag} variant="secondary" className="text-xs rounded-xl">
+                          <Badge key={tag} variant="secondary" className="text-xs rounded-xl group-hover/suggestion:scale-110 transition-all duration-300">
                             {tag}
                           </Badge>
                         ))}
@@ -755,9 +823,9 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
                     <Button
                       onClick={() => useAISuggestion(suggestion)}
                       size="sm"
-                      className="w-full rounded-xl"
+                      className="w-full rounded-xl hover:scale-105 transition-all duration-300 group/btn"
                     >
-                      Use This Problem
+                      <span className="group-hover/btn:rotate-12 transition-transform duration-300">Use This Problem</span>
                     </Button>
                   </div>
                 ))}
@@ -766,17 +834,18 @@ export function CodingQuestionBuilder({ onAddQuestion }: CodingQuestionBuilderPr
           )}
 
           {/* Quick Actions */}
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-            <CardHeader>
-              <CardTitle className="text-base">Quick Actions</CardTitle>
+          <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <CardHeader className="relative z-10">
+              <CardTitle className="text-base group-hover:text-blue-400 transition-colors duration-300">Quick Actions</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3">
-              <Button variant="outline" size="sm" className="w-full rounded-xl">
-                <Play className="mr-2 h-4 w-4" />
+            <CardContent className="space-y-3 relative z-10">
+              <Button variant="outline" size="sm" className="w-full rounded-xl hover:scale-105 transition-all duration-300 group/btn">
+                <Play className="mr-2 h-4 w-4 group-hover/btn:rotate-12 transition-transform duration-300" />
                 Test Run
               </Button>
-              <Button variant="outline" size="sm" className="w-full rounded-xl">
-                <Code className="mr-2 h-4 w-4" />
+              <Button variant="outline" size="sm" className="w-full rounded-xl hover:scale-105 transition-all duration-300 group/btn">
+                <Code className="mr-2 h-4 w-4 group-hover/btn:rotate-12 transition-transform duration-300" />
                 Preview Problem
               </Button>
             </CardContent>

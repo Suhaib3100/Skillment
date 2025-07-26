@@ -253,17 +253,17 @@ export function ParticipantsPage() {
           <Button
             onClick={fetchParticipants}
             variant="outline"
-            className="rounded-3xl border-border/40 hover:bg-accent/80 btn-professional"
+            className="rounded-3xl border-border/40 hover:bg-accent/80 btn-professional group"
             disabled={loading}
           >
-            <RefreshCw className={`mr-2 h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`mr-2 h-4 w-4 transition-transform duration-300 ${loading ? 'animate-spin' : 'group-hover:rotate-180'}`} />
             {loading ? 'Refreshing...' : 'Refresh'}
           </Button>
 
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="outline" className="rounded-3xl border-border/40 hover:bg-accent/80 btn-professional">
-                <Upload className="mr-2 h-4 w-4" />
+              <Button variant="outline" className="rounded-3xl border-border/40 hover:bg-accent/80 btn-professional group">
+                <Upload className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:translate-y-[-1px]" />
                 Import
               </Button>
             </DialogTrigger>
@@ -306,19 +306,19 @@ export function ParticipantsPage() {
 
           <Button
             variant="outline"
-            className="rounded-3xl border-border/40 hover:bg-accent/80 btn-professional"
+            className="rounded-3xl border-border/40 hover:bg-accent/80 btn-professional group"
             onClick={handleExport}
             disabled={selectedParticipants.length === 0 || actionLoading}
           >
-            <Download className="mr-2 h-4 w-4" />
+            <Download className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:translate-y-[1px]" />
             {actionLoading ? "Exporting..." : "Export"}
           </Button>
 
           {selectedParticipants.length > 0 && (
             <DropdownMenu open={showBulkActions} onOpenChange={setShowBulkActions}>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="rounded-3xl border-border/40 hover:bg-accent/80 btn-professional">
-                  <Settings className="mr-2 h-4 w-4" />
+                <Button variant="outline" className="rounded-3xl border-border/40 hover:bg-accent/80 btn-professional group">
+                  <Settings className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
                   Bulk Actions ({selectedParticipants.length})
                 </Button>
               </DropdownMenuTrigger>
@@ -326,24 +326,24 @@ export function ParticipantsPage() {
                 align="end"
                 className="rounded-3xl border-border/40 bg-card/80 backdrop-blur-xl w-56 animate-scale-in"
               >
-                <DropdownMenuItem className="rounded-2xl" onClick={() => alert('TODO: Assign to Assessment')}>
+                <DropdownMenuItem className="rounded-2xl hover:bg-accent/50 transition-colors" onClick={() => alert('TODO: Assign to Assessment')}>
                   <UserPlus className="mr-2 h-4 w-4" />
                   Assign to Assessment
                 </DropdownMenuItem>
-                <DropdownMenuItem className="rounded-2xl" onClick={() => alert('TODO: Send Email')}>
+                <DropdownMenuItem className="rounded-2xl hover:bg-accent/50 transition-colors" onClick={() => alert('TODO: Send Email')}>
                   <Mail className="mr-2 h-4 w-4" />
                   Send Email
                 </DropdownMenuItem>
-                <DropdownMenuItem className="rounded-2xl" onClick={() => alert('TODO: Add Tags')}>
+                <DropdownMenuItem className="rounded-2xl hover:bg-accent/50 transition-colors" onClick={() => alert('TODO: Add Tags')}>
                   <Tag className="mr-2 h-4 w-4" />
                   Add Tags
                 </DropdownMenuItem>
-                <DropdownMenuItem className="rounded-2xl" onClick={handleExport} disabled={actionLoading}>
+                <DropdownMenuItem className="rounded-2xl hover:bg-accent/50 transition-colors" onClick={handleExport} disabled={actionLoading}>
                   <Download className="mr-2 h-4 w-4" />
                   {actionLoading ? "Exporting..." : "Export Selected"}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem className="rounded-2xl text-red-400 focus:text-red-300" onClick={handleBulkDelete} disabled={actionLoading}>
+                <DropdownMenuItem className="rounded-2xl text-red-400 focus:text-red-300 hover:bg-red-500/10 transition-colors" onClick={handleBulkDelete} disabled={actionLoading}>
                   <Trash2 className="mr-2 h-4 w-4" />
                   {actionLoading ? "Removing..." : "Remove Selected"}
                 </DropdownMenuItem>
@@ -352,7 +352,8 @@ export function ParticipantsPage() {
           )}
 
           <Link href="/participants/add">
-            <Button variant="default" className="rounded-2xl">
+            <Button variant="default" className="rounded-2xl group">
+              <Plus className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
               Add New Participant
             </Button>
           </Link>
@@ -361,28 +362,33 @@ export function ParticipantsPage() {
 
       {/* Enhanced Stats Cards */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="card-gradient rounded-4xl border-border/40 shadow-xl animate-slide-in-up">
-          <CardHeader className="pb-3">
+        <Card className="bg-gradient-to-br from-card to-card/50 rounded-2xl border-border/40 group hover:scale-[1.02] hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <CardHeader className="pb-3 relative z-10">
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <div className="p-2 rounded-2xl bg-blue-500/10">
-                <Users className="h-4 w-4 text-blue-400" />
+              <div className="p-2 rounded-2xl bg-blue-500/10 group-hover:bg-blue-500/20 transition-all duration-300 group-hover:scale-110">
+                <Users className="h-4 w-4 text-blue-400 group-hover:rotate-12 transition-transform duration-300" />
               </div>
               Total Participants
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             {loading ? (
-              <div className="h-12 w-full animate-pulse bg-muted rounded-md"></div>
+              <div className="space-y-3">
+                <div className="h-8 w-20 bg-muted rounded-md animate-pulse"></div>
+                <div className="h-4 w-32 bg-muted rounded-md animate-pulse"></div>
+                <div className="h-2 w-full bg-muted rounded-full animate-pulse"></div>
+              </div>
             ) : (
               <>
-                <div className="text-3xl font-bold text-foreground mb-2">{participants.length}</div>
+                <div className="text-3xl font-bold text-foreground mb-2 group-hover:text-blue-400 transition-colors duration-300">{participants.length}</div>
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-emerald-400" />
+                  <TrendingUp className="h-4 w-4 text-emerald-400 group-hover:scale-110 transition-transform duration-300" />
                   <span className="text-sm text-emerald-400 font-medium">+{participants.length > 0 ? Math.floor(Math.random() * 15) : 0}%</span>
                   <span className="text-sm text-muted-foreground">from last month</span>
                 </div>
                 <div className="mt-4 h-2 w-full bg-muted rounded-full overflow-hidden">
-                  <div className="h-full w-3/4 bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" />
+                  <div className="h-full w-3/4 bg-gradient-to-r from-blue-500 to-blue-400 rounded-full transition-all duration-500 group-hover:w-4/5" />
                 </div>
               </>
             )}
@@ -390,30 +396,35 @@ export function ParticipantsPage() {
         </Card>
 
         <Card
-          className="card-gradient rounded-4xl border-border/40 shadow-xl animate-slide-in-up"
+          className="bg-gradient-to-br from-card to-card/50 rounded-2xl border-border/40 group hover:scale-[1.02] hover:shadow-lg transition-all duration-300 relative overflow-hidden"
           style={{ animationDelay: "0.1s" }}
         >
-          <CardHeader className="pb-3">
+          <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <CardHeader className="pb-3 relative z-10">
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <div className="p-2 rounded-2xl bg-emerald-500/10">
-                <Star className="h-4 w-4 text-emerald-400" />
+              <div className="p-2 rounded-2xl bg-emerald-500/10 group-hover:bg-emerald-500/20 transition-all duration-300 group-hover:scale-110">
+                <Star className="h-4 w-4 text-emerald-400 group-hover:rotate-12 transition-transform duration-300" />
               </div>
               Completed
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             {loading ? (
-              <div className="h-12 w-full animate-pulse bg-muted rounded-md"></div>
+              <div className="space-y-3">
+                <div className="h-8 w-20 bg-muted rounded-md animate-pulse"></div>
+                <div className="h-4 w-32 bg-muted rounded-md animate-pulse"></div>
+                <div className="h-2 w-full bg-muted rounded-full animate-pulse"></div>
+              </div>
             ) : (
               <>
-                <div className="text-3xl font-bold text-emerald-400 mb-2">
+                <div className="text-3xl font-bold text-emerald-400 mb-2 group-hover:scale-110 transition-transform duration-300">
                   {participants.filter((p) => p.status === "completed").length}
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="status-indicator text-emerald-400">Assessment completed</div>
+                  <div className="status-indicator text-emerald-400 group-hover:animate-pulse">Assessment completed</div>
                 </div>
                 <div className="mt-4 h-2 w-full bg-muted rounded-full overflow-hidden">
-                  <div className="h-full w-4/5 bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full" />
+                  <div className="h-full w-4/5 bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full transition-all duration-500 group-hover:w-5/6" />
                 </div>
               </>
             )}
@@ -421,30 +432,35 @@ export function ParticipantsPage() {
         </Card>
 
         <Card
-          className="card-gradient rounded-4xl border-border/40 shadow-xl animate-slide-in-up"
+          className="bg-gradient-to-br from-card to-card/50 rounded-2xl border-border/40 group hover:scale-[1.02] hover:shadow-lg transition-all duration-300 relative overflow-hidden"
           style={{ animationDelay: "0.2s" }}
         >
-          <CardHeader className="pb-3">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <CardHeader className="pb-3 relative z-10">
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <div className="p-2 rounded-2xl bg-blue-500/10">
-                <Zap className="h-4 w-4 text-blue-400" />
+              <div className="p-2 rounded-2xl bg-blue-500/10 group-hover:bg-blue-500/20 transition-all duration-300 group-hover:scale-110">
+                <Zap className="h-4 w-4 text-blue-400 group-hover:rotate-12 transition-transform duration-300" />
               </div>
               Ongoing
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             {loading ? (
-              <div className="h-12 w-full animate-pulse bg-muted rounded-md"></div>
+              <div className="space-y-3">
+                <div className="h-8 w-20 bg-muted rounded-md animate-pulse"></div>
+                <div className="h-4 w-32 bg-muted rounded-md animate-pulse"></div>
+                <div className="h-2 w-full bg-muted rounded-full animate-pulse"></div>
+              </div>
             ) : (
               <>
-                <div className="text-3xl font-bold text-blue-400 mb-2">
+                <div className="text-3xl font-bold text-blue-400 mb-2 group-hover:scale-110 transition-transform duration-300">
                   {participants.filter((p) => p.status === "ongoing").length}
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="status-indicator text-blue-400">Currently taking tests</div>
+                  <div className="status-indicator text-blue-400 group-hover:animate-pulse">Currently taking tests</div>
                 </div>
                 <div className="mt-4 h-2 w-full bg-muted rounded-full overflow-hidden">
-                  <div className="h-full w-3/5 bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" />
+                  <div className="h-full w-3/5 bg-gradient-to-r from-blue-500 to-blue-400 rounded-full transition-all duration-500 group-hover:w-4/6" />
                 </div>
               </>
             )}
@@ -452,23 +468,28 @@ export function ParticipantsPage() {
         </Card>
 
         <Card
-          className="card-gradient rounded-4xl border-border/40 shadow-xl animate-slide-in-up"
+          className="bg-gradient-to-br from-card to-card/50 rounded-2xl border-border/40 group hover:scale-[1.02] hover:shadow-lg transition-all duration-300 relative overflow-hidden"
           style={{ animationDelay: "0.3s" }}
         >
-          <CardHeader className="pb-3">
+          <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <CardHeader className="pb-3 relative z-10">
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <div className="p-2 rounded-2xl bg-amber-500/10">
-                <Clock className="h-4 w-4 text-amber-400" />
+              <div className="p-2 rounded-2xl bg-amber-500/10 group-hover:bg-amber-500/20 transition-all duration-300 group-hover:scale-110">
+                <Clock className="h-4 w-4 text-amber-400 group-hover:rotate-12 transition-transform duration-300" />
               </div>
               Recently Allocated
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             {loading ? (
-              <div className="h-12 w-full animate-pulse bg-muted rounded-md"></div>
+              <div className="space-y-3">
+                <div className="h-8 w-20 bg-muted rounded-md animate-pulse"></div>
+                <div className="h-4 w-32 bg-muted rounded-md animate-pulse"></div>
+                <div className="h-2 w-full bg-muted rounded-full animate-pulse"></div>
+              </div>
             ) : (
               <>
-                <div className="text-3xl font-bold text-amber-400 mb-2">
+                <div className="text-3xl font-bold text-amber-400 mb-2 group-hover:scale-110 transition-transform duration-300">
                   {participants.filter((p) => {
                     const createdAt = new Date(p.createdAt)
                     const hoursDiff = (Date.now() - createdAt.getTime()) / (1000 * 60 * 60)
@@ -476,10 +497,10 @@ export function ParticipantsPage() {
                   }).length}
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="status-indicator text-amber-400">Last 24 hours</div>
+                  <div className="status-indicator text-amber-400 group-hover:animate-pulse">Last 24 hours</div>
                 </div>
                 <div className="mt-4 h-2 w-full bg-muted rounded-full overflow-hidden">
-                  <div className="h-full w-2/5 bg-gradient-to-r from-amber-500 to-amber-400 rounded-full" />
+                  <div className="h-full w-2/5 bg-gradient-to-r from-amber-500 to-amber-400 rounded-full transition-all duration-500 group-hover:w-3/6" />
                 </div>
               </>
             )}
@@ -493,14 +514,15 @@ export function ParticipantsPage() {
         const hoursDiff = (Date.now() - createdAt.getTime()) / (1000 * 60 * 60)
         return hoursDiff <= 24 && p.tags.some(tag => tag.includes('Assessment:'))
       }).length > 0 && (
-        <Card className="card-gradient rounded-4xl border-border/40 shadow-xl border-l-4 border-l-blue-500">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-blue-400">
-              <Zap className="h-5 w-5" />
+        <Card className="bg-gradient-to-br from-card to-card/50 rounded-2xl border-border/40 border-l-4 border-l-blue-500 group hover:scale-[1.01] hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <CardHeader className="relative z-10">
+            <CardTitle className="flex items-center gap-2 text-blue-400 group-hover:text-blue-300 transition-colors duration-300">
+              <Zap className="h-5 w-5 animate-pulse group-hover:scale-110 transition-transform duration-300" />
               Recently Allocated Candidates
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             <div className="space-y-3">
               {participants
                 .filter(p => {
@@ -509,18 +531,22 @@ export function ParticipantsPage() {
                   return hoursDiff <= 24 && p.tags.some(tag => tag.includes('Assessment:'))
                 })
                 .slice(0, 5)
-                .map((participant) => (
-                  <div key={participant.id} className="flex items-center justify-between p-4 rounded-3xl bg-accent/20 border border-border/40 hover:bg-accent/30 transition-all duration-200">
+                .map((participant, index) => (
+                  <div 
+                    key={participant.id} 
+                    className="flex items-center justify-between p-4 rounded-2xl bg-accent/20 border border-border/40 hover:bg-accent/30 transition-all duration-300 group/item hover:shadow-md hover:scale-[1.02]"
+                    style={{ animationDelay: `${index * 0.1}s` }}
+                  >
                     <div className="flex items-center gap-4">
-                      <Avatar className="h-10 w-10 rounded-3xl ring-2 ring-border/40">
+                      <Avatar className="h-10 w-10 rounded-2xl ring-2 ring-border group-hover/item:ring-blue-400/50 transition-all duration-300 group-hover/item:scale-110">
                         <AvatarImage src={participant.avatar || "/placeholder.svg"} />
-                        <AvatarFallback className="rounded-3xl bg-gradient-to-br from-primary to-orange-600 text-primary-foreground font-semibold">
+                        <AvatarFallback className="rounded-2xl bg-gradient-to-br from-primary to-orange-600 text-primary-foreground font-semibold group-hover/item:scale-110 transition-transform duration-300">
                           {participant.name.split(" ").map((n) => n[0]).join("")}
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <p className="font-semibold text-foreground">{participant.name}</p>
-                        <p className="text-sm text-muted-foreground">{participant.email}</p>
+                        <p className="font-semibold text-foreground group-hover/item:text-blue-400 transition-colors duration-300 group-hover/item:scale-105">{participant.name}</p>
+                        <p className="text-sm text-muted-foreground group-hover/item:text-foreground transition-colors duration-300">{participant.email}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -528,11 +554,11 @@ export function ParticipantsPage() {
                         .filter(tag => tag.includes('Assessment:'))
                         .slice(0, 1)
                         .map((tag) => (
-                          <Badge key={tag} className="rounded-2xl bg-blue-500/20 text-blue-400 border-blue-500/30 badge-professional">
+                          <Badge key={tag} className="rounded-lg bg-blue-500/20 text-blue-400 border-blue-500/30 group-hover/item:bg-blue-500/30 transition-all duration-300 group-hover/item:scale-105">
                             🎯 {tag.replace('Assessment: ', '')}
                           </Badge>
                         ))}
-                      <Badge className="rounded-2xl bg-green-500/20 text-green-400 border-green-500/30 animate-pulse badge-professional">
+                      <Badge className="rounded-lg bg-green-500/20 text-green-400 border-green-500/30 animate-pulse group-hover/item:scale-105 transition-transform duration-300">
                         New
                       </Badge>
                     </div>
@@ -544,31 +570,32 @@ export function ParticipantsPage() {
       )}
 
       {/* Enhanced Filters */}
-      <Card className="card-gradient rounded-4xl border-border/40 shadow-xl">
-        <CardContent className="p-8">
+      <Card className="bg-gradient-to-br from-card to-card/50 rounded-2xl border-border/40 group hover:scale-[1.01] hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <CardContent className="p-8 relative z-10">
           <div className="space-y-6">
             <div className="flex items-center gap-3 mb-4">
-              <Filter className="h-5 w-5 text-primary" />
-              <h3 className="text-lg font-semibold text-foreground">Advanced Filters</h3>
+              <Filter className="h-5 w-5 text-primary group-hover:rotate-180 transition-transform duration-500 group-hover:scale-110" />
+              <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors duration-300">Advanced Filters</h3>
             </div>
 
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-              <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+              <div className="relative flex-1 max-w-md group/search">
+                <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground group-hover/search:text-primary transition-colors duration-300" />
                 <Input
                   placeholder="Search by name, email, or tags..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-12 h-12 rounded-3xl input-professional text-base"
+                  className="pl-12 h-12 rounded-2xl bg-background border-border text-base focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-300 group-hover/search:border-primary/50"
                 />
               </div>
 
               <div className="flex gap-4">
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
-                  <SelectTrigger className="w-48 h-12 rounded-3xl input-professional">
+                  <SelectTrigger className="w-48 h-12 rounded-2xl bg-background border-border focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-300 hover:border-primary/50 group/select">
                     <SelectValue placeholder="Filter by Status" />
                   </SelectTrigger>
-                  <SelectContent className="rounded-3xl border-border/40 bg-card/80 backdrop-blur-xl">
+                  <SelectContent className="rounded-2xl border-border bg-card/80 backdrop-blur-xl">
                     <SelectItem value="all">All Status</SelectItem>
                     <SelectItem value="completed">Completed</SelectItem>
                     <SelectItem value="ongoing">Ongoing</SelectItem>
@@ -577,10 +604,10 @@ export function ParticipantsPage() {
                 </Select>
 
                 <Select value={assessmentFilter} onValueChange={setAssessmentFilter}>
-                  <SelectTrigger className="w-56 h-12 rounded-3xl input-professional">
+                  <SelectTrigger className="w-56 h-12 rounded-2xl bg-background border-border focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-300 hover:border-primary/50 group/select">
                     <SelectValue placeholder="Filter by Assessment" />
                   </SelectTrigger>
-                  <SelectContent className="rounded-3xl border-border/40 bg-card/80 backdrop-blur-xl">
+                  <SelectContent className="rounded-2xl border-border bg-card/80 backdrop-blur-xl">
                     <SelectItem value="all">All Assessments</SelectItem>
                     {assessments.map((assessment) => (
                       <SelectItem key={assessment.id} value={assessment.id.toString()}>
@@ -591,10 +618,10 @@ export function ParticipantsPage() {
                 </Select>
 
                 <Select value={batchFilter} onValueChange={setBatchFilter}>
-                  <SelectTrigger className="w-48 h-12 rounded-3xl input-professional">
+                  <SelectTrigger className="w-48 h-12 rounded-2xl bg-background border-border focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-300 hover:border-primary/50 group/select">
                     <SelectValue placeholder="Filter by Batch" />
                   </SelectTrigger>
-                  <SelectContent className="rounded-3xl border-border/40 bg-card/80 backdrop-blur-xl">
+                  <SelectContent className="rounded-2xl border-border bg-card/80 backdrop-blur-xl">
                     <SelectItem value="all">All Batches</SelectItem>
                     {uniqueBatches.map((batch) => (
                       <SelectItem key={batch} value={batch}>
@@ -610,51 +637,62 @@ export function ParticipantsPage() {
       </Card>
 
       {/* Enhanced Participants Table */}
-      <Card className="card-gradient rounded-4xl border-border/40 shadow-xl overflow-hidden">
-        <CardContent className="p-0">
+      <Card className="bg-gradient-to-br from-card to-card/50 rounded-2xl border-border/40 overflow-hidden group hover:scale-[1.01] hover:shadow-lg transition-all duration-300 relative">
+        <div className="absolute inset-0 bg-gradient-to-r from-muted/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <CardContent className="p-0 relative z-10">
           <Table className="professional-table">
             <TableHeader>
-              <TableRow className="border-border/40">
+              <TableRow className="border-border hover:bg-accent/50 transition-colors duration-200">
                 <TableHead className="w-12 pl-8">
                   <Checkbox
                     checked={
                       selectedParticipants.length === filteredParticipants.length && filteredParticipants.length > 0
                     }
                     onCheckedChange={handleSelectAll}
-                    className="rounded-lg"
+                    className="rounded-lg hover:scale-110 transition-transform duration-200"
                   />
                 </TableHead>
-                <TableHead className="text-muted-foreground font-semibold">Participant</TableHead>
-                <TableHead className="text-muted-foreground font-semibold">Tags</TableHead>
-                <TableHead className="text-muted-foreground font-semibold">Status</TableHead>
-                <TableHead className="text-muted-foreground font-semibold">Progress</TableHead>
-                <TableHead className="text-muted-foreground font-semibold">Performance</TableHead>
-                <TableHead className="text-muted-foreground font-semibold">Last Activity</TableHead>
-                <TableHead className="text-right text-muted-foreground font-semibold pr-8">Actions</TableHead>
+                <TableHead className="text-muted-foreground font-semibold hover:text-foreground transition-colors duration-200">Participant</TableHead>
+                <TableHead className="text-muted-foreground font-semibold hover:text-foreground transition-colors duration-200">Tags</TableHead>
+                <TableHead className="text-muted-foreground font-semibold hover:text-foreground transition-colors duration-200">Status</TableHead>
+                <TableHead className="text-muted-foreground font-semibold hover:text-foreground transition-colors duration-200">Progress</TableHead>
+                <TableHead className="text-muted-foreground font-semibold hover:text-foreground transition-colors duration-200">Performance</TableHead>
+                <TableHead className="text-muted-foreground font-semibold hover:text-foreground transition-colors duration-200">Last Activity</TableHead>
+                <TableHead className="text-right text-muted-foreground font-semibold pr-8 hover:text-foreground transition-colors duration-200">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
                 Array.from({ length: 5 }).map((_, index) => (
-                  <TableRow key={index}>
+                  <TableRow key={index} className="animate-pulse">
                     <TableCell colSpan={8} className="h-16">
-                      <div className="w-full h-12 animate-pulse bg-muted rounded-md"></div>
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 bg-muted rounded-2xl"></div>
+                        <div className="space-y-2 flex-1">
+                          <div className="h-4 bg-muted rounded w-32"></div>
+                          <div className="h-3 bg-muted rounded w-48"></div>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="h-6 bg-muted rounded w-20"></div>
+                          <div className="h-6 bg-muted rounded w-16"></div>
+                        </div>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))
               ) : error ? (
                 <TableRow>
-                  <TableCell colSpan={8} className="text-center py-8 text-red-500">
+                  <TableCell colSpan={8} className="text-center py-8 text-destructive">
                     <div className="flex flex-col items-center justify-center gap-2">
-                      <AlertCircle className="h-8 w-8" />
+                      <AlertCircle className="h-8 w-8 animate-bounce" />
                       <p>Error loading participants: {error}</p>
                       <Button 
                         variant="outline" 
                         size="sm" 
-                        className="mt-2"
+                        className="mt-2 hover:bg-destructive/10 hover:border-destructive/50 transition-all duration-300"
                         onClick={() => fetchParticipants()}
                       >
-                        <RefreshCw className="h-4 w-4 mr-2" />
+                        <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
                         Try Again
                       </Button>
                     </div>
@@ -664,13 +702,13 @@ export function ParticipantsPage() {
                 <TableRow>
                   <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
                     <div className="flex flex-col items-center justify-center gap-2">
-                      <Search className="h-8 w-8" />
+                      <Search className="h-8 w-8 animate-pulse" />
                       <p>No participants found</p>
                       {searchTerm || statusFilter || batchFilter ? (
                         <Button 
                           variant="outline" 
                           size="sm" 
-                          className="mt-2"
+                          className="mt-2 hover:bg-primary/10 hover:border-primary/50 transition-all duration-300"
                           onClick={() => {
                             setSearchTerm('')
                             setStatusFilter('')
@@ -687,21 +725,21 @@ export function ParticipantsPage() {
               ) : filteredParticipants.map((participant, index) => (
                 <TableRow
                   key={participant.id}
-                  className="border-border/40 hover:bg-accent/20 transition-all duration-200"
+                  className="border-border hover:bg-accent/20 transition-all duration-300 group/row hover:shadow-sm"
                   style={{ animationDelay: `${index * 0.05}s` }}
                 >
                   <TableCell className="pl-8">
                     <Checkbox
                       checked={selectedParticipants.includes(participant.id)}
                       onCheckedChange={(checked) => handleSelectParticipant(participant.id, checked as boolean)}
-                      className="rounded-lg"
+                      className="rounded-lg hover:scale-110 transition-transform duration-200"
                     />
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-4">
-                      <Avatar className="h-12 w-12 rounded-3xl ring-2 ring-border/40">
+                      <Avatar className="h-12 w-12 rounded-2xl ring-2 ring-border group-hover/row:ring-primary/50 transition-all duration-300 group-hover/row:scale-110">
                         <AvatarImage src={participant.avatar || "/placeholder.svg"} />
-                        <AvatarFallback className="rounded-3xl bg-gradient-to-br from-primary to-orange-600 text-primary-foreground font-semibold text-lg">
+                        <AvatarFallback className="rounded-2xl bg-gradient-to-br from-primary to-orange-600 text-primary-foreground font-semibold text-lg group-hover/row:scale-110 transition-transform duration-300">
                           {participant.name
                             .split(" ")
                             .map((n) => n[0])
@@ -709,8 +747,8 @@ export function ParticipantsPage() {
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <div className="font-semibold text-foreground text-base">{participant.name}</div>
-                        <div className="text-sm text-muted-foreground">{participant.email}</div>
+                        <div className="font-semibold text-foreground text-base group-hover/row:text-primary transition-colors duration-300 group-hover/row:scale-105">{participant.name}</div>
+                        <div className="text-sm text-muted-foreground group-hover/row:text-foreground transition-colors duration-300">{participant.email}</div>
                       </div>
                     </div>
                   </TableCell>
@@ -719,21 +757,21 @@ export function ParticipantsPage() {
                       {participant.tags.slice(0, 2).map((tag) => (
                         <Badge 
                           key={tag} 
-                          className={`rounded-2xl badge-professional ${
-                            tag.includes('Assessment:') ? 'bg-blue-500/20 text-blue-400 border-blue-500/30' : ''
+                          className={`rounded-lg transition-all duration-300 hover:scale-105 ${
+                            tag.includes('Assessment:') ? 'bg-blue-500/20 text-blue-400 border-blue-500/30 group-hover/row:bg-blue-500/30' : 'bg-accent/50 text-foreground border-border'
                           }`}
                         >
                           {tag.includes('Assessment:') ? tag.replace('Assessment: ', '🎯 ') : tag}
                         </Badge>
                       ))}
                       {participant.tags.length > 2 && (
-                        <Badge className="rounded-2xl badge-professional">+{participant.tags.length - 2}</Badge>
+                        <Badge className="rounded-lg bg-accent/50 text-foreground border-border hover:scale-105 transition-transform duration-200">+{participant.tags.length - 2}</Badge>
                       )}
                       {(() => {
                         const createdAt = new Date(participant.createdAt)
                         const hoursDiff = (Date.now() - createdAt.getTime()) / (1000 * 60 * 60)
                         return hoursDiff <= 24 && participant.tags.some(tag => tag.includes('Assessment:')) && (
-                          <Badge className="rounded-2xl bg-green-500/20 text-green-400 border-green-500/30 animate-pulse">
+                          <Badge className="rounded-lg bg-green-500/20 text-green-400 border-green-500/30 animate-pulse hover:scale-105 transition-transform duration-200">
                             New
                           </Badge>
                         )
@@ -742,10 +780,10 @@ export function ParticipantsPage() {
                   </TableCell>
                   <TableCell>
                     <Badge
-                      className={`rounded-2xl border ${
-                        participant.status === 'completed' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' :
-                        participant.status === 'ongoing' ? 'bg-blue-500/20 text-blue-400 border-blue-500/30' :
-                        'bg-amber-500/20 text-amber-400 border-amber-500/30'
+                      className={`rounded-lg border transition-all duration-300 hover:scale-105 ${
+                        participant.status === 'completed' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30 group-hover/row:bg-emerald-500/30' :
+                        participant.status === 'ongoing' ? 'bg-blue-500/20 text-blue-400 border-blue-500/30 group-hover/row:bg-blue-500/30' :
+                        'bg-amber-500/20 text-amber-400 border-amber-500/30 group-hover/row:bg-amber-500/30'
                       } font-medium`}
                     >
                       {participant.status === 'completed' ? 'Completed' :
@@ -755,16 +793,16 @@ export function ParticipantsPage() {
                   </TableCell>
                   <TableCell>
                     <div className="space-y-2">
-                      <div className="text-sm font-medium text-foreground">
+                      <div className="text-sm font-medium text-foreground group-hover/row:text-foreground transition-colors duration-300">
                         {participant.completedAssessments}/
                         {participant.completedAssessments +
                           participant.ongoingAssessments +
                           participant.notStartedAssessments}{" "}
                         completed
                       </div>
-                      <div className="w-full bg-muted rounded-full h-2">
+                      <div className="w-full bg-muted rounded-full h-2 group-hover/row:bg-muted transition-colors duration-300">
                         <div
-                          className="bg-gradient-to-r from-primary to-orange-500 h-2 rounded-full transition-all duration-500"
+                          className="bg-gradient-to-r from-primary to-orange-500 h-2 rounded-full transition-all duration-500 group-hover/row:from-primary group-hover/row:to-primary"
                           style={{
                             width: `${
                               participant.completedAssessments + participant.ongoingAssessments + participant.notStartedAssessments > 0 
@@ -778,27 +816,32 @@ export function ParticipantsPage() {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <div className={`h-2 w-2 rounded-full ${
-                        participant.performance === 'excellent' ? 'bg-emerald-400' :
-                        participant.performance === 'good' ? 'bg-blue-400' :
-                        participant.performance === 'average' ? 'bg-amber-400' :
-                        'bg-gray-400'
+                      <div className={`h-2 w-2 rounded-full transition-all duration-300 group-hover/row:scale-125 ${
+                        participant.performance === 'excellent' ? 'bg-emerald-400 group-hover/row:bg-emerald-300' :
+                        participant.performance === 'good' ? 'bg-blue-400 group-hover/row:bg-blue-300' :
+                        participant.performance === 'average' ? 'bg-amber-400 group-hover/row:bg-amber-300' :
+                        'bg-muted-foreground group-hover/row:bg-foreground'
                       }`} />
-                      <span className={`text-sm font-medium ${performanceColors[participant.performance as keyof typeof performanceColors]}`}>
+                      <span className={`text-sm font-medium transition-colors duration-300 ${
+                        participant.performance === 'excellent' ? 'text-emerald-400 group-hover/row:text-emerald-300' :
+                        participant.performance === 'good' ? 'text-blue-400 group-hover/row:text-blue-300' :
+                        participant.performance === 'average' ? 'text-amber-400 group-hover/row:text-amber-300' :
+                        'text-muted-foreground group-hover/row:text-foreground'
+                      }`}>
                         {participant.performance === 'excellent' ? 'Excellent' :
                          participant.performance === 'good' ? 'Good' :
                          participant.performance === 'average' ? 'Average' :
                          'Pending'}
                       </span>
                       {participant.score > 0 && (
-                        <Badge variant="outline" className="text-xs">
+                        <Badge variant="outline" className="text-xs border-border text-foreground hover:scale-105 transition-transform duration-200">
                           {participant.score}%
                         </Badge>
                       )}
                     </div>
                   </TableCell>
                   <TableCell>
-                    <div className="text-sm text-muted-foreground">
+                    <div className="text-sm text-muted-foreground group-hover/row:text-foreground transition-colors duration-300">
                       {participant.lastActivity ? (
                         <span>{new Date(participant.lastActivity).toLocaleDateString()}</span>
                       ) : (
@@ -811,10 +854,10 @@ export function ParticipantsPage() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-10 w-10 rounded-2xl hover:bg-accent/80 btn-professional"
+                        className="h-10 w-10 rounded-2xl hover:bg-accent/80 group/btn hover:scale-110 transition-all duration-300"
                         onClick={() => setSelectedParticipant(participant.id)}
                       >
-                        <Eye className="h-4 w-4" />
+                        <Eye className="h-4 w-4 transition-transform duration-300 group-hover/btn:scale-110 group-hover/btn:rotate-12" />
                       </Button>
 
                       <DropdownMenu>
@@ -822,33 +865,33 @@ export function ParticipantsPage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-10 w-10 rounded-2xl hover:bg-accent/80 btn-professional"
+                            className="h-10 w-10 rounded-2xl hover:bg-accent/80 group/btn hover:scale-110 transition-all duration-300"
                           >
-                            <MoreHorizontal className="h-4 w-4" />
+                            <MoreHorizontal className="h-4 w-4 transition-transform duration-300 group-hover/btn:rotate-90" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent
                           align="end"
-                          className="rounded-3xl border-border/40 bg-card/80 backdrop-blur-xl animate-scale-in"
+                          className="rounded-2xl border-border bg-card/80 backdrop-blur-xl animate-scale-in"
                         >
-                          <DropdownMenuItem className="rounded-2xl">
+                          <DropdownMenuItem className="rounded-lg hover:bg-accent/50 transition-colors hover:scale-105">
                             <Mail className="mr-2 h-4 w-4" />
                             Send Email
                           </DropdownMenuItem>
-                          <DropdownMenuItem className="rounded-2xl">
+                          <DropdownMenuItem className="rounded-lg hover:bg-accent/50 transition-colors hover:scale-105">
                             <UserPlus className="mr-2 h-4 w-4" />
                             Assign Assessment
                           </DropdownMenuItem>
-                          <DropdownMenuItem className="rounded-2xl">
+                          <DropdownMenuItem className="rounded-lg hover:bg-accent/50 transition-colors hover:scale-105">
                             <Calendar className="mr-2 h-4 w-4" />
                             Schedule Interview
                           </DropdownMenuItem>
-                          <DropdownMenuItem className="rounded-2xl">
+                          <DropdownMenuItem className="rounded-lg hover:bg-accent/50 transition-colors hover:scale-105">
                             <Download className="mr-2 h-4 w-4" />
                             Export Data
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem className="rounded-2xl text-red-400 focus:text-red-300">
+                          <DropdownMenuItem className="rounded-lg text-destructive focus:text-destructive hover:bg-destructive/10 transition-colors hover:scale-105">
                             <Trash2 className="mr-2 h-4 w-4" />
                             Delete
                           </DropdownMenuItem>

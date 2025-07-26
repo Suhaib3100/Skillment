@@ -326,106 +326,108 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-                <CardHeader>
-                  <CardTitle>Assessment Details</CardTitle>
+              <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <CardHeader className="relative z-10">
+                  <CardTitle className="group-hover:text-blue-400 transition-colors duration-300">Assessment Details</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-6">
+                <CardContent className="space-y-6 relative z-10">
                   <div className="space-y-2">
-                    <Label htmlFor="title">Assessment Title *</Label>
+                    <Label htmlFor="title" className="group-hover:text-blue-400 transition-colors duration-300">Assessment Title *</Label>
                     <Input
                       id="title"
                       value={formData.title}
                       onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                       placeholder="e.g., Frontend Developer Assessment"
-                      className="rounded-2xl"
+                      className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="description">Description</Label>
+                    <Label htmlFor="description" className="group-hover:text-blue-400 transition-colors duration-300">Description</Label>
                     <Textarea
                       id="description"
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                       placeholder="Brief description of the assessment"
-                      className="rounded-2xl"
+                      className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50"
                       rows={3}
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="instructions">Instructions for Candidates</Label>
+                    <Label htmlFor="instructions" className="group-hover:text-blue-400 transition-colors duration-300">Instructions for Candidates</Label>
                     <Textarea
                       id="instructions"
                       value={formData.instructions}
                       onChange={(e) => setFormData({ ...formData, instructions: e.target.value })}
                       placeholder="Detailed instructions for candidates..."
-                      className="rounded-2xl"
+                      className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50"
                       rows={4}
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="tags">Tags</Label>
+                    <Label htmlFor="tags" className="group-hover:text-blue-400 transition-colors duration-300">Tags</Label>
                     <Input
                       id="tags"
                       value={formData.tags.join(", ")}
                       onChange={handleTagsChange}
                       placeholder="React, JavaScript, Frontend (comma separated)"
-                      className="rounded-2xl"
+                      className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 group-hover:border-blue-500/50"
                     />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-                <CardHeader>
-                  <CardTitle>Assessment Parameters</CardTitle>
+              <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+                <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <CardHeader className="relative z-10">
+                  <CardTitle className="group-hover:text-emerald-400 transition-colors duration-300">Assessment Parameters</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-6">
+                <CardContent className="space-y-6 relative z-10">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="duration">Duration (minutes)</Label>
+                      <Label htmlFor="duration" className="group-hover:text-emerald-400 transition-colors duration-300">Duration (minutes)</Label>
                       <Input
                         id="duration"
                         type="number"
                         value={formData.duration}
                         onChange={(e) => setFormData({ ...formData, duration: Number.parseInt(e.target.value) })}
-                        className="rounded-2xl"
+                        className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 group-hover:border-emerald-500/50 hover:scale-105"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="attemptLimit">Attempt Limit</Label>
+                      <Label htmlFor="attemptLimit" className="group-hover:text-emerald-400 transition-colors duration-300">Attempt Limit</Label>
                       <Input
                         id="attemptLimit"
                         type="number"
                         value={formData.attemptLimit}
                         onChange={(e) => setFormData({ ...formData, attemptLimit: Number.parseInt(e.target.value) })}
-                        className="rounded-2xl"
+                        className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 group-hover:border-emerald-500/50 hover:scale-105"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="totalMarks">Total Marks</Label>
+                      <Label htmlFor="totalMarks" className="group-hover:text-emerald-400 transition-colors duration-300">Total Marks</Label>
                       <Input
                         id="totalMarks"
                         type="number"
                         value={formData.totalMarks}
                         onChange={(e) => setFormData({ ...formData, totalMarks: Number.parseInt(e.target.value) })}
-                        className="rounded-2xl"
+                        className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 group-hover:border-emerald-500/50 hover:scale-105"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="passingMarks">Passing Marks</Label>
+                      <Label htmlFor="passingMarks" className="group-hover:text-emerald-400 transition-colors duration-300">Passing Marks</Label>
                       <Input
                         id="passingMarks"
                         type="number"
                         value={formData.passingMarks}
                         onChange={(e) => setFormData({ ...formData, passingMarks: Number.parseInt(e.target.value) })}
-                        className="rounded-2xl"
+                        className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 group-hover:border-emerald-500/50 hover:scale-105"
                       />
                     </div>
                   </div>
@@ -433,26 +435,28 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
                   <Separator />
 
                   <div className="space-y-4">
-                    <h4 className="font-semibold text-foreground">Result Settings</h4>
+                    <h4 className="font-semibold text-foreground group-hover:text-emerald-400 transition-colors duration-300">Result Settings</h4>
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/setting">
                         <div className="space-y-0.5">
-                          <Label>Show Results to Candidates</Label>
-                          <p className="text-sm text-muted-foreground">Display scores after completion</p>
+                          <Label className="group-hover/setting:text-emerald-400 transition-colors duration-300">Show Results to Candidates</Label>
+                          <p className="text-sm text-muted-foreground group-hover/setting:text-muted-foreground/80 transition-colors duration-300">Display scores after completion</p>
                         </div>
                         <Switch
                           checked={formData.showResults}
                           onCheckedChange={(checked) => setFormData({ ...formData, showResults: checked })}
+                          className="group-hover/setting:scale-110 transition-transform duration-300"
                         />
                       </div>
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/setting">
                         <div className="space-y-0.5">
-                          <Label>Show Correct Answers</Label>
-                          <p className="text-sm text-muted-foreground">Display correct answers after submission</p>
+                          <Label className="group-hover/setting:text-emerald-400 transition-colors duration-300">Show Correct Answers</Label>
+                          <p className="text-sm text-muted-foreground group-hover/setting:text-muted-foreground/80 transition-colors duration-300">Display correct answers after submission</p>
                         </div>
                         <Switch
                           checked={formData.showCorrectAnswers}
                           onCheckedChange={(checked) => setFormData({ ...formData, showCorrectAnswers: checked })}
+                          className="group-hover/setting:scale-110 transition-transform duration-300"
                         />
                       </div>
                     </div>
@@ -472,77 +476,84 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-                <CardHeader>
-                  <CardTitle>Question Behavior</CardTitle>
+              <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <CardHeader className="relative z-10">
+                  <CardTitle className="group-hover:text-purple-400 transition-colors duration-300">Question Behavior</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="flex items-center justify-between">
+                <CardContent className="space-y-6 relative z-10">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/behavior">
                     <div className="space-y-0.5">
-                      <Label>Randomize Questions</Label>
-                      <p className="text-sm text-muted-foreground">Shuffle question order for each candidate</p>
+                      <Label className="group-hover/behavior:text-purple-400 transition-colors duration-300">Randomize Questions</Label>
+                      <p className="text-sm text-muted-foreground group-hover/behavior:text-muted-foreground/80 transition-colors duration-300">Shuffle question order for each candidate</p>
                     </div>
                     <Switch
                       checked={formData.randomizeQuestions}
                       onCheckedChange={(checked) => setFormData({ ...formData, randomizeQuestions: checked })}
+                      className="group-hover/behavior:scale-110 transition-transform duration-300"
                     />
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/behavior">
                     <div className="space-y-0.5">
-                      <Label>Randomize Options</Label>
-                      <p className="text-sm text-muted-foreground">Shuffle MCQ options for each question</p>
+                      <Label className="group-hover/behavior:text-purple-400 transition-colors duration-300">Randomize Options</Label>
+                      <p className="text-sm text-muted-foreground group-hover/behavior:text-muted-foreground/80 transition-colors duration-300">Shuffle MCQ options for each question</p>
                     </div>
                     <Switch
                       checked={formData.randomizeOptions}
                       onCheckedChange={(checked) => setFormData({ ...formData, randomizeOptions: checked })}
+                      className="group-hover/behavior:scale-110 transition-transform duration-300"
                     />
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/behavior">
                     <div className="space-y-0.5">
-                      <Label>Allow Back Navigation</Label>
-                      <p className="text-sm text-muted-foreground">Let candidates go back to previous questions</p>
+                      <Label className="group-hover/behavior:text-purple-400 transition-colors duration-300">Allow Back Navigation</Label>
+                      <p className="text-sm text-muted-foreground group-hover/behavior:text-muted-foreground/80 transition-colors duration-300">Let candidates go back to previous questions</p>
                     </div>
                     <Switch
                       checked={formData.allowBackNavigation}
                       onCheckedChange={(checked) => setFormData({ ...formData, allowBackNavigation: checked })}
+                      className="group-hover/behavior:scale-110 transition-transform duration-300"
                     />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-                <CardHeader>
-                  <CardTitle>Time Management</CardTitle>
+              <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+                <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <CardHeader className="relative z-10">
+                  <CardTitle className="group-hover:text-amber-400 transition-colors duration-300">Time Management</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="flex items-center justify-between">
+                <CardContent className="space-y-6 relative z-10">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/time">
                     <div className="space-y-0.5">
-                      <Label>Time Warnings</Label>
-                      <p className="text-sm text-muted-foreground">Show warnings when time is running out</p>
+                      <Label className="group-hover/time:text-amber-400 transition-colors duration-300">Time Warnings</Label>
+                      <p className="text-sm text-muted-foreground group-hover/time:text-muted-foreground/80 transition-colors duration-300">Show warnings when time is running out</p>
                     </div>
                     <Switch
                       checked={formData.timeWarnings}
                       onCheckedChange={(checked) => setFormData({ ...formData, timeWarnings: checked })}
+                      className="group-hover/time:scale-110 transition-transform duration-300"
                     />
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between p-3 rounded-2xl hover:bg-muted/50 transition-all duration-300 group/time">
                     <div className="space-y-0.5">
-                      <Label>Auto Submit</Label>
-                      <p className="text-sm text-muted-foreground">Automatically submit when time expires</p>
+                      <Label className="group-hover/time:text-amber-400 transition-colors duration-300">Auto Submit</Label>
+                      <p className="text-sm text-muted-foreground group-hover/time:text-muted-foreground/80 transition-colors duration-300">Automatically submit when time expires</p>
                     </div>
                     <Switch
                       checked={formData.autoSubmit}
                       onCheckedChange={(checked) => setFormData({ ...formData, autoSubmit: checked })}
+                      className="group-hover/time:scale-110 transition-transform duration-300"
                     />
                   </div>
 
                   <div className="space-y-4">
-                    <Label>Warning Times (minutes before end)</Label>
+                    <Label className="group-hover:text-amber-400 transition-colors duration-300">Warning Times (minutes before end)</Label>
                     <div className="grid grid-cols-3 gap-2">
                       {[30, 15, 5].map((time) => (
-                        <div key={time} className="flex items-center space-x-2">
-                          <Checkbox id={`warning-${time}`} />
-                          <Label htmlFor={`warning-${time}`} className="text-sm">
+                        <div key={time} className="flex items-center space-x-2 p-2 rounded-xl hover:bg-muted/50 transition-all duration-300 group/warning">
+                          <Checkbox id={`warning-${time}`} className="group-hover/warning:scale-110 transition-transform duration-300" />
+                          <Label htmlFor={`warning-${time}`} className="text-sm group-hover/warning:text-amber-400 transition-colors duration-300 cursor-pointer">
                             {time}m
                           </Label>
                         </div>
@@ -574,12 +585,12 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
                 <p className="text-muted-foreground">Add and manage your assessment questions</p>
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" className="rounded-2xl">
-                  <Copy className="mr-2 h-4 w-4" />
+                <Button variant="outline" className="rounded-2xl hover:scale-105 transition-all duration-300 group">
+                  <Copy className="mr-2 h-4 w-4 group-hover:rotate-12 transition-transform duration-300" />
                   Import from Bank
                 </Button>
-                <Button className="rounded-2xl primary-gradient glow-primary">
-                  <Plus className="mr-2 h-4 w-4" />
+                <Button className="rounded-2xl primary-gradient glow-primary hover:scale-105 transition-all duration-300 group">
+                  <Plus className="mr-2 h-4 w-4 group-hover:rotate-90 transition-transform duration-300" />
                   Add Question
                 </Button>
               </div>
@@ -587,7 +598,7 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
 
             {/* Show warning if no questions */}
             {questions.length === 0 && (
-              <Alert variant="destructive" className="mb-4">
+              <Alert variant="destructive" className="mb-4 animate-pulse">
                 <AlertTitle>No questions added</AlertTitle>
                 <AlertDescription>
                   You must add at least one question to publish this assessment.
@@ -597,13 +608,13 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
 
             <Tabs defaultValue={selectedType === "coding" ? "coding" : "mcq"} className="w-full">
               <TabsList className="grid w-full grid-cols-3 rounded-2xl bg-muted/50 p-1">
-                <TabsTrigger value="mcq" className="rounded-xl">
+                <TabsTrigger value="mcq" className="rounded-xl hover:scale-105 transition-all duration-300">
                   MCQ Questions
                 </TabsTrigger>
-                <TabsTrigger value="coding" className="rounded-xl">
+                <TabsTrigger value="coding" className="rounded-xl hover:scale-105 transition-all duration-300">
                   Coding Questions
                 </TabsTrigger>
-                <TabsTrigger value="upload" className="rounded-xl">
+                <TabsTrigger value="upload" className="rounded-xl hover:scale-105 transition-all duration-300">
                   Bulk Upload
                 </TabsTrigger>
               </TabsList>
@@ -619,11 +630,11 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
                       {questions
                         .filter((q) => q.type === "multiple_choice" || q.type === "mcq")
                         .map((q, idx) => (
-                          <li key={idx} className="border-b pb-2">
-                            <div className="font-semibold">
+                          <li key={idx} className="border-b pb-2 hover:bg-muted/30 p-2 rounded-xl transition-all duration-300 group">
+                            <div className="font-semibold group-hover:text-blue-400 transition-colors duration-300">
                               Q{idx + 1}: {q.question}
                             </div>
-                            <div className="text-sm text-muted-foreground">Marks: {q.marks}</div>
+                            <div className="text-sm text-muted-foreground group-hover:text-muted-foreground/80 transition-colors duration-300">Marks: {q.marks}</div>
                           </li>
                         ))}
                     </ul>
@@ -644,11 +655,11 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
                       {questions
                         .filter((q) => q.type === "coding")
                         .map((q, idx) => (
-                          <li key={idx} className="border-b pb-2">
-                            <div className="font-semibold">
+                          <li key={idx} className="border-b pb-2 hover:bg-muted/30 p-2 rounded-xl transition-all duration-300 group">
+                            <div className="font-semibold group-hover:text-purple-400 transition-colors duration-300">
                               Q{idx + 1}: {q.title || q.question}
                             </div>
-                            <div className="text-sm text-muted-foreground">Marks: {q.marks}</div>
+                            <div className="text-sm text-muted-foreground group-hover:text-muted-foreground/80 transition-colors duration-300">Marks: {q.marks}</div>
                           </li>
                         ))}
                     </ul>
@@ -657,20 +668,23 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
               </TabsContent>
 
               <TabsContent value="upload" className="space-y-6">
-                <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-                  <CardContent className="p-8 text-center space-y-6">
-                    <div className="w-20 h-20 rounded-3xl bg-accent/50 mx-auto flex items-center justify-center">
-                      <Plus className="h-10 w-10 text-muted-foreground" />
+                <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+                  <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <CardContent className="p-8 text-center space-y-6 relative z-10">
+                    <div className="w-20 h-20 rounded-3xl bg-accent/50 mx-auto flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                      <Plus className="h-10 w-10 text-muted-foreground group-hover:rotate-90 transition-transform duration-300" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-foreground">Bulk Upload Questions</h3>
-                      <p className="text-muted-foreground mt-2">Upload questions from CSV, Excel, or JSON files</p>
+                      <h3 className="text-lg font-semibold text-foreground group-hover:text-green-400 transition-colors duration-300">Bulk Upload Questions</h3>
+                      <p className="text-muted-foreground mt-2 group-hover:text-muted-foreground/80 transition-colors duration-300">Upload questions from CSV, Excel, or JSON files</p>
                     </div>
                     <div className="flex gap-4 justify-center">
-                      <Button variant="outline" className="rounded-2xl">
+                      <Button variant="outline" className="rounded-2xl hover:scale-105 transition-all duration-300 group/btn">
                         Download Template
                       </Button>
-                      <Button className="rounded-2xl primary-gradient">Choose File</Button>
+                      <Button className="rounded-2xl primary-gradient hover:scale-105 transition-all duration-300 group/btn">
+                        Choose File
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>
@@ -711,57 +725,58 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-6">
-                <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-2xl primary-gradient flex items-center justify-center">
-                        <Eye className="h-5 w-5 text-primary-foreground" />
+                <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+                  <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <CardHeader className="relative z-10">
+                    <CardTitle className="flex items-center gap-3 group-hover:text-indigo-400 transition-colors duration-300">
+                      <div className="w-10 h-10 rounded-2xl primary-gradient flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <Eye className="h-5 w-5 text-primary-foreground group-hover:rotate-12 transition-transform duration-300" />
                       </div>
                       {formData.title || "Untitled Assessment"}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-6">
-                    <p className="text-muted-foreground">{formData.description}</p>
+                  <CardContent className="space-y-6 relative z-10">
+                    <p className="text-muted-foreground group-hover:text-muted-foreground/80 transition-colors duration-300">{formData.description}</p>
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      <div className="text-center p-4 rounded-2xl bg-accent/30">
-                        <div className="text-2xl font-bold text-foreground">{formData.duration}</div>
-                        <div className="text-sm text-muted-foreground">Minutes</div>
+                      <div className="text-center p-4 rounded-2xl bg-accent/30 hover:bg-accent/50 transition-all duration-300 hover:scale-105 group/stat">
+                        <div className="text-2xl font-bold text-foreground group-hover/stat:text-indigo-400 transition-colors duration-300">{formData.duration}</div>
+                        <div className="text-sm text-muted-foreground group-hover/stat:text-muted-foreground/80 transition-colors duration-300">Minutes</div>
                       </div>
-                      <div className="text-center p-4 rounded-2xl bg-accent/30">
-                        <div className="text-2xl font-bold text-foreground">{formData.totalMarks}</div>
-                        <div className="text-sm text-muted-foreground">Total Marks</div>
+                      <div className="text-center p-4 rounded-2xl bg-accent/30 hover:bg-accent/50 transition-all duration-300 hover:scale-105 group/stat">
+                        <div className="text-2xl font-bold text-foreground group-hover/stat:text-indigo-400 transition-colors duration-300">{formData.totalMarks}</div>
+                        <div className="text-sm text-muted-foreground group-hover/stat:text-muted-foreground/80 transition-colors duration-300">Total Marks</div>
                       </div>
-                      <div className="text-center p-4 rounded-2xl bg-accent/30">
-                        <div className="text-2xl font-bold text-foreground">{formData.attemptLimit}</div>
-                        <div className="text-sm text-muted-foreground">Attempts</div>
+                      <div className="text-center p-4 rounded-2xl bg-accent/30 hover:bg-accent/50 transition-all duration-300 hover:scale-105 group/stat">
+                        <div className="text-2xl font-bold text-foreground group-hover/stat:text-indigo-400 transition-colors duration-300">{formData.attemptLimit}</div>
+                        <div className="text-sm text-muted-foreground group-hover/stat:text-muted-foreground/80 transition-colors duration-300">Attempts</div>
                       </div>
-                      <div className="text-center p-4 rounded-2xl bg-accent/30">
-                        <div className="text-2xl font-bold text-foreground">{questions.length}</div>
-                        <div className="text-sm text-muted-foreground">Questions</div>
+                      <div className="text-center p-4 rounded-2xl bg-accent/30 hover:bg-accent/50 transition-all duration-300 hover:scale-105 group/stat">
+                        <div className="text-2xl font-bold text-foreground group-hover/stat:text-indigo-400 transition-colors duration-300">{questions.length}</div>
+                        <div className="text-sm text-muted-foreground group-hover/stat:text-muted-foreground/80 transition-colors duration-300">Questions</div>
                       </div>
                     </div>
 
                     <Separator />
 
                     <div className="space-y-4">
-                      <h4 className="font-semibold text-foreground">Enabled Features</h4>
+                      <h4 className="font-semibold text-foreground group-hover:text-indigo-400 transition-colors duration-300">Enabled Features</h4>
                       <div className="flex flex-wrap gap-2">
                         {formData.showResults && (
-                          <Badge className="rounded-xl bg-emerald-500/20 text-emerald-400 border-emerald-500/30">
+                          <Badge className="rounded-xl bg-emerald-500/20 text-emerald-400 border-emerald-500/30 hover:scale-110 transition-transform duration-300 hover:bg-emerald-500/30">
                             Show Results
                           </Badge>
                         )}
                         {formData.enableProctoring && (
-                          <Badge className="rounded-xl bg-red-500/20 text-red-400 border-red-500/30">Proctored</Badge>
+                          <Badge className="rounded-xl bg-red-500/20 text-red-400 border-red-500/30 hover:scale-110 transition-transform duration-300 hover:bg-red-500/30">Proctored</Badge>
                         )}
                         {formData.randomizeQuestions && (
-                          <Badge className="rounded-xl bg-blue-500/20 text-blue-400 border-blue-500/30">
+                          <Badge className="rounded-xl bg-blue-500/20 text-blue-400 border-blue-500/30 hover:scale-110 transition-transform duration-300 hover:bg-blue-500/30">
                             Randomized
                           </Badge>
                         )}
                         {formData.timeWarnings && (
-                          <Badge className="rounded-xl bg-amber-500/20 text-amber-400 border-amber-500/30">
+                          <Badge className="rounded-xl bg-amber-500/20 text-amber-400 border-amber-500/30 hover:scale-110 transition-transform duration-300 hover:bg-amber-500/30">
                             Time Warnings
                           </Badge>
                         )}
@@ -769,7 +784,7 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
                     </div>
 
                     {error && (
-                      <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30">
+                      <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 animate-pulse">
                         <p className="text-red-400 text-sm">{error}</p>
                       </div>
                     )}
@@ -778,15 +793,16 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
               </div>
 
               <div className="space-y-6">
-                <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-                  <CardHeader>
-                    <CardTitle>Publish Options</CardTitle>
+                <Card className="card-gradient rounded-3xl border-border/40 group relative overflow-hidden transition-all duration-300 hover:scale-[1.02]">
+                  <div className="absolute inset-0 bg-gradient-to-r from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <CardHeader className="relative z-10">
+                    <CardTitle className="group-hover:text-orange-400 transition-colors duration-300">Publish Options</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-4">
+                  <CardContent className="space-y-4 relative z-10">
                     <div className="space-y-2">
-                      <Label>Availability</Label>
+                      <Label className="group-hover:text-orange-400 transition-colors duration-300">Availability</Label>
                       <Select defaultValue="immediate">
-                        <SelectTrigger className="rounded-2xl">
+                        <SelectTrigger className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 group-hover:border-orange-500/50">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent className="rounded-2xl">
@@ -798,9 +814,9 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
                     </div>
 
                     <div className="space-y-2">
-                      <Label>Access Control</Label>
+                      <Label className="group-hover:text-orange-400 transition-colors duration-300">Access Control</Label>
                       <Select defaultValue="invite">
-                        <SelectTrigger className="rounded-2xl">
+                        <SelectTrigger className="rounded-2xl transition-all duration-300 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 group-hover:border-orange-500/50">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent className="rounded-2xl">
@@ -817,17 +833,17 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
                       <Button
                         onClick={handlePublish}
                         disabled={loading || questions.length === 0}
-                        className="w-full rounded-2xl primary-gradient glow-primary"
+                        className="w-full rounded-2xl primary-gradient glow-primary hover:scale-105 transition-all duration-300 group"
                       >
                         {loading ? "Publishing..." : "Publish Assessment"}
                       </Button>
                       <Button
                         onClick={handleSaveDraft}
                         variant="outline"
-                        className="w-full rounded-2xl"
+                        className="w-full rounded-2xl hover:scale-105 transition-all duration-300 group"
                         disabled={loading}
                       >
-                        <Save className="mr-2 h-4 w-4" />
+                        <Save className="mr-2 h-4 w-4 group-hover:rotate-12 transition-transform duration-300" />
                         Save as Draft
                       </Button>
                     </div>
@@ -860,8 +876,8 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" onClick={handleSaveDraft} className="rounded-2xl" disabled={loading}>
-              <Save className="mr-2 h-4 w-4" />
+            <Button variant="outline" onClick={handleSaveDraft} className="rounded-2xl hover:scale-105 transition-all duration-300 group" disabled={loading}>
+              <Save className="mr-2 h-4 w-4 group-hover:rotate-12 transition-transform duration-300" />
               Save Draft
             </Button>
           </div>
@@ -873,12 +889,12 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
             {steps.map((step, index) => (
               <div key={step.id} className="flex items-center">
                 <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-all ${
+                  className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-all hover:scale-110 ${
                     step.id === currentStep
                       ? "primary-gradient text-primary-foreground glow-primary"
                       : step.id < currentStep
-                        ? "bg-emerald-500 text-white"
-                        : "bg-muted text-muted-foreground"
+                        ? "bg-emerald-500 text-white hover:bg-emerald-600"
+                        : "bg-muted text-muted-foreground hover:bg-muted/80"
                   }`}
                 >
                   {step.id}
@@ -907,8 +923,8 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
       {/* Footer Navigation */}
       <div className="sticky bottom-0 border-t border-border/40 bg-background/80 backdrop-blur-xl p-6">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Button variant="outline" onClick={handlePrevious} disabled={currentStep === 1} className="rounded-2xl">
-            <ArrowLeft className="mr-2 h-4 w-4" />
+          <Button variant="outline" onClick={handlePrevious} disabled={currentStep === 1} className="rounded-2xl hover:scale-105 transition-all duration-300 group">
+            <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform duration-300" />
             Previous
           </Button>
 
@@ -918,25 +934,26 @@ export function CreateAssessmentPage({ onBack }: CreateAssessmentPageProps) {
 
           {currentStep === steps.length ? (
             <div className="flex gap-2">
-              <Button variant="outline" onClick={handleSaveDraft} className="rounded-2xl" disabled={loading}>
+              <Button variant="outline" onClick={handleSaveDraft} className="rounded-2xl hover:scale-105 transition-all duration-300 group" disabled={loading}>
+                <Save className="mr-2 h-4 w-4 group-hover:rotate-12 transition-transform duration-300" />
                 Save as Draft
               </Button>
               <Button
                 onClick={handlePublish}
                 disabled={loading || questions.length === 0}
-                className="rounded-2xl primary-gradient glow-primary"
+                className="rounded-2xl primary-gradient glow-primary hover:scale-105 transition-all duration-300 group"
               >
-                Publish Assessment
+                {loading ? "Publishing..." : "Publish Assessment"}
               </Button>
             </div>
           ) : (
             <Button
               onClick={handleNext}
               disabled={currentStep === 1 && !selectedType}
-              className="rounded-2xl primary-gradient glow-primary"
+              className="rounded-2xl primary-gradient glow-primary hover:scale-105 transition-all duration-300 group"
             >
               Next
-              <ArrowRight className="ml-2 h-4 w-4" />
+              <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
             </Button>
           )}
         </div>

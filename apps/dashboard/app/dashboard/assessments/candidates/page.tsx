@@ -24,7 +24,10 @@ import {
   Calendar,
   Timer,
   Award,
-  Send
+  Send,
+  TrendingUp,
+  Activity,
+  Zap
 } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { CandidateAllocation } from "@/components/assessments/candidate-allocation"
@@ -197,8 +200,18 @@ export default function CandidatesPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center space-y-4">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-          <p className="text-muted-foreground">Loading candidates...</p>
+          <div className="relative">
+            <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary/20 border-t-primary mx-auto"></div>
+            <div className="absolute inset-0 animate-ping rounded-full h-12 w-12 border-2 border-primary/30"></div>
+          </div>
+          <div className="space-y-2">
+            <p className="text-muted-foreground font-medium">Loading candidates...</p>
+            <div className="flex justify-center space-x-1">
+              <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce"></div>
+              <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+              <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+            </div>
+          </div>
         </div>
       </div>
     )
@@ -220,15 +233,16 @@ export default function CandidatesPage() {
             onClick={() => router.back()}
             variant="ghost"
             size="icon"
-            className="rounded-xl"
+            className="rounded-xl hover:bg-primary/10 hover:text-primary transition-all duration-300 group"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform duration-300" />
           </Button>
-          <div>
+          <div className="space-y-1">
             <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent">
               Candidate Management
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground flex items-center gap-2">
+              <Activity className="h-4 w-4" />
               Manage candidates across all assessments
             </p>
           </div>
@@ -236,10 +250,10 @@ export default function CandidatesPage() {
       </div>
 
       {/* Assessment Selector */}
-      <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+      <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.01] transition-all duration-500">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Target className="h-5 w-5" />
+          <CardTitle className="flex items-center gap-2 group-hover:text-primary transition-colors duration-300">
+            <Target className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
             Select Assessment
           </CardTitle>
         </CardHeader>
@@ -248,7 +262,7 @@ export default function CandidatesPage() {
             <select
               value={selectedAssessment}
               onChange={(e) => setSelectedAssessment(e.target.value)}
-              className="flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 hover:border-primary/50 transition-colors duration-300"
             >
               <option value="">Select an assessment...</option>
               {Array.isArray(assessments) && assessments.map((assessment) => (
@@ -258,8 +272,12 @@ export default function CandidatesPage() {
               ))}
             </select>
             {selectedAssessment && (
-              <Button onClick={loadCandidates} variant="outline" className="rounded-xl">
-                <BarChart3 className="mr-2 h-4 w-4" />
+              <Button 
+                onClick={loadCandidates} 
+                variant="outline" 
+                className="rounded-xl hover:bg-primary/10 hover:text-primary hover:border-primary/50 transition-all duration-300 group"
+              >
+                <BarChart3 className="mr-2 h-4 w-4 group-hover:rotate-180 transition-transform duration-500" />
                 Refresh
               </Button>
             )}
@@ -271,69 +289,87 @@ export default function CandidatesPage() {
         <>
           {/* Overview Cards */}
           <div className="grid gap-6 md:grid-cols-4">
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.02] transition-all duration-500 hover:border-primary/30">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <Users className="h-4 w-4" />
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 group-hover:text-primary transition-colors duration-300">
+                  <Users className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                   Total Candidates
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-foreground">{candidates.length}</div>
+                <div className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
+                  {candidates.length}
+                </div>
+                <div className="text-xs text-muted-foreground mt-1">Active participants</div>
               </CardContent>
             </Card>
 
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.02] transition-all duration-500 hover:border-emerald-500/30">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4" />
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 group-hover:text-emerald-400 transition-colors duration-300">
+                  <CheckCircle className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                   Completed
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-emerald-400">{completedCandidates}</div>
-              </CardContent>
-            </Card>
-
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <BarChart3 className="h-4 w-4" />
-                  Average Score
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-foreground">
-                  {completedCandidates > 0 ? `${Math.round(averageScore)}%` : "N/A"}
+                <div className="text-2xl font-bold text-emerald-400 group-hover:scale-110 transition-transform duration-300">
+                  {completedCandidates}
+                </div>
+                <div className="text-xs text-muted-foreground mt-1">
+                  {candidates.length > 0 ? `${Math.round((completedCandidates / candidates.length) * 100)}% completion rate` : 'No candidates'}
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.02] transition-all duration-500 hover:border-blue-500/30">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <Clock className="h-4 w-4" />
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 group-hover:text-blue-400 transition-colors duration-300">
+                  <TrendingUp className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
+                  Average Score
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-foreground group-hover:text-blue-400 transition-colors duration-300">
+                  {completedCandidates > 0 ? `${Math.round(averageScore)}%` : "N/A"}
+                </div>
+                <div className="text-xs text-muted-foreground mt-1">
+                  {completedCandidates > 0 ? 'Based on completed assessments' : 'No completed assessments'}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.02] transition-all duration-500 hover:border-amber-500/30">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 group-hover:text-amber-400 transition-colors duration-300">
+                  <Clock className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                   Duration
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-foreground">{currentAssessment.duration}m</div>
+                <div className="text-2xl font-bold text-foreground group-hover:text-amber-400 transition-colors duration-300">
+                  {currentAssessment.duration}m
+                </div>
+                <div className="text-xs text-muted-foreground mt-1">Assessment time limit</div>
               </CardContent>
             </Card>
           </div>
 
           {/* Candidates Table */}
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+          <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.005] transition-all duration-500">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="flex items-center gap-2">
-                  <Users className="h-5 w-5" />
+                <CardTitle className="flex items-center gap-2 group-hover:text-primary transition-colors duration-300">
+                  <Users className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
                   Candidates ({candidates.length})
                 </CardTitle>
                 <div className="flex items-center gap-3">
                   {candidates.length > 0 && (
-                    <Button onClick={downloadResults} variant="outline" className="rounded-xl">
-                      <Download className="mr-2 h-4 w-4" />
+                    <Button 
+                      onClick={downloadResults} 
+                      variant="outline" 
+                      className="rounded-xl hover:bg-primary/10 hover:text-primary hover:border-primary/50 transition-all duration-300 group"
+                    >
+                      <Download className="mr-2 h-4 w-4 group-hover:translate-y-1 transition-transform duration-300" />
                       Export Results
                     </Button>
                   )}
@@ -347,85 +383,102 @@ export default function CandidatesPage() {
             </CardHeader>
             <CardContent>
               {candidates.length === 0 ? (
-                <div className="text-center py-8">
-                  <Users className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                  <p className="text-muted-foreground mb-4">No candidates allocated to this assessment yet</p>
-                  <CandidateAllocation
-                    assessmentId={selectedAssessment}
-                    assessmentTitle={currentAssessment.title}
-                    onSuccess={loadCandidates}
-                  />
+                <div className="text-center py-12">
+                  <div className="relative mb-6">
+                    <Users className="h-16 w-16 mx-auto text-muted-foreground/50" />
+                    <div className="absolute inset-0 animate-ping rounded-full h-16 w-16 bg-primary/20"></div>
+                  </div>
+                  <p className="text-muted-foreground mb-6 text-lg">No candidates allocated to this assessment yet</p>
+                  <div className="flex justify-center">
+                    <CandidateAllocation
+                      assessmentId={selectedAssessment}
+                      assessmentTitle={currentAssessment.title}
+                      onSuccess={loadCandidates}
+                    />
+                  </div>
                 </div>
               ) : (
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Name</TableHead>
-                      <TableHead>Email</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Score</TableHead>
-                      <TableHead>Time Spent</TableHead>
-                      <TableHead>Submitted</TableHead>
-                      <TableHead>Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {candidates.map((candidate) => (
-                      <TableRow key={candidate.id}>
-                        <TableCell className="font-medium">{candidate.name}</TableCell>
-                        <TableCell>{candidate.email}</TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-2">
-                            {getStatusIcon(candidate.status)}
-                            <Badge className={`rounded-xl border ${getStatusColor(candidate.status)}`}>
-                              {candidate.status}
-                            </Badge>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          {candidate.score !== null && candidate.score !== undefined
-                            ? `${candidate.score}/${currentAssessment.totalMarks}`
-                            : "N/A"}
-                        </TableCell>
-                        <TableCell>
-                          {candidate.timeSpent ? `${Math.round(candidate.timeSpent / 60)}m` : "N/A"}
-                        </TableCell>
-                        <TableCell>
-                          {candidate.submittedAt
-                            ? new Date(candidate.submittedAt).toLocaleDateString()
-                            : "N/A"}
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-2">
-                            <Button 
-                              size="sm" 
-                              variant="ghost" 
-                              className="rounded-xl hover:bg-blue-500/10 hover:text-blue-400"
-                              onClick={() => viewCandidateDetails(candidate)}
-                              title="View Details"
-                            >
-                              <Eye className="h-4 w-4" />
-                            </Button>
-                            <Button 
-                              size="sm" 
-                              variant="ghost" 
-                              className="rounded-xl hover:bg-green-500/10 hover:text-green-400"
-                              onClick={() => resendEmail(candidate)}
-                              disabled={isResending === candidate.id}
-                              title="Resend Credentials Email"
-                            >
-                              {isResending === candidate.id ? (
-                                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current" />
-                              ) : (
-                                <Send className="h-4 w-4" />
-                              )}
-                            </Button>
-                          </div>
-                        </TableCell>
+                <div className="rounded-xl border overflow-hidden">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="hover:bg-muted/50 transition-colors duration-200">
+                        <TableHead className="font-semibold">Name</TableHead>
+                        <TableHead className="font-semibold">Email</TableHead>
+                        <TableHead className="font-semibold">Status</TableHead>
+                        <TableHead className="font-semibold">Score</TableHead>
+                        <TableHead className="font-semibold">Time Spent</TableHead>
+                        <TableHead className="font-semibold">Submitted</TableHead>
+                        <TableHead className="font-semibold">Actions</TableHead>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+                    </TableHeader>
+                    <TableBody>
+                      {candidates.map((candidate, index) => (
+                        <TableRow 
+                          key={candidate.id}
+                          className="hover:bg-muted/30 transition-all duration-300 group cursor-pointer"
+                          style={{ animationDelay: `${index * 50}ms` }}
+                        >
+                          <TableCell className="font-medium group-hover:text-primary transition-colors duration-300">
+                            {candidate.name}
+                          </TableCell>
+                          <TableCell className="group-hover:text-muted-foreground transition-colors duration-300">
+                            {candidate.email}
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex items-center gap-2">
+                              <div className="group-hover:scale-110 transition-transform duration-300">
+                                {getStatusIcon(candidate.status)}
+                              </div>
+                              <Badge className={`rounded-xl border ${getStatusColor(candidate.status)} group-hover:scale-105 transition-transform duration-300`}>
+                                {candidate.status}
+                              </Badge>
+                            </div>
+                          </TableCell>
+                          <TableCell className="group-hover:text-primary transition-colors duration-300">
+                            {candidate.score !== null && candidate.score !== undefined
+                              ? `${candidate.score}/${currentAssessment.totalMarks}`
+                              : "N/A"}
+                          </TableCell>
+                          <TableCell className="group-hover:text-primary transition-colors duration-300">
+                            {candidate.timeSpent ? `${Math.round(candidate.timeSpent / 60)}m` : "N/A"}
+                          </TableCell>
+                          <TableCell className="group-hover:text-primary transition-colors duration-300">
+                            {candidate.submittedAt
+                              ? new Date(candidate.submittedAt).toLocaleDateString()
+                              : "N/A"}
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                              <Button 
+                                size="sm" 
+                                variant="ghost" 
+                                className="rounded-xl hover:bg-blue-500/10 hover:text-blue-400 transition-all duration-300 hover:scale-110"
+                                onClick={() => viewCandidateDetails(candidate)}
+                                title="View Details"
+                              >
+                                <Eye className="h-4 w-4" />
+                              </Button>
+                              <Button 
+                                size="sm" 
+                                variant="ghost" 
+                                className="rounded-xl hover:bg-green-500/10 hover:text-green-400 transition-all duration-300 hover:scale-110"
+                                onClick={() => resendEmail(candidate)}
+                                disabled={isResending === candidate.id}
+                                title="Resend Credentials Email"
+                              >
+                                {isResending === candidate.id ? (
+                                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current" />
+                                ) : (
+                                  <Send className="h-4 w-4" />
+                                )}
+                              </Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
               )}
             </CardContent>
           </Card>
@@ -445,68 +498,71 @@ export default function CandidatesPage() {
             <div className="space-y-6">
               {/* Basic Information */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground">Name</label>
-                  <p className="text-lg font-semibold">{selectedCandidate.name}</p>
+                <div className="space-y-2 group">
+                  <label className="text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors duration-300">Name</label>
+                  <p className="text-lg font-semibold group-hover:text-primary transition-colors duration-300">{selectedCandidate.name}</p>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground">Email</label>
-                  <p className="text-lg">{selectedCandidate.email}</p>
+                <div className="space-y-2 group">
+                  <label className="text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors duration-300">Email</label>
+                  <p className="text-lg group-hover:text-primary transition-colors duration-300">{selectedCandidate.email}</p>
                 </div>
               </div>
 
               {/* Credentials Information */}
-              <div className="bg-blue-50 dark:bg-blue-950/20 rounded-xl p-4 border border-blue-200 dark:border-blue-800">
-                <h3 className="font-semibold text-blue-900 dark:text-blue-100 mb-3 flex items-center gap-2">
-                  <User className="h-4 w-4" />
+              <div className="bg-blue-50 dark:bg-blue-950/20 rounded-xl p-4 border border-blue-200 dark:border-blue-800 hover:border-blue-300 dark:hover:border-blue-700 transition-all duration-300 group">
+                <h3 className="font-semibold text-blue-900 dark:text-blue-100 mb-3 flex items-center gap-2 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors duration-300">
+                  <User className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                   Login Credentials
                 </h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-blue-700 dark:text-blue-300">Candidate ID</label>
-                    <p className="text-lg font-mono bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border">
+                    <p className="text-lg font-mono bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border hover:border-blue-400 transition-colors duration-300">
                       {selectedCandidate.loginId || 'N/A'}
                     </p>
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-blue-700 dark:text-blue-300">Password</label>
-                    <p className="text-lg font-mono bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border">
+                    <p className="text-lg font-mono bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border hover:border-blue-400 transition-colors duration-300">
                       {selectedCandidate.hasCredentials ? 'Generated (sent via email)' : 'Not Available'}
                     </p>
                   </div>
                 </div>
                 {selectedCandidate.hasCredentials && (
-                  <p className="text-sm text-blue-600 dark:text-blue-400 mt-2">
-                    💡 Password is sent via email. Use "Resend Credentials" to generate a new password.
+                  <p className="text-sm text-blue-600 dark:text-blue-400 mt-2 flex items-center gap-2">
+                    <Zap className="h-4 w-4" />
+                    Password is sent via email. Use "Resend Credentials" to generate a new password.
                   </p>
                 )}
               </div>
 
               {/* Status and Assessment */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground">Status</label>
+                <div className="space-y-2 group">
+                  <label className="text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors duration-300">Status</label>
                   <div className="flex items-center gap-2">
-                    {getStatusIcon(selectedCandidate.status)}
-                    <Badge className={`rounded-xl border ${getStatusColor(selectedCandidate.status)}`}>
+                    <div className="group-hover:scale-110 transition-transform duration-300">
+                      {getStatusIcon(selectedCandidate.status)}
+                    </div>
+                    <Badge className={`rounded-xl border ${getStatusColor(selectedCandidate.status)} group-hover:scale-105 transition-transform duration-300`}>
                       {selectedCandidate.status}
                     </Badge>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground">Assessment</label>
-                  <p className="text-lg">{currentAssessment?.title}</p>
+                <div className="space-y-2 group">
+                  <label className="text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors duration-300">Assessment</label>
+                  <p className="text-lg group-hover:text-primary transition-colors duration-300">{currentAssessment?.title}</p>
                 </div>
               </div>
 
               {/* Performance Metrics */}
               <div className="grid grid-cols-3 gap-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                    <Award className="h-4 w-4" />
+                <div className="space-y-2 group">
+                  <label className="text-sm font-medium text-muted-foreground flex items-center gap-1 group-hover:text-primary transition-colors duration-300">
+                    <Award className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                     Score
                   </label>
-                  <p className="text-2xl font-bold">
+                  <p className="text-2xl font-bold group-hover:text-primary transition-colors duration-300">
                     {selectedCandidate.score !== null && selectedCandidate.score !== undefined
                       ? `${selectedCandidate.score}/${currentAssessment?.totalMarks}`
                       : "Not Available"}
@@ -517,12 +573,12 @@ export default function CandidatesPage() {
                     </p>
                   )}
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                    <Timer className="h-4 w-4" />
+                <div className="space-y-2 group">
+                  <label className="text-sm font-medium text-muted-foreground flex items-center gap-1 group-hover:text-primary transition-colors duration-300">
+                    <Timer className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                     Time Spent
                   </label>
-                  <p className="text-2xl font-bold">
+                  <p className="text-2xl font-bold group-hover:text-primary transition-colors duration-300">
                     {selectedCandidate.timeSpent ? `${Math.round(selectedCandidate.timeSpent / 60)}m` : "N/A"}
                   </p>
                   {selectedCandidate.timeSpent && currentAssessment?.duration && (
@@ -531,35 +587,35 @@ export default function CandidatesPage() {
                     </p>
                   )}
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                    <Clock className="h-4 w-4" />
+                <div className="space-y-2 group">
+                  <label className="text-sm font-medium text-muted-foreground flex items-center gap-1 group-hover:text-primary transition-colors duration-300">
+                    <Clock className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                     Duration
                   </label>
-                  <p className="text-2xl font-bold">{currentAssessment?.duration}m</p>
+                  <p className="text-2xl font-bold group-hover:text-primary transition-colors duration-300">{currentAssessment?.duration}m</p>
                   <p className="text-sm text-muted-foreground">Allotted Time</p>
                 </div>
               </div>
 
               {/* Timestamps */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                    <Calendar className="h-4 w-4" />
+                <div className="space-y-2 group">
+                  <label className="text-sm font-medium text-muted-foreground flex items-center gap-1 group-hover:text-primary transition-colors duration-300">
+                    <Calendar className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                     Started At
                   </label>
-                  <p className="text-lg">
+                  <p className="text-lg group-hover:text-primary transition-colors duration-300">
                     {selectedCandidate.startedAt 
                       ? new Date(selectedCandidate.startedAt).toLocaleString()
                       : "Not Started"}
                   </p>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                    <CheckCircle className="h-4 w-4" />
+                <div className="space-y-2 group">
+                  <label className="text-sm font-medium text-muted-foreground flex items-center gap-1 group-hover:text-primary transition-colors duration-300">
+                    <CheckCircle className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                     Submitted At
                   </label>
-                  <p className="text-lg">
+                  <p className="text-lg group-hover:text-primary transition-colors duration-300">
                     {selectedCandidate.submittedAt 
                       ? new Date(selectedCandidate.submittedAt).toLocaleString()
                       : "Not Submitted"}
@@ -572,7 +628,7 @@ export default function CandidatesPage() {
                 <Button 
                   onClick={() => resendEmail(selectedCandidate)}
                   disabled={isResending === selectedCandidate.id}
-                  className="rounded-xl"
+                  className="rounded-xl hover:scale-105 transition-all duration-300"
                   variant="outline"
                 >
                   {isResending === selectedCandidate.id ? (
@@ -590,7 +646,7 @@ export default function CandidatesPage() {
                 <Button 
                   onClick={() => setIsDetailsOpen(false)}
                   variant="ghost"
-                  className="rounded-xl"
+                  className="rounded-xl hover:bg-primary/10 hover:text-primary transition-all duration-300"
                 >
                   Close
                 </Button>

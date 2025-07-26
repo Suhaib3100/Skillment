@@ -428,8 +428,18 @@ export default function ResultsPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center space-y-4">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-          <p className="text-muted-foreground">Loading results...</p>
+          <div className="relative">
+            <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary/20 border-t-primary mx-auto"></div>
+            <div className="absolute inset-0 animate-ping rounded-full h-12 w-12 border-2 border-primary/30"></div>
+          </div>
+          <div className="space-y-2">
+            <p className="text-muted-foreground font-medium">Loading results...</p>
+            <div className="flex justify-center space-x-1">
+              <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce"></div>
+              <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+              <div className="w-2 h-2 bg-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+            </div>
+          </div>
         </div>
       </div>
     )
@@ -446,15 +456,16 @@ export default function ResultsPage() {
             onClick={() => router.back()}
             variant="ghost"
             size="icon"
-            className="rounded-xl"
+            className="rounded-xl hover:bg-primary/10 hover:text-primary transition-all duration-300 group"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform duration-300" />
           </Button>
-          <div>
+          <div className="space-y-1">
             <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent">
               Results & Analytics
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground flex items-center gap-2">
+              <BarChart3 className="h-4 w-4" />
               Detailed assessment results and performance analytics
             </p>
           </div>
@@ -462,10 +473,10 @@ export default function ResultsPage() {
       </div>
 
       {/* Assessment Selector */}
-      <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+      <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.01] transition-all duration-500">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Target className="h-5 w-5" />
+          <CardTitle className="flex items-center gap-2 group-hover:text-primary transition-colors duration-300">
+            <Target className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
             Select Assessment
           </CardTitle>
         </CardHeader>
@@ -474,7 +485,7 @@ export default function ResultsPage() {
             <select
               value={selectedAssessment}
               onChange={(e) => setSelectedAssessment(e.target.value)}
-              className="flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 hover:border-primary/50 transition-colors duration-300"
             >
               <option value="">Select an assessment...</option>
               {Array.isArray(assessments) && assessments.map((assessment) => (
@@ -484,8 +495,12 @@ export default function ResultsPage() {
               ))}
             </select>
             {selectedAssessment && (
-              <Button onClick={loadResults} variant="outline" className="rounded-xl">
-                <BarChart3 className="mr-2 h-4 w-4" />
+              <Button 
+                onClick={loadResults} 
+                variant="outline" 
+                className="rounded-xl hover:bg-primary/10 hover:text-primary hover:border-primary/50 transition-all duration-300 group"
+              >
+                <BarChart3 className="mr-2 h-4 w-4 group-hover:rotate-180 transition-transform duration-500" />
                 Refresh
               </Button>
             )}
@@ -497,15 +512,15 @@ export default function ResultsPage() {
         <>
           {/* Analytics Cards */}
           <div className="grid gap-6 md:grid-cols-4">
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.02] transition-all duration-500 hover:border-primary/30">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <Users className="h-4 w-4" />
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 group-hover:text-primary transition-colors duration-300">
+                  <Users className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                   Completion Rate
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-foreground">
+                <div className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
                   {analytics.totalCandidates > 0 ? `${Math.round((analytics.completedCandidates / analytics.totalCandidates) * 100)}%` : "0%"}
                 </div>
                 <p className="text-xs text-muted-foreground">
@@ -514,15 +529,15 @@ export default function ResultsPage() {
               </CardContent>
             </Card>
 
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.02] transition-all duration-500 hover:border-blue-500/30">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <BarChart3 className="h-4 w-4" />
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 group-hover:text-blue-400 transition-colors duration-300">
+                  <BarChart3 className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                   Average Score
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-foreground">
+                <div className="text-2xl font-bold text-foreground group-hover:text-blue-400 transition-colors duration-300">
                   {Math.round(analytics.averageScore)}%
                 </div>
                 <p className="text-xs text-muted-foreground">
@@ -531,15 +546,15 @@ export default function ResultsPage() {
               </CardContent>
             </Card>
 
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.02] transition-all duration-500 hover:border-emerald-500/30">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4" />
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 group-hover:text-emerald-400 transition-colors duration-300">
+                  <CheckCircle className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                   Pass Rate
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-emerald-400">
+                <div className="text-2xl font-bold text-emerald-400 group-hover:scale-110 transition-transform duration-300">
                   {Math.round(analytics.passRate)}%
                 </div>
                 <p className="text-xs text-muted-foreground">
@@ -548,15 +563,15 @@ export default function ResultsPage() {
               </CardContent>
             </Card>
 
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.02] transition-all duration-500 hover:border-amber-500/30">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <Clock className="h-4 w-4" />
+                <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 group-hover:text-amber-400 transition-colors duration-300">
+                  <Clock className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                   Average Time
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-foreground">
+                <div className="text-2xl font-bold text-foreground group-hover:text-amber-400 transition-colors duration-300">
                   {Math.round(analytics.averageTime)}m
                 </div>
                 <p className="text-xs text-muted-foreground">
@@ -568,47 +583,47 @@ export default function ResultsPage() {
 
           {/* Score Distribution and Top Performers */}
           <div className="grid gap-6 md:grid-cols-2">
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.01] transition-all duration-500">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5" />
+                <CardTitle className="flex items-center gap-2 group-hover:text-primary transition-colors duration-300">
+                  <TrendingUp className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
                   Score Distribution
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {analytics.scoreDistribution.map((dist, index) => (
-                    <div key={index} className="space-y-2">
+                    <div key={index} className="space-y-2 group/item hover:bg-muted/20 rounded-lg p-2 transition-all duration-300">
                       <div className="flex justify-between text-sm">
-                        <span>{dist.range}</span>
-                        <span>{dist.count} candidates ({Math.round(dist.percentage)}%)</span>
+                        <span className="group-hover/item:text-primary transition-colors duration-300">{dist.range}</span>
+                        <span className="group-hover/item:text-primary transition-colors duration-300">{dist.count} candidates ({Math.round(dist.percentage)}%)</span>
                       </div>
-                      <Progress value={dist.percentage} className="h-2" />
+                      <Progress value={dist.percentage} className="h-2 group-hover/item:h-3 transition-all duration-300" />
                     </div>
                   ))}
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+            <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.01] transition-all duration-500">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Trophy className="h-5 w-5" />
+                <CardTitle className="flex items-center gap-2 group-hover:text-primary transition-colors duration-300">
+                  <Trophy className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
                   Top Performers
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {analytics.topPerformers.map((performer, index) => (
-                    <div key={index} className="flex items-center justify-between">
+                    <div key={index} className="flex items-center justify-between group/item hover:bg-muted/20 rounded-lg p-2 transition-all duration-300">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-r from-primary to-orange-600 flex items-center justify-center text-white font-bold text-sm">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-r from-primary to-orange-600 flex items-center justify-center text-white font-bold text-sm group-hover/item:scale-110 transition-transform duration-300">
                           {index + 1}
                         </div>
-                        <span className="font-medium">{performer.name}</span>
+                        <span className="font-medium group-hover/item:text-primary transition-colors duration-300">{performer.name}</span>
                       </div>
                       <div className="text-right">
-                        <div className="font-bold text-green-600">{performer.percentage}%</div>
+                        <div className="font-bold text-green-600 group-hover/item:scale-110 transition-transform duration-300">{performer.percentage}%</div>
                         <div className="text-xs text-muted-foreground">{performer.score} points</div>
                       </div>
                     </div>
@@ -619,11 +634,11 @@ export default function ResultsPage() {
           </div>
 
           {/* Enhanced Results with Proctoring */}
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+          <Card className="card-gradient rounded-3xl border-border/40 group hover:scale-[1.005] transition-all duration-500">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="flex items-center gap-2">
-                  <Activity className="h-5 w-5" />
+                <CardTitle className="flex items-center gap-2 group-hover:text-primary transition-colors duration-300">
+                  <Activity className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
                   Detailed Results & Proctoring ({candidateResults.length})
                 </CardTitle>
                 <div className="flex items-center gap-3">
@@ -631,16 +646,20 @@ export default function ResultsPage() {
                     <Search className="h-4 w-4 text-muted-foreground" />
                     <Input
                       placeholder="Search candidates..."
-                      className="w-64 rounded-xl"
+                      className="w-64 rounded-xl hover:border-primary/50 focus:border-primary transition-colors duration-300"
                     />
                   </div>
-                  <Button variant="outline" className="rounded-xl">
-                    <Filter className="mr-2 h-4 w-4" />
+                  <Button variant="outline" className="rounded-xl hover:bg-primary/10 hover:text-primary hover:border-primary/50 transition-all duration-300 group">
+                    <Filter className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                     Filter
                   </Button>
                   {candidateResults.length > 0 && (
-                    <Button onClick={downloadResults} variant="outline" className="rounded-xl">
-                      <Download className="mr-2 h-4 w-4" />
+                    <Button 
+                      onClick={downloadResults} 
+                      variant="outline" 
+                      className="rounded-xl hover:bg-primary/10 hover:text-primary hover:border-primary/50 transition-all duration-300 group"
+                    >
+                      <Download className="mr-2 h-4 w-4 group-hover:translate-y-1 transition-transform duration-300" />
                       Export Results
                     </Button>
                   )}
@@ -649,13 +668,19 @@ export default function ResultsPage() {
             </CardHeader>
             <CardContent>
               {resultsLoading ? (
-                <div className="flex items-center justify-center py-8">
-                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                <div className="flex items-center justify-center py-12">
+                  <div className="relative">
+                    <div className="animate-spin rounded-full h-8 w-8 border-4 border-primary/20 border-t-primary"></div>
+                    <div className="absolute inset-0 animate-ping rounded-full h-8 w-8 border-2 border-primary/30"></div>
+                  </div>
                 </div>
               ) : candidateResults.length === 0 ? (
-                <div className="text-center py-8">
-                  <BarChart3 className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                  <p className="text-muted-foreground">No results available for this assessment</p>
+                <div className="text-center py-12">
+                  <div className="relative mb-6">
+                    <BarChart3 className="h-16 w-16 mx-auto text-muted-foreground/50" />
+                    <div className="absolute inset-0 animate-ping rounded-full h-16 w-16 bg-primary/20"></div>
+                  </div>
+                  <p className="text-muted-foreground mb-6 text-lg">No results available for this assessment</p>
                 </div>
               ) : (
                 <Tabs defaultValue="overview" className="space-y-6">

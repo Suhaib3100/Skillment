@@ -260,73 +260,88 @@ export function EmailPage() {
     <div className="space-y-8">
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent">
+        <div className="space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent transition-all duration-300 hover:scale-105">
             Email & Invites
           </h1>
-          <p className="text-muted-foreground">Send communications and track engagement</p>
+          <p className="text-muted-foreground flex items-center gap-2">
+            <Send className="h-4 w-4 transition-transform duration-300 hover:rotate-12" />
+            Send communications and track engagement
+          </p>
         </div>
-        <Button onClick={() => setShowComposer(true)} className="rounded-2xl primary-gradient glow-primary">
-          <Plus className="mr-2 h-4 w-4" />
+        <Button onClick={() => setShowComposer(true)} className="rounded-2xl primary-gradient transition-all duration-300 hover:scale-105 hover:shadow-lg">
+          <Plus className="mr-2 h-4 w-4 transition-transform duration-300 hover:rotate-90" />
           Compose Email
         </Button>
       </div>
 
       {/* Quick Stats */}
       <div className="grid gap-6 md:grid-cols-4">
-        <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+        <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Sent</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+              <Send className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+              Total Sent
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-foreground">{sentEmails.length}</div>
+            <div className="text-2xl font-bold text-foreground transition-colors duration-300 group-hover:text-primary">{sentEmails.length}</div>
           </CardContent>
         </Card>
 
-        <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+        <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Open Rate</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+              <Eye className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+              Open Rate
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-emerald-400">{getOpenRate()}%</div>
+            <div className="text-2xl font-bold text-emerald-400 transition-colors duration-300 group-hover:text-emerald-300">{getOpenRate()}%</div>
           </CardContent>
         </Card>
 
-        <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+        <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Click Rate</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+              <Search className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+              Click Rate
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-purple-400">{getClickRate()}%</div>
+            <div className="text-2xl font-bold text-purple-400 transition-colors duration-300 group-hover:text-purple-300">{getClickRate()}%</div>
           </CardContent>
         </Card>
 
-        <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+        <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Drafts</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+              <Edit className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+              Drafts
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-amber-400">{drafts.length}</div>
+            <div className="text-2xl font-bold text-amber-400 transition-colors duration-300 group-hover:text-amber-300">{drafts.length}</div>
           </CardContent>
         </Card>
       </div>
 
       {/* Main Content */}
       <Tabs defaultValue="sent" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-5 lg:w-[650px] rounded-2xl bg-muted/50 p-1">
-          <TabsTrigger value="templates" className="rounded-xl">
+        <TabsList className="grid w-full grid-cols-5 lg:w-[650px] rounded-2xl bg-muted/50 p-1 transition-all duration-300 hover:bg-muted/70">
+          <TabsTrigger value="templates" className="rounded-xl transition-all duration-300 hover:scale-105">
             Templates
           </TabsTrigger>
-          <TabsTrigger value="sent" className="rounded-xl">
+          <TabsTrigger value="sent" className="rounded-xl transition-all duration-300 hover:scale-105">
             Sent
           </TabsTrigger>
-          <TabsTrigger value="drafts" className="rounded-xl">
+          <TabsTrigger value="drafts" className="rounded-xl transition-all duration-300 hover:scale-105">
             Drafts
           </TabsTrigger>
-          <TabsTrigger value="credentials" className="rounded-xl">
+          <TabsTrigger value="credentials" className="rounded-xl transition-all duration-300 hover:scale-105">
             Credentials
           </TabsTrigger>
-          <TabsTrigger value="metrics" className="rounded-xl">
+          <TabsTrigger value="metrics" className="rounded-xl transition-all duration-300 hover:scale-105">
             Metrics
           </TabsTrigger>
         </TabsList>
@@ -337,21 +352,21 @@ export function EmailPage() {
 
         <TabsContent value="sent" className="space-y-6">
           {/* Filters */}
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+          <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
             <CardContent className="p-6">
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex flex-1 gap-4">
                   <div className="relative flex-1 max-w-md">
-                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-transform duration-300 group-hover:scale-110" />
                     <Input
                       placeholder="Search emails..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 rounded-2xl bg-input/50 border-border/40"
+                      className="pl-10 rounded-2xl bg-input/50 border-border/40 transition-all duration-300 hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                   <Select value={statusFilter} onValueChange={setStatusFilter}>
-                    <SelectTrigger className="w-40 rounded-2xl bg-input/50 border-border/40">
+                    <SelectTrigger className="w-40 rounded-2xl bg-input/50 border-border/40 transition-all duration-300 hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20">
                       <SelectValue placeholder="Status" />
                     </SelectTrigger>
                     <SelectContent className="rounded-2xl border-border/40 bg-card/80 backdrop-blur-xl">
@@ -363,7 +378,7 @@ export function EmailPage() {
                     </SelectContent>
                   </Select>
                   <Select value={typeFilter} onValueChange={setTypeFilter}>
-                    <SelectTrigger className="w-40 rounded-2xl bg-input/50 border-border/40">
+                    <SelectTrigger className="w-40 rounded-2xl bg-input/50 border-border/40 transition-all duration-300 hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20">
                       <SelectValue placeholder="Type" />
                     </SelectTrigger>
                     <SelectContent className="rounded-2xl border-border/40 bg-card/80 backdrop-blur-xl">
@@ -380,18 +395,18 @@ export function EmailPage() {
           </Card>
 
           {/* Sent Emails Table */}
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+          <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
             <CardContent className="p-0">
               <Table>
                 <TableHeader>
-                  <TableRow className="border-border/40">
-                    <TableHead className="text-muted-foreground font-medium">Recipient</TableHead>
-                    <TableHead className="text-muted-foreground font-medium">Subject</TableHead>
-                    <TableHead className="text-muted-foreground font-medium">Type</TableHead>
-                    <TableHead className="text-muted-foreground font-medium">Status</TableHead>
-                    <TableHead className="text-muted-foreground font-medium">Sent</TableHead>
-                    <TableHead className="text-muted-foreground font-medium">Open Rate</TableHead>
-                    <TableHead className="text-right text-muted-foreground font-medium pr-6">Actions</TableHead>
+                  <TableRow className="border-border/40 hover:bg-accent/20 transition-colors duration-300">
+                    <TableHead className="text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">Recipient</TableHead>
+                    <TableHead className="text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">Subject</TableHead>
+                    <TableHead className="text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">Type</TableHead>
+                    <TableHead className="text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">Status</TableHead>
+                    <TableHead className="text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">Sent</TableHead>
+                    <TableHead className="text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">Open Rate</TableHead>
+                    <TableHead className="text-right text-muted-foreground font-medium pr-6 transition-colors duration-300 group-hover:text-primary">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -402,10 +417,10 @@ export function EmailPage() {
                     // Google profile image if email is available
                     const googleProfileImg = recipientEmail && recipientEmail !== '-' ? `https://www.google.com/s2/photos/profile/${encodeURIComponent(recipientEmail)}` : '/placeholder.svg';
                     return (
-                      <TableRow key={email.id} className="border-border/40 hover:bg-accent/30">
+                      <TableRow key={email.id} className="border-border/40 hover:bg-accent/30 transition-all duration-300 hover:scale-[1.01]">
                         <TableCell>
                           <div className="flex items-center gap-3">
-                            <Avatar className="h-8 w-8 rounded-2xl">
+                            <Avatar className="h-8 w-8 rounded-2xl transition-transform duration-300 hover:scale-110">
                               <AvatarImage src={googleProfileImg} />
                               <AvatarFallback className="rounded-2xl bg-gradient-to-br from-primary to-orange-600 text-primary-foreground text-xs">
                                 {(typeof recipientName === 'string' && recipientName.trim())
@@ -414,18 +429,18 @@ export function EmailPage() {
                               </AvatarFallback>
                             </Avatar>
                             <div>
-                              <div className="font-medium text-foreground">{recipientName}</div>
-                              <div className="text-sm text-muted-foreground">{recipientEmail}</div>
+                              <div className="font-medium text-foreground transition-colors duration-300 hover:text-primary">{recipientName}</div>
+                              <div className="text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground">{recipientEmail}</div>
                             </div>
                           </div>
                         </TableCell>
                         <TableCell>
-                          <div className="font-medium text-foreground max-w-64 truncate">{email.subject}</div>
-                          <div className="text-sm text-muted-foreground">{email.template}</div>
+                          <div className="font-medium text-foreground max-w-64 truncate transition-colors duration-300 hover:text-primary">{email.subject}</div>
+                          <div className="text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground">{email.template}</div>
                         </TableCell>
                         <TableCell>
                           <Badge
-                            className={`rounded-xl border ${typeColors[type as keyof typeof typeColors] || typeColors['assessment-invite']} capitalize`}
+                            className={`rounded-xl border ${typeColors[type as keyof typeof typeColors] || typeColors['assessment-invite']} capitalize transition-all duration-300 hover:scale-105`}
                           >
                             {(typeof type === 'string' && type)
                               ? type.replace(/-/g, " ")
@@ -434,24 +449,24 @@ export function EmailPage() {
                         </TableCell>
                         <TableCell>
                           <Badge
-                            className={`rounded-xl border ${statusColors[email.status as keyof typeof statusColors]} capitalize`}
+                            className={`rounded-xl border ${statusColors[email.status as keyof typeof statusColors]} capitalize transition-all duration-300 hover:scale-105`}
                           >
                             {email.status}
                           </Badge>
                         </TableCell>
                         <TableCell>
-                          <div className="text-sm text-foreground">{email.sentAt}</div>
+                          <div className="text-sm text-foreground transition-colors duration-300 hover:text-primary">{email.sentAt}</div>
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center gap-2">
                             {email.openedAt && (
-                              <Badge variant="secondary" className="rounded-xl text-xs">
-                                <Eye className="mr-1 h-3 w-3" />
+                              <Badge variant="secondary" className="rounded-xl text-xs transition-all duration-300 hover:scale-105">
+                                <Eye className="mr-1 h-3 w-3 transition-transform duration-300 hover:scale-110" />
                                 Opened
                               </Badge>
                             )}
                             {email.clickedAt && (
-                              <Badge variant="secondary" className="rounded-xl text-xs">
+                              <Badge variant="secondary" className="rounded-xl text-xs transition-all duration-300 hover:scale-105">
                                 Clicked
                               </Badge>
                             )}
@@ -460,29 +475,29 @@ export function EmailPage() {
                         <TableCell className="text-right pr-6">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl hover:bg-accent/80">
-                                <MoreHorizontal className="h-4 w-4" />
+                              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl hover:bg-accent/80 transition-all duration-300 hover:scale-110">
+                                <MoreHorizontal className="h-4 w-4 transition-transform duration-300 hover:rotate-90" />
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent
                               align="end"
                               className="rounded-2xl border-border/40 bg-card/80 backdrop-blur-xl"
                             >
-                              <DropdownMenuItem className="rounded-xl" onClick={() => setViewEmailId(email.id)}>
-                                <Eye className="mr-2 h-4 w-4" />
+                              <DropdownMenuItem className="rounded-xl transition-all duration-300 hover:scale-105" onClick={() => setViewEmailId(email.id)}>
+                                <Eye className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                                 View Email
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="rounded-xl">
-                                <Copy className="mr-2 h-4 w-4" />
+                              <DropdownMenuItem className="rounded-xl transition-all duration-300 hover:scale-105">
+                                <Copy className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                                 Duplicate
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="rounded-xl">
-                                <Send className="mr-2 h-4 w-4" />
+                              <DropdownMenuItem className="rounded-xl transition-all duration-300 hover:scale-105">
+                                <Send className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                                 Resend
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
-                              <DropdownMenuItem className="rounded-xl text-red-400 focus:text-red-300">
-                                <Trash2 className="mr-2 h-4 w-4" />
+                              <DropdownMenuItem className="rounded-xl text-red-400 focus:text-red-300 transition-all duration-300 hover:scale-105">
+                                <Trash2 className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                                 Delete
                               </DropdownMenuItem>
                             </DropdownMenuContent>
@@ -498,54 +513,57 @@ export function EmailPage() {
         </TabsContent>
 
         <TabsContent value="drafts" className="space-y-6">
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+          <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
             <CardHeader>
-              <CardTitle>Draft Emails</CardTitle>
+              <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                <Edit className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                Draft Emails
+              </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               <Table>
                 <TableHeader>
-                  <TableRow className="border-border/40">
-                    <TableHead className="text-muted-foreground font-medium">Subject</TableHead>
-                    <TableHead className="text-muted-foreground font-medium">Type</TableHead>
-                    <TableHead className="text-muted-foreground font-medium">Template</TableHead>
-                    <TableHead className="text-muted-foreground font-medium">Last Modified</TableHead>
-                    <TableHead className="text-right text-muted-foreground font-medium pr-6">Actions</TableHead>
+                  <TableRow className="border-border/40 hover:bg-accent/20 transition-colors duration-300">
+                    <TableHead className="text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">Subject</TableHead>
+                    <TableHead className="text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">Type</TableHead>
+                    <TableHead className="text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">Template</TableHead>
+                    <TableHead className="text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">Last Modified</TableHead>
+                    <TableHead className="text-right text-muted-foreground font-medium pr-6 transition-colors duration-300 group-hover:text-primary">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {drafts.map((draft) => (
-                    <TableRow key={draft.id} className="border-border/40 hover:bg-accent/30">
+                    <TableRow key={draft.id} className="border-border/40 hover:bg-accent/30 transition-all duration-300 hover:scale-[1.01]">
                       <TableCell>
-                        <div className="font-medium text-foreground">{draft.subject}</div>
+                        <div className="font-medium text-foreground transition-colors duration-300 hover:text-primary">{draft.subject}</div>
                       </TableCell>
                       <TableCell>
                         <Badge
-                          className={`rounded-xl border ${typeColors[draft.type as keyof typeof typeColors]} capitalize`}
+                          className={`rounded-xl border ${typeColors[draft.type as keyof typeof typeColors]} capitalize transition-all duration-300 hover:scale-105`}
                         >
                           {draft.type}
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        <div className="text-sm text-muted-foreground">{draft.template}</div>
+                        <div className="text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground">{draft.template}</div>
                       </TableCell>
                       <TableCell>
-                        <div className="text-sm text-foreground">{draft.lastModified}</div>
+                        <div className="text-sm text-foreground transition-colors duration-300 hover:text-primary">{draft.lastModified}</div>
                       </TableCell>
                       <TableCell className="text-right pr-6">
                         <div className="flex items-center justify-end gap-2">
-                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl hover:bg-accent/80">
-                            <Edit className="h-4 w-4" />
+                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl hover:bg-accent/80 transition-all duration-300 hover:scale-110">
+                            <Edit className="h-4 w-4 transition-transform duration-300 hover:rotate-12" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl hover:bg-accent/80">
-                            <Send className="h-4 w-4" />
+                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl hover:bg-accent/80 transition-all duration-300 hover:scale-110">
+                            <Send className="h-4 w-4 transition-transform duration-300 hover:rotate-12" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 rounded-xl hover:bg-accent/80 text-red-400"
+                            className="h-8 w-8 rounded-xl hover:bg-accent/80 text-red-400 transition-all duration-300 hover:scale-110"
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Trash2 className="h-4 w-4 transition-transform duration-300 hover:rotate-12" />
                           </Button>
                         </div>
                       </TableCell>
@@ -558,12 +576,15 @@ export function EmailPage() {
         </TabsContent>
 
         <TabsContent value="credentials" className="space-y-6">
-          <Card className="card-gradient rounded-3xl border-border/40 shadow-xl">
+          <Card className="card-gradient rounded-3xl border-border/40 transition-all duration-300 hover:scale-[1.02] hover:bg-gradient-to-br hover:from-background hover:to-accent/20 group">
             <CardHeader>
-              <CardTitle>Send Credentials</CardTitle>
+              <CardTitle className="flex items-center gap-2 transition-colors duration-300 group-hover:text-primary">
+                <Send className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                Send Credentials
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <Button onClick={() => setShowCredentialsModal(true)} className="rounded-2xl primary-gradient glow-primary">
+              <Button onClick={() => setShowCredentialsModal(true)} className="rounded-2xl primary-gradient transition-all duration-300 hover:scale-105 hover:shadow-lg">
                 Send Credentials to Candidates
               </Button>
               <Dialog open={showCredentialsModal} onOpenChange={setShowCredentialsModal}>
@@ -631,6 +652,7 @@ export function EmailPage() {
                                       variant="outline"
                                       onClick={() => handleResendCredential(cred.candidateId)}
                                       disabled={loading}
+                                      className="transition-all duration-300 hover:scale-105 hover:bg-primary hover:text-primary-foreground hover:shadow-lg"
                                     >
                                       Resend Credentials
                                     </Button>
@@ -644,7 +666,7 @@ export function EmailPage() {
                     )}
                   </div>
                   <DialogFooter>
-                    <Button onClick={handleSend} disabled={!selectedAssessment || selectedCandidates.length === 0} className="rounded-2xl primary-gradient glow-primary">
+                    <Button onClick={handleSend} disabled={!selectedAssessment || selectedCandidates.length === 0} className="rounded-2xl primary-gradient transition-all duration-300 hover:scale-105 hover:shadow-lg">
                       Send Credentials
                     </Button>
                   </DialogFooter>

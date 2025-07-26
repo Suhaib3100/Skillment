@@ -671,7 +671,7 @@ export function CandidateAllocation({ assessmentId, assessmentTitle, onSuccess }
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="rounded-2xl primary-gradient glow-primary">
+        <Button className="rounded-2xl primary-gradient">
           <Users className="mr-2 h-4 w-4" />
           Allocate Candidates
         </Button>
@@ -888,7 +888,7 @@ export function CandidateAllocation({ assessmentId, assessmentTitle, onSuccess }
               <Button
                 onClick={allocateCandidates}
                 disabled={isAllocating || candidates.length === 0}
-                className="rounded-xl primary-gradient glow-primary"
+                className="rounded-xl primary-gradient"
               >
                 {isAllocating ? (
                   <>
