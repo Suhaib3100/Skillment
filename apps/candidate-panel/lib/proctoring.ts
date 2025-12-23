@@ -1,15 +1,21 @@
+import { API_ENDPOINTS, getApiHeaders } from './api-config'
+
+/**
+ * Sends a proctoring event payload to the proctoring events endpoint.
+ *
+ * Sends `eventType`, `details`, a timestamp, and optional `candidateId` to the remote proctoring service using the current session's auth token. Failures are logged to the console and do not propagate to the caller.
+ *
+ * @param eventType - A short string identifying the type of proctoring event (e.g., "face_detected", "tab_switch").
+ * @param details - Additional event-specific metadata to include in the payload.
+ * @param candidateId - Optional identifier for the candidate associated with the event.
+ */
 export async function sendProctoringEvent(eventType: string, details: any = {}, candidateId?: string) {
   try {
     const authToken = sessionStorage.getItem('authToken')
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     
-    if (authToken) {
-      headers.Authorization = `Bearer ${authToken}`
-    }
-    
-  await fetch('http://localhost:5000/api/proctoring/event', {
+  await fetch(API_ENDPOINTS.proctoringEvent, {
     method: 'POST',
-      headers,
+      headers: getApiHeaders(authToken),
     body: JSON.stringify({
       eventType,
       details,
@@ -23,18 +29,22 @@ export async function sendProctoringEvent(eventType: string, details: any = {}, 
   }
 }
 
+/**
+ * Sends a proctoring media payload to the proctoring media API endpoint.
+ *
+ * Posts an object containing `mediaType`, `data`, `timestamp` (ISO 8601 string), and optional `candidateId` to the configured proctoring media endpoint. Failures are logged to the console and not propagated so proctoring errors do not disrupt the exam session.
+ *
+ * @param mediaType - The kind of media being sent (for example, "audio", "video", or "screenshot")
+ * @param data - The media payload; format depends on `mediaType` (for example a base64 string, blob, or structured metadata)
+ * @param candidateId - Optional identifier of the candidate to include with the payload
+ */
 export async function sendProctoringMedia(mediaType: string, data: any, candidateId?: string) {
   try {
     const authToken = sessionStorage.getItem('authToken')
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     
-    if (authToken) {
-      headers.Authorization = `Bearer ${authToken}`
-    }
-    
-  await fetch('http://localhost:5000/api/proctoring/media', {
+  await fetch(API_ENDPOINTS.proctoringMedia, {
     method: 'POST',
-      headers,
+      headers: getApiHeaders(authToken),
     body: JSON.stringify({
       mediaType,
       data,

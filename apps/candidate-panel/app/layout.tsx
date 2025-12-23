@@ -1,10 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-
-const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "Skillment Assessment Platform",
@@ -15,6 +12,16 @@ export const metadata: Metadata = {
     generator: 'v0.dev'
 }
 
+/**
+ * Root layout component that provides the document HTML structure, global meta tags, and theme context.
+ *
+ * Renders an <html> element with language and hydration-warning suppression, a <head> containing viewport,
+ * robots, and referrer meta tags, and a <body> that wraps `children` with the ThemeProvider configured to
+ * apply theming via a CSS class, default to dark, disable system theme detection, and disable transitions on change.
+ *
+ * @param children - Content rendered inside the document body and wrapped by the ThemeProvider
+ * @returns The complete HTML document structure containing the provided `children`
+ */
 export default function RootLayout({
   children,
 }: {
@@ -27,7 +34,7 @@ export default function RootLayout({
         <meta name="robots" content="noindex, nofollow" />
         <meta name="referrer" content="no-referrer" />
       </head>
-      <body className={inter.className} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           {children}
         </ThemeProvider>
