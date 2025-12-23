@@ -5,12 +5,22 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { CheckCircle, XCircle, AlertTriangle, Trophy, Clock, Shield } from "lucide-react"
+import { API_ENDPOINTS, getApiHeaders } from "@/lib/api-config"
 
 interface ExamSummaryProps {
   results: any
   onComplete: () => void
 }
 
+/**
+ * Renders the final assessment summary UI, submits results to the backend, enforces fullscreen during viewing, and automatically advances after a countdown.
+ *
+ * The component displays score, grade, summary statistics, a toggleable detailed results section (question breakdown, security report, submission info), submission status, and a countdown that calls `onComplete` when it reaches zero. On mount it attempts to submit results to the configured API endpoint and starts a 10‑second auto-proceed timer; it also enforces fullscreen and blocks Escape/F11 while mounted.
+ *
+ * @param results - Result data for the completed assessment (score, totalQuestions, answers, timeSpent, violations, violationLogs, candidateId, timestamp, autoSubmit, reason, etc.)
+ * @param onComplete - Callback invoked when the user continues or when the auto-proceed countdown reaches zero
+ * @returns The rendered ExamSummary React element
+ */
 export default function ExamSummary({ results, onComplete }: ExamSummaryProps) {
   const [showDetails, setShowDetails] = useState(false)
   const [countdown, setCountdown] = useState(10)
@@ -127,12 +137,9 @@ export default function ExamSummary({ results, onComplete }: ExamSummaryProps) {
       console.log('📋 Answers being submitted:', submissionData.answers);
       console.log('🔑 Answer keys:', Object.keys(submissionData.answers || {}));
 
-      const response = await fetch(`http://localhost:5000/api/candidates/submit-assessment`, {
+      const response = await fetch(API_ENDPOINTS.submitAssessment, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
+        headers: getApiHeaders(token),
         body: JSON.stringify(submissionData)
       })
 
